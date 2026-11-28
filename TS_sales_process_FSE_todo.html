@@ -1164,7 +1164,6 @@ section:has(> .stage) { counter-reset: todo; }
 .chk-done a { color: var(--accent); font-weight: 700; margin-left: 0.3rem; }
 /* FSE To-Do: 휴대폰에서 탭 3개가 한 줄에 들어가도록 */
 @media (max-width: 600px) {
-  #tab-chk .tl-long { display: none; }
   .topbar-inner:has(#tab-chk) { padding-left: 1rem; padding-right: 56px; gap: 2px; }
   .topbar-inner:has(#tab-chk) .toptab { padding: 0.6rem 0.7rem 0.55rem; font-size: 0.78rem; }
   .topbar-inner:has(#tab-chk) .toptab svg { display: none; }
@@ -1396,6 +1395,9 @@ section:has(> .stage) { counter-reset: todo; }
 .toptab[aria-selected="true"] svg { opacity: 1; }
 .topbar .topbar-inner { padding: 4px !important; }
 .topbar-inner > .toptab { flex: 1 1 0 !important; min-width: 0; justify-content: center !important; }
+/* 2026-11-28 세 번째 탭 이름 '유상 서비스 요청 및 고객 확인서' — 좁은 화면(860px 이하)은 '고객 확인서'로 줄임 */
+#tab-chk { white-space: nowrap; }
+@media (max-width: 860px) { #tab-chk .tl-long { display: none; } }
 
 /* 본문: 섹션을 흰 카드로 */
 main { max-width: 900px; padding: 1.25rem 3rem 5rem; }
@@ -1639,7 +1641,7 @@ h3 { margin: 1.25rem 0 0.6rem; }
   <div class="topbar-inner" role="tablist" aria-label="FSE To-Do 보기">
     <button class="toptab" id="tab-map" role="tab" type="button" aria-selected="true" aria-controls="top-map" tabindex="0" onclick="selectTop('map', true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 12h4l5-5M11.5 12l5 5"/></svg>프로세스 맵</button>
     <button class="toptab" id="tab-todo" role="tab" type="button" aria-selected="false" aria-controls="top-todo" tabindex="-1" onclick="selectTop('todo', true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>단계별 To-Do</button>
-    <button class="toptab" id="tab-chk" role="tab" type="button" aria-selected="false" aria-controls="top-chk" tabindex="-1" onclick="selectTop('chk', true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="tl-long">현장 </span>체크리스트</button>
+    <button class="toptab" id="tab-chk" role="tab" type="button" aria-selected="false" aria-controls="top-chk" tabindex="-1" onclick="selectTop('chk', true)" title="유상 서비스 요청 및 고객 확인서"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="tl-txt"><span class="tl-long">유상 서비스 요청 및 </span>고객 확인서</span></button>
   </div>
 </nav>
 
