@@ -445,11 +445,12 @@ body{letter-spacing:-.005em;}
 
 /* ══ 휴대폰 헤더 자동 숨김 (2026-11-27 후속163) — 아래로 스크롤하면 헤더가 위로 사라지고, 위로 스크롤하면 다시 내려옴 ══ */
 @media(max-width:760px){
-  .hdr{transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s;will-change:transform;}
-  .hdr.hide{transform:translateY(-100%);box-shadow:none;}
+  .hdr{will-change:transform,opacity;}
+  .hdr.ah-snap{transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .42s cubic-bezier(.22,1,.36,1),box-shadow .42s;}
+  .hdr.hide{box-shadow:none;pointer-events:none;}
 }
-@media(prefers-reduced-motion:reduce){.hdr{transition:none;}}
-@media print{.hdr.hide{transform:none;}}
+@media(prefers-reduced-motion:reduce){.hdr.ah-snap{transition:opacity .25s ease;}}
+@media print{.hdr{transform:none!important;opacity:1!important;}}
 
 /* ══ 지난 업데이트 대비 (2026-11-27 후속162) — 주간 업데이트 때 무엇이 바뀌었는지 한 장으로 ══ */
 .chg{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 28px 18px;}
@@ -1217,21 +1218,39 @@ document.getElementById('foot').innerHTML =
 
 /* ── 휴대폰 헤더 자동 숨김 (후속163) ── 맨 위 근처·검색 입력 중·페이지 끝 튕김에서는 항상 보임 */
 (function autoHideHeader() {
+  /* 2026-11-28 부드럽게: 헤더가 스크롤한 만큼 따라 올라가며 서서히 흐려지고(fade out), 위로 스크롤하면 그만큼 내려오며 나타남(fade in).
+     스크롤을 멈췄을 때 반쯤 걸쳐 있으면 0.42초 동안 끝까지 들어가거나 나옴. */
   var hd = document.querySelector('.hdr'); if (!hd) return;
-  var mq = window.matchMedia('(max-width:760px)'), lastY = window.scrollY, acc = 0, ticking = false;
-  var show = function(on) { hd.classList.toggle('hide', !on); };
+  var mq = window.matchMedia('(max-width:760px)'), lastY = Math.max(0, window.scrollY), off = 0, dir = 0, ticking = false, idle = 0;
+  function paint(o, snap) {
+    var h = hd.offsetHeight || 1, p = Math.min(1, o / h);
+    off = o;
+    hd.classList.toggle('ah-snap', !!snap);
+    hd.style.transform = o > 0 ? 'translate3d(0,' + (-o).toFixed(1) + 'px,0)' : '';
+    hd.style.opacity = o > 0 ? (1 - Math.pow(p, 1.4)).toFixed(3) : '';
+    hd.classList.toggle('hide', p >= 1);
+  }
+  function settle() {   /* 마지막 스크롤 방향대로 마무리 — 아래로 가던 중이면 숨김, 위로 가던 중이면 나타남 (20px 미만 흔들림은 가까운 쪽) */
+    if (!mq.matches) return;
+    var h = hd.offsetHeight, shown = h - off, hide;
+    if (off <= 0 || off >= h) return;
+    if (dir > 0 && off >= 20) hide = true; else if (dir < 0 && shown >= 20) hide = false; else hide = off > h / 2;
+    paint(hide && window.scrollY > h ? h : 0, true);
+  }
   function onScroll() {
     ticking = false;
     var y = Math.max(0, window.scrollY), dy = y - lastY; lastY = y;
-    if (!mq.matches || y < hd.offsetHeight || hd.contains(document.activeElement)) { show(true); acc = 0; return; }
+    if (!mq.matches) { if (off) paint(0, false); return; }
+    if (hd.contains(document.activeElement)) { if (off) paint(0, true); return; }
     if (y + window.innerHeight >= document.documentElement.scrollHeight - 2 && dy < 0) return;   /* iOS 바닥 튕김 무시 */
-    if ((dy > 0) !== (acc > 0)) acc = 0;
-    acc += dy;
-    if (acc > 12) show(false); else if (acc < -6) show(true);
+    if (dy) dir = dy > 0 ? 1 : -1;
+    var o = Math.max(0, Math.min(hd.offsetHeight, off + dy, y));   /* 맨 위 근처에서는 항상 보임 */
+    if (o !== off) paint(o, false);
+    clearTimeout(idle); idle = setTimeout(settle, 140);
   }
   window.addEventListener('scroll', function() { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   if (mq.addEventListener) mq.addEventListener('change', onScroll); else if (mq.addListener) mq.addListener(onScroll);
-  hd.addEventListener('focusin', function() { show(true); });
+  hd.addEventListener('focusin', function() { paint(0, true); });
 })();
 </script>
 </body>
