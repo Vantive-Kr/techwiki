@@ -1505,6 +1505,13 @@ h3 { margin: 1.25rem 0 0.6rem; }
 .chk-meta .calc-field input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
 .chk-meta .chk-due { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 @media (max-width: 600px) { .chk-meta .chk-due.empty { font-size: 0.78rem; } }
+
+/* 2026-11-28 지역 → 메일 받는 사람 자동 (지역 칸을 TS 기록으로 옮김) */
+.chk-meta .mail-to { grid-column: span 2; }
+.chk-meta select { width: 100%; height: 46px; min-height: 46px; padding: 0 0.7rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--text); font-family: inherit; font-size: 0.92rem; font-weight: 600; box-sizing: border-box; }
+.chk-meta select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.calc-field .opt-s { font-style: normal; font-size: 0.66rem; font-weight: 700; color: #105742; margin-left: 0.3rem; letter-spacing: 0; }
+@media (max-width: 768px) { .chk-meta .mail-to { grid-column: 1 / -1; } }
 </style>
 <style id="ls-btn">
 /* ===== Loading → Success 버튼 (designbookmark 'Loading to success', 2026-11-17 후속126) =====
@@ -1863,7 +1870,8 @@ h3 { margin: 1.25rem 0 0.6rem; }
       <label class="calc-field"><span>담당 FSE <em class="req">필수</em></span><input type="text" id="chkFse" placeholder="이름" autocomplete="name"></label>
       <label class="calc-field"><span>작업 예정일 (인도·설치·수리)</span><input type="date" id="chkWorkDone"></label>
       <div class="calc-field"><span>세금계산서 발급 예정일</span><output class="chk-due" id="chkDue" aria-live="polite">예정일 입력 시 자동</output></div>
-      <label class="calc-field mail-to"><span>메일 받는 사람 (선택 · 여러 명은 쉼표로)</span><input type="email" id="chkMailTo" multiple placeholder="예: order@company.com, cs@company.com" autocomplete="email"></label>
+      <label class="calc-field chk-reg"><span>지역 <em class="opt-s">받는 사람 자동</em></span><select id="chkRegion"><option value="">선택</option><option>서울</option><option>대전</option><option>광주</option><option>대구</option><option>부산</option></select></label>
+      <label class="calc-field mail-to"><span>메일 받는 사람 (지역 선택 시 자동 · 추가는 쉼표로)</span><input type="email" id="chkMailTo" multiple placeholder="예: order@company.com, cs@company.com" autocomplete="email"></label>
     </div>
     <p class="chk-msg" id="chkMsg" role="alert" hidden></p>
 <p class="chk-sub">② 고객 확인 및 동의 사항</p>
@@ -1898,10 +1906,9 @@ h3 { margin: 1.25rem 0 0.6rem; }
     </div>
     <div class="cc-card" id="ccCard">
       <div class="cc-head"><span class="cc-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>방문 전 고객에게 링크 보내기 <em class="cc-opt">선택</em></span>
-        <span class="cc-desc"><strong>원칙은 방문 시 위 화면에서 고객 서명</strong>입니다. 거래처 방문 전에 미리 받아야 할 때만, ① 요청 정보·담당 FSE·지역을 넣고 링크를 만들어 고객에게 보내세요. 고객은 Techwiki가 아닌 <strong>이 확인서만</strong> 열어 작성·서명하고 제출만 누르면, PDF가 <strong>Vantive 구글 드라이브(지역/월 폴더)에 자동 저장</strong>됩니다. 내 메일을 넣으면 PDF 첨부 메일도 받습니다.</span></div>
+        <span class="cc-desc"><strong>원칙은 방문 시 위 화면에서 고객 서명</strong>입니다. 거래처 방문 전에 미리 받아야 할 때만, ① 요청 정보와 TS 기록(담당 FSE·지역)을 넣고 링크를 만들어 고객에게 보내세요. 고객은 Techwiki가 아닌 <strong>이 확인서만</strong> 열어 작성·서명하고 제출만 누르면, PDF가 <strong>Vantive 구글 드라이브(지역/월 폴더)에 자동 저장</strong>됩니다. 제출되면 담당 FSE 메일로도 PDF가 자동 발송됩니다.</span></div>
       <div class="cc-row1">
-        <label class="calc-field cc-reg"><span>지역 <em class="req">필수</em></span><select id="chkRegion"><option value="">선택</option><option>서울</option><option>대전</option><option>광주</option><option>대구</option><option>부산</option></select></label>
-        <label class="calc-field"><span>PDF 받을 내 메일 (선택)</span><input type="email" id="chkFseMail" placeholder="예: name@vantive.com" autocomplete="email"></label>
+        <label class="calc-field"><span>PDF 받을 담당 FSE 메일주소 <em class="req">필수</em></span><input type="email" id="chkFseMail" placeholder="예: name@vantive.com" autocomplete="email"></label>
         <button type="button" class="cc-make" id="ccMakeBtn" onclick="ccMake()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>병원 링크 만들기</span></button>
       </div>
       <div class="cc-out" id="ccOut" hidden>
@@ -2449,7 +2456,7 @@ function downloadBlob(blob, name) {
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
 }
 function openMailto() {
-  var to = document.getElementById('chkMailTo').value.trim();
+  var to = document.getElementById('chkMailTo').value.split(/[,;\s]+/).filter(Boolean).join(',');
   var href = 'mailto:' + encodeURIComponent(to).replace(/%40/g, '@').replace(/%2C/gi, ',') +
     '?subject=' + encodeURIComponent(mailSubject()) + '&body=' + encodeURIComponent(mailBody(false));
   var a = document.createElement('a'); a.href = href;
@@ -2534,6 +2541,26 @@ function ccLocal(iso) {
   return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
 }
 function ccShort(iso) { var v = ccLocal(iso); return v ? v.slice(5).replace('-', '.').replace('T', ' ') : ''; }
+/* 2026-11-28 지역별 기본 메일 받는 사람 — drive_saver.gs의 MAIL_TO_ALL·MAIL_TO_REGION과 같게 유지 */
+var MAIL_DEFAULT_ALL = ['byoungho.kim@vantive.com'];
+var MAIL_DEFAULT_REGION = {
+  '서울': ['jeongsik.kwon@vantive.com', 'jinwoon.kim@vantive.com'],
+  '대전': ['gukhwan.ryu@vantive.com'],
+  '광주': ['gukhwan.ryu@vantive.com'],
+  '대구': ['nackhoon.choi@vantive.com'],
+  '부산': ['nackhoon.choi@vantive.com']
+};
+/* 지역을 고르면: 공통 + 그 지역 주소로 바꾸고, 직접 추가한 다른 주소는 뒤에 그대로 둔다 */
+function applyRegionMail() {
+  var el = document.getElementById('chkMailTo'), region = document.getElementById('chkRegion').value;
+  var known = {};
+  MAIL_DEFAULT_ALL.forEach(function(a) { known[a.toLowerCase()] = 1; });
+  Object.keys(MAIL_DEFAULT_REGION).forEach(function(k) { MAIL_DEFAULT_REGION[k].forEach(function(a) { known[a.toLowerCase()] = 1; }); });
+  var extra = el.value.split(/[,;\s]+/).filter(function(a) { return a && !known[a.toLowerCase()]; });
+  var list = region ? MAIL_DEFAULT_ALL.concat(MAIL_DEFAULT_REGION[region] || []) : [];
+  var seen = {}, out = list.concat(extra).filter(function(a) { var k = a.toLowerCase(); return !seen[k] && (seen[k] = 1); });
+  el.value = out.join(', ');
+}
 function ccMsg(t, err) {
   var m = document.getElementById('ccMsg');
   m.textContent = t || ''; m.hidden = !t; m.classList.toggle('err', !!err);
@@ -2546,9 +2573,9 @@ function ccMake() {
   var mail = g('chkFseMail'), region = g('chkRegion');
   var mf = document.getElementById('chkFseMail').closest('.calc-field'), rf = document.getElementById('chkRegion').closest('.calc-field');
   mf.classList.remove('miss'); rf.classList.remove('miss');
-  if (!region) { rf.classList.add('miss'); ccMsg('지역을 선택해 주세요 — 드라이브 보관 폴더(지역/월)를 정합니다.', true); document.getElementById('chkRegion').focus(); return; }
-  if (mail && !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(mail)) {
-    mf.classList.add('miss'); ccMsg('내 메일 주소 형식을 확인해 주세요 (한 개만).', true);
+  if (!region) { rf.classList.add('miss'); ccMsg('위 TS 기록에서 지역을 선택해 주세요 — 드라이브 보관 폴더(지역/월)를 정합니다.', true); document.getElementById('chkRegion').focus(); return; }
+  if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(mail)) {
+    mf.classList.add('miss'); ccMsg(mail ? '담당 FSE 메일주소 형식을 확인해 주세요 (한 개만).' : '담당 FSE 메일주소를 입력해 주세요 — 서명된 확인서 PDF를 받을 주소입니다.', true);
     document.getElementById('chkFseMail').focus(); return;
   }
   var rec = {
@@ -2718,6 +2745,9 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
   if (!document.getElementById('chkDate').value) document.getElementById('chkDate').value = isoToday();
+  document.getElementById('chkRegion').addEventListener('change', function() { applyRegionMail(); saveChecks(); });
+  document.getElementById('chkFseMail').addEventListener('input', function() { if (this.value.trim()) { this.closest('.calc-field').classList.remove('miss'); ccMsg(''); } });
+  if (document.getElementById('chkRegion').value && !document.getElementById('chkMailTo').value.trim()) applyRegionMail();
   renderDue();
   if (meta && meta.sig) { sigData = meta.sig; sigTime = meta.sigTime || ''; }
   initSig();
