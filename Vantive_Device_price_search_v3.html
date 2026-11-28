@@ -243,18 +243,23 @@ flex-shrink:0;-webkit-tap-highlight-color:transparent;}
 .prng-sub{font-size:11px;color:var(--text3);font-variant-numeric:tabular-nums;}
 .prng-reset{border:0;background:var(--plum-light);color:var(--plum);border-radius:20px;padding:3px 10px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;margin-left:auto;transition:opacity .15s;}
 .prng-reset[hidden]{display:inline-block;visibility:hidden;}
-.prng{position:relative;height:28px;margin:44px 14px 2px;max-width:560px;touch-action:none;user-select:none;-webkit-user-select:none;}
+.prng{position:relative;height:28px;margin:70px 14px 2px;max-width:560px;touch-action:none;user-select:none;-webkit-user-select:none;}
 .prng-track{position:absolute;left:0;right:0;top:12px;height:4px;border-radius:2px;background:rgba(114,37,107,0.14);}
 .prng-fill{position:absolute;top:0;height:4px;border-radius:2px;background:var(--plum);}
 .prng-th{position:absolute;top:0;left:0;width:28px;height:28px;margin-left:-14px;padding:0;border:3px solid var(--white);border-radius:50%;background:var(--plum);box-shadow:0 2px 8px rgba(88,24,79,0.28);cursor:grab;touch-action:none;will-change:transform;}
 .prng-th:active{cursor:grabbing;}
 .prng-th:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(114,37,107,0.35),0 2px 8px rgba(88,24,79,0.28);}
-.prng-tip{position:absolute;left:0;bottom:38px;padding:5px 10px;border-radius:10px;background:var(--plum);color:var(--cream);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;transform-origin:50% 100%;will-change:transform,opacity;pointer-events:none;}
+.prng-tip{position:absolute;left:0;bottom:64px;padding:5px 10px;border-radius:10px;background:var(--plum);color:var(--cream);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;transform-origin:50% 100%;will-change:transform,opacity;pointer-events:none;}
 .prng-ticks{position:relative;height:14px;margin:4px 14px 0;max-width:560px;font-size:10px;color:var(--text3);font-variant-numeric:tabular-nums;}
 .prng-ticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;}
 .prng-ticks span:first-child{transform:none;}
 .prng-ticks span:last-child{transform:translateX(-100%);}
 .sbar .prng-on{color:var(--plum);font-weight:600;}
+/* 2026-11-28 가격대별 품목 수 막대 (Install Base Viewer 설치 연도 막대와 같은 모양, 손잡이 눈금과 같은 경계 29칸, 선택한 Device Group 기준) */
+.prng-hist{position:absolute;left:0;right:0;bottom:16px;height:40px;display:flex;align-items:flex-end;gap:1px;pointer-events:none;}
+.prng-hist i{flex:1 1 0;min-width:0;min-height:1px;border-radius:2px 2px 0 0;background:rgba(114,37,107,0.12);transition:background .2s,height .3s cubic-bezier(.22,1,.36,1);}
+.prng-hist i.in{background:rgba(114,37,107,0.38);}
+@media(prefers-reduced-motion:reduce){.prng-hist i{transition:background .2s;}}
 
 /* ══ 휴대폰 헤더 자동 숨김 (2026-11-27 후속164, TS Billing Backlog 후속163과 같은 방식) ══
    아래로 스크롤하면 헤더가 위로 사라지고 위로 스크롤하면 다시 내려옴. 안내 줄(notice-bar)은 휴대폰에서 내용과 함께 스크롤. */
@@ -312,6 +317,7 @@ flex-shrink:0;-webkit-tap-highlight-color:transparent;}
 <div class="frow" id="priceRow">
   <div class="prow-head"><div class="flbl">Price Range</div><span class="prng-sub" id="prngSub">부가세 별도 · 전체 금액</span><button type="button" class="prng-reset" id="prngReset" hidden>전체</button></div>
   <div class="prng" id="prng">
+    <div class="prng-hist" id="prngHist" aria-hidden="true"></div>
     <span class="prng-tip" id="prngTa"></span><span class="prng-tip" id="prngTb"></span><span class="prng-tip" id="prngTm"></span>
     <div class="prng-track"><span class="prng-fill" id="prngFill"></span></div>
     <button type="button" class="prng-th" id="prngA" role="slider" aria-label="최소 금액 (부가세 별도)"></button>
@@ -377,6 +383,7 @@ function hl(txt,q){
 function fmt(n){return Number(n).toLocaleString('ko-KR')+'원';}
 
 function go(){
+  if(window.prngHistUpdate)window.prngHistUpdate();
   var q=SQ.trim().toLowerCase();
   var filtered=ITEMS.filter(function(it){
     if(GF!=='all' && it.grp!==GF)return false;
@@ -490,12 +497,33 @@ var PR_MIN=1000, PR_MAX=70000000, PR_LO=PR_MIN, PR_HI=PR_MAX;
     var s=document.createElement('span');s.style.left=(toV(w)/MAX*100)+'%';s.textContent=won(w).replace('원','');ticks.appendChild(s);
   });
 
+  // 가격대별 품목 수 막대 — 손잡이 눈금과 같은 1·1.5·2·3·5·7 경계(1,000원~7,000만원, 29칸, 칸 폭은 로그 눈금 비례),
+  // 높이는 칸 폭당 품목 수. 지금 고른 Device Group의 품목만 셈 (검색어·금액 범위와는 무관)
+  var EDGES=[]; for(var e=3;e<=7;e++)NICE.forEach(function(n){var w=Math.round(n*Math.pow(10,e));if(w>=PR_MIN&&w<=PR_MAX)EDGES.push(w);});
+  var NB=EDGES.length-1, hist=$('prngHist'), bars=[];
+  for(var bi=0;bi<NB;bi++){var bel=document.createElement('i');bel.style.flexGrow=Math.log10(EDGES[bi+1]/EDGES[bi]).toFixed(4);hist.appendChild(bel);bars.push(bel);}
+  function binOf(w){for(var j=NB-1;j>0;j--)if(w>=EDGES[j])return j;return 0;}
+  function histCount(){
+    var c=[]; for(var j=0;j<NB;j++)c.push(0);
+    ITEMS.forEach(function(it){if(GF==='all'||it.grp===GF)c[binOf(it.excl)]++;});
+    var d=c.map(function(n,j){return n/Math.log10(EDGES[j+1]/EDGES[j]);}), peak=Math.max.apply(null,d)||1;
+    bars.forEach(function(b,j){
+      b.style.height=(c[j]?Math.max(4,d[j]/peak*100):0)+'%';
+      b.title=won(EDGES[j])+' – '+won(EDGES[j+1])+' · '+c[j]+'개';
+    });
+  }
+  function histMark(full){
+    bars.forEach(function(b,j){var mid=toV(Math.sqrt(EDGES[j]*EDGES[j+1]));b.classList.toggle('in',!full&&mid>=va.t&&mid<=vb.t);});
+  }
+  window.prngHistUpdate=histCount;
+  histCount();
+
   function apply(){
     var lo=va.t<=0.5?PR_MIN:toWon(va.t), hi=vb.t>=MAX-0.5?PR_MAX:toWon(vb.t);
     var key=lo+'-'+hi; if(key===lastKey)return; lastKey=key;
     PR_LO=lo<=PR_MIN?0:lo; PR_HI=hi>=PR_MAX?Infinity:hi;
     var full=PR_LO===0&&PR_HI===Infinity;
-    reset.hidden=full;
+    reset.hidden=full; histMark(full);
     var txt=full?'':(PR_LO===0?won(hi)+' 이하':PR_HI===Infinity?won(lo)+' 이상':won(lo)+' – '+won(hi));
     sub.textContent='부가세 별도 · '+(full?'전체 금액':txt);
     sbarEl.innerHTML=full?'':' &middot; <span class="prng-on">'+txt+'</span>';
