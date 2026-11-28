@@ -1822,6 +1822,9 @@ rotateBanner();   // 페이지 읽는 즉시 이번 주 이미지로 (로그인 
   function saveMyPost(id, tok){ const m=getMyPosts(); m[id]=tok; localStorage.setItem(MY_POSTS_KEY, JSON.stringify(m)); }
   function removeMyPost(id)   { const m=getMyPosts(); delete m[id]; localStorage.setItem(MY_POSTS_KEY, JSON.stringify(m)); }
   function genToken()         { return (typeof crypto.randomUUID==='function') ? crypto.randomUUID() : Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2); }
+  /* 글에는 삭제 비밀값의 SHA-256(tokenHash)만 저장 — 비밀값은 쓴 사람 브라우저에만 (2026-11-29 보안점검) */
+  async function fbHash(s)    { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2,'0')).join(''); }
+  const FB_CONSOLE_DOC = id => 'https://console.firebase.google.com/project/techwiki-opinion-board/firestore/data/~2F' + FB_COLLECTION + '~2F' + encodeURIComponent(id);
 
   function getFbDB() {
     if (_fbInited) return fbDB;
@@ -1945,9 +1948,9 @@ rotateBanner();   // 페이지 읽는 즉시 이번 주 이미지로 (로그인 
       fbUnsub = db.collection(FB_COLLECTION).orderBy('createdAt','desc').limit(100)
         .onSnapshot(
           snap => {
-            const posts = snap.docs.map(d => {
+            const posts = snap.docs.filter(d => !d.data().deleted).map(d => {
               const v = d.data();
-              return { id: d.id, name: v.name, msg: v.msg, authorToken: v.authorToken, ts: v.createdAt ? v.createdAt.toMillis() : (v.ts || Date.now()) };
+              return { id: d.id, name: v.name, msg: v.msg, ts: v.createdAt ? v.createdAt.toMillis() : (v.ts || Date.now()) };
             });
             fbRender(posts);
           },
@@ -1978,7 +1981,7 @@ rotateBanner();   // 페이지 읽는 즉시 이번 주 이미지로 (로그인 
       const authorToken = genToken();
       if (db) {
         const ref = await db.collection(FB_COLLECTION).add({
-          name, msg, authorToken,
+          name, msg, tokenHash: await fbHash(authorToken),
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
         saveMyPost(ref.id, authorToken); // 내 글로 localStorage에 저장
@@ -2005,11 +2008,18 @@ rotateBanner();   // 페이지 읽는 즉시 이번 주 이미지로 (로그인 
   /* ── 게시판 글 삭제 ─────────────────────────────── */
   async function fbDelete(docId) {
     if (!docId) return;
-    if (!confirm('이 의견을 삭제하시겠습니까?')) return;
     const db = getFbDB();
+    const myTok = getMyPosts()[docId];
+    /* 다른 사람 글(관리자 모드)은 보안 규칙상 페이지에서 지울 수 없음 → Firebase 콘솔의 그 문서로 이동 */
+    if (db && !myTok) {
+      if (confirm('다른 사람의 글은 Firebase 콘솔에서 삭제합니다.\n콘솔의 이 글 문서를 새 탭으로 열까요?')) window.open(FB_CONSOLE_DOC(docId), '_blank', 'noopener');
+      return;
+    }
+    if (!confirm('이 의견을 삭제하시겠습니까?')) return;
     try {
       if (db) {
-        await db.collection(FB_COLLECTION).doc(docId).delete();
+        /* 내 글 삭제 = 내용 비우고 삭제 표시(규칙이 비밀값 해시를 확인). 문서 자체는 관리자가 콘솔에서 정리 */
+        await db.collection(FB_COLLECTION).doc(docId).update({ deleted: true, name: '', msg: '', delToken: myTok });
       } else {
         // localStorage fallback
         let arr = [];
@@ -2021,7 +2031,7 @@ rotateBanner();   // 페이지 읽는 즉시 이번 주 이미지로 (로그인 
       removeMyPost(docId);
     } catch(e) {
       console.warn('삭제 실패:', e);
-      alert('삭제에 실패했습니다. 잠시 후 다시 시도해주세요.');
+      alert('삭제하지 못했습니다. 보안 강화(2026-11-29) 이전에 쓴 글이면 관리자에게 삭제를 요청해 주세요.');
     }
   }
 
