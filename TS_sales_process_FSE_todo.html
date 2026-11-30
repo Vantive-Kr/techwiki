@@ -1313,7 +1313,8 @@ section:has(> .stage) { counter-reset: todo; }
 .chk-src { color: #9B879A; font-size: 0.85em; }
 .sign-who { display: grid; gap: 0.9rem; }
 .sign-date { margin: 0; font-size: 0.78rem; color: #9B879A; }
-.chk-more { margin-top: 0.9rem; font-size: 0.88rem; }
+.chk-more { margin-top: 0.9rem; font-size: 0.82rem; color: var(--text-muted); text-align: center; }
+.chk-more a { color: var(--accent); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(114,37,107,.35); text-underline-offset: 3px; }
 .rp-sec { font-size: 14px; font-weight: 800; color: #72256B; margin: 16px 0 6px; }
 .rp-meta td.rp-wide { width: auto; }
 .rp-list .rp-box { width: 28px; font-size: 15px; font-weight: 800; color: #105742; }
@@ -1536,8 +1537,15 @@ h3 { margin: 1.25rem 0 0.6rem; }
 .cc-card { margin: 1.4rem 0 0; padding: 1rem 1.1rem 1.05rem; border-radius: 14px; background: rgba(114,37,107,0.045); border: 1px solid rgba(114,37,107,0.16); }
 .theme-dark .cc-card { background: rgba(199,123,189,0.07); border-color: rgba(199,123,189,0.2); }
 .cc-head { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.85rem; }
-.cc-tag { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.95rem; font-weight: 800; color: var(--accent); }
+.cc-tag { display: flex; align-items: center; gap: 0.4rem; font-size: 0.95rem; font-weight: 800; color: var(--accent); }
 .cc-tag svg { width: 17px; height: 17px; }
+.cc-guide { margin-left: auto; display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.75rem; font-weight: 700; color: var(--accent); text-decoration: none; padding: 0.15rem 0.1rem; white-space: nowrap; }
+.cc-guide { text-decoration: underline; text-decoration-color: rgba(114,37,107,.35); text-decoration-thickness: 1.5px; text-underline-offset: 4px; transition: text-decoration-color .2s ease; }
+.cc-guide:hover, .cc-guide:focus-visible { text-decoration-color: currentColor; }
+.cc-guide .go { transition: transform .2s ease; } .cc-guide:hover .go { transform: translateX(2px); }
+.cc-tag { flex-wrap: wrap; row-gap: 0.15rem; } .cc-tag > svg, .cc-opt, .cc-guide { flex: none; } .cc-opt { white-space: nowrap; }
+.cc-guide svg { width: 14px; height: 14px; }
+@media print { .cc-guide { display: none; } }
 .cc-opt { font-style: normal; font-size: 0.66rem; font-weight: 800; color: var(--text-muted); border: 1px solid var(--rule); border-radius: 999px; padding: 0.05rem 0.45rem; margin-left: 0.2rem; }
 .cc-desc { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.65; }
 .cc-desc strong { color: var(--text); }
@@ -1878,7 +1886,7 @@ h3 { margin: 1.25rem 0 0.6rem; }
   <section aria-labelledby="chk-title" data-reveal>
     <div class="section-label"><span class="label-bar"></span>FIELD CHECKLIST</div>
     <h2 id="chk-title">유상 서비스 요청 및 고객 확인서</h2>
-    <p class="section-desc">요청 정보 입력 → 고객과 <strong>동의 사항 5가지</strong> 확인 → 고객 서명 → <strong>PDF 저장 · 메일 보내기</strong> → 초기화. 확인 시각은 자동 기록됩니다. <strong>병원 방문 시 고객 서명이 원칙</strong>이며, 방문 전에 받아야 할 때만 아래 <strong>방문 전 링크 보내기</strong>를 쓰세요. <span class="chk-src">(고객 확인서 Rev.D 양식)</span></p>
+    <p class="section-desc"><strong>현장 서명이 원칙</strong> · 입력 → 동의 5개 → 서명 → PDF·메일 <span class="chk-src">(Rev.D 양식)</span></p>
     <div class="role-legend" aria-label="칸 색 안내"><span><i class="sw-staff"></i>초록 칸 = 직원(FSE) 입력 · 나머지는 고객 확인·서명</span></div>
     <p class="chk-sub">① 서비스 요청 정보<span class="who who-staff">직원 입력</span></p>
     <div class="chk-meta">
@@ -1931,8 +1939,8 @@ h3 { margin: 1.25rem 0 0.6rem; }
       <p class="sign-privacy"><b>개인정보 수집·이용 안내</b> · 수집 항목: 부서명, 고객명, 서명, 확인 시각 · 목적: 유상 서비스 요청 확인, 거래 증빙 및 세금계산서 처리 · 보유 기간: 거래 종료 후 5년 뒤 파기 · 문의: 담당 FSE <span class="chk-src">(서명 전 고객에게 보여 주세요)</span></p>
     </div>
     <div class="cc-card" id="ccCard">
-      <div class="cc-head"><span class="cc-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>방문 전 고객에게 링크 보내기 <em class="cc-opt">선택</em></span>
-        <span class="cc-desc"><strong>원칙은 방문 시 위 화면에서 고객 서명</strong>입니다. 거래처 방문 전에 미리 받아야 할 때만, ① 요청 정보와 TS 기록(담당 FSE·지역)을 넣고 링크를 만들어 고객에게 보내세요. 고객은 Techwiki가 아닌 <strong>이 확인서만</strong> 열어 작성·서명하고 제출만 누르면, PDF가 <strong>Vantive 구글 드라이브(지역/월 폴더)에 자동 저장</strong>됩니다. 제출되면 담당 FSE 메일로도 PDF가 자동 발송됩니다.</span></div>
+      <div class="cc-head"><span class="cc-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>방문 전 고객에게 링크 보내기 <em class="cc-opt">선택</em><a class="cc-guide" href="customer-confirm-guide.html" target="_blank" rel="noopener" title="링크 서명 사용 가이드 (새 창)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>가이드 보기<span class="go" aria-hidden="true">›</span></a></span>
+        <span class="cc-desc">방문 전 꼭 필요할 때만. 고객이 서명·제출하면 PDF가 <strong>드라이브에 저장</strong>되고 <strong>담당 FSE에게 메일</strong>로 갑니다.</span></div>
       <div class="cc-row1">
         <label class="calc-field"><span>PDF 받을 담당 FSE 메일주소 <em class="req">필수</em></span><input type="email" id="chkFseMail" placeholder="예: name@vantive.com" autocomplete="email"></label>
         <button type="button" class="cc-make" id="ccMakeBtn" onclick="ccMake()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>병원 링크 만들기</span></button>
@@ -1949,8 +1957,7 @@ h3 { margin: 1.25rem 0 0.6rem; }
       </div>
     </div>
         <div class="chk-done" id="chkDone" hidden>동의 사항 5가지를 모두 확인했습니다 — <strong>고객 서명</strong>을 받고 PDF로 저장하세요. 작업이 끝나면 <a href="#" onclick="goStage('s3'); return false;">완료 당일 할 일 보기 →</a></div>
-    <div class="callout chk-more">보증·계약 만료 확인, 작업 확인서, 완료 내역·최종 견적서 전달, 긴급 수리·할인 사전 승인은 <a href="#" onclick="selectTop('todo', true); return false;">단계별 To-Do</a>에서 챙기세요.</div>
-    <div class="callout pine">이 절차는 엔지니어가 제공한 서비스가 <strong>정상적으로 매출과 현금으로 전환되도록 보호하는 장치</strong>입니다.</div>
+    <p class="chk-more">보증 확인·작업 확인서·할인 승인 등은 <a href="#" onclick="selectTop('todo', true); return false;">단계별 To-Do</a>에서</p>
   </section>
   </div><!-- /top-chk -->
 
