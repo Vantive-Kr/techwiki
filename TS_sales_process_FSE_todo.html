@@ -1597,31 +1597,21 @@ h3 { margin: 1.25rem 0 0.6rem; }
 @media print { .cc-card { display: none !important; } }
 </style>
 <style id="role-color">
-/* 2026-11-30 입력 주체 구분 — 직원(FSE) 입력 칸 = 연한 초록, 고객 입력·서명 = 연한 노랑 영역 */
-:root { --staff-bg: #EEF5F0; --staff-bd: #C9DDD0; --cust-bg: #FFF7E3; --cust-bd: #EAD6A4; --cust-in: #FFFCF3; --cust-ink: #8A6414; }
-.theme-dark { --staff-bg: rgba(108,160,122,0.13); --staff-bd: rgba(108,160,122,0.35); --cust-bg: rgba(214,170,80,0.08); --cust-bd: rgba(214,170,80,0.3); --cust-in: rgba(214,170,80,0.06); --cust-ink: #E2C27A; }
+/* 2026-11-30 입력 주체 구분 — 직원(FSE) 입력 칸만 연한 초록. 고객 영역은 기존 디자인 그대로(색 상자 없음, 사용자 요청) */
+:root { --staff-bg: #EEF5F0; --staff-bd: #C9DDD0; }
+.theme-dark { --staff-bg: rgba(108,160,122,0.13); --staff-bd: rgba(108,160,122,0.35); }
 .chk-meta .calc-field input, .chk-meta select, .cc-row1 .calc-field input { background: var(--staff-bg) !important; border-color: var(--staff-bd) !important; }
 .chk-meta .calc-field input:focus, .chk-meta select:focus, .cc-row1 .calc-field input:focus { background: var(--surface) !important; border-color: var(--accent) !important; }
 .chk-meta .calc-field.miss input { border-color: var(--negative) !important; }
-.cust-zone { background: var(--cust-bg); border: 1px solid var(--cust-bd); border-radius: 14px; padding: 0.2rem 1rem 1rem; }
-.cust-zone #chkList { border-top: none; }
-.cust-zone #chkList li:last-child { border-bottom: none; }
-.cust-zone .sign-box { margin-top: 0.8rem; background: transparent; border: none !important; border-top: 1px dashed var(--cust-bd) !important; border-radius: 0; padding: 1rem 0 0; }
-.cust-zone .sign-who input, .cust-zone .sig-pad { background: var(--cust-in) !important; border-color: var(--cust-bd) !important; }
-.cust-zone .sign-who input:focus { border-color: var(--accent) !important; }
-.cust-zone .sig-pad.has { border-style: solid; border-color: var(--positive) !important; }
-.cust-zone .sign-privacy { background: rgba(255,255,255,0.6); }
-.theme-dark .cust-zone .sign-privacy { background: rgba(0,0,0,0.15); }
 .who { display: inline-block; vertical-align: 0.1em; margin-left: 0.45rem; padding: 0.05rem 0.55rem; border-radius: 999px; font-size: 0.68rem; font-weight: 800; letter-spacing: 0; border: 1px solid; }
 .who-staff { background: var(--staff-bg); border-color: var(--staff-bd); color: var(--positive); }
-.who-cust { background: var(--cust-bg); border-color: var(--cust-bd); color: var(--cust-ink); }
+.who-cust { background: rgba(114,37,107,0.06); border-color: rgba(114,37,107,0.2); color: #72256B; }
+.theme-dark .who-cust { background: rgba(199,123,189,0.1); border-color: rgba(199,123,189,0.3); color: #D9A6D1; }
 .role-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; margin: -0.2rem 0 1rem; font-size: 0.76rem; color: var(--text-muted); }
 .role-legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
 .role-legend i { width: 14px; height: 14px; border-radius: 4px; border: 1px solid; display: inline-block; }
 .role-legend .sw-staff { background: var(--staff-bg); border-color: var(--staff-bd); }
-.role-legend .sw-cust { background: var(--cust-bg); border-color: var(--cust-bd); }
-@media (max-width: 600px) { .cust-zone { padding: 0.1rem 0.75rem 0.85rem; border-radius: 12px; } }
-@media print { .cust-zone { background: none; border: none; padding: 0; } .role-legend, .who { display: none; } }
+@media print { .role-legend, .who { display: none; } }
 </style>
 </head>
 <body>
@@ -1889,7 +1879,7 @@ h3 { margin: 1.25rem 0 0.6rem; }
     <div class="section-label"><span class="label-bar"></span>FIELD CHECKLIST</div>
     <h2 id="chk-title">유상 서비스 요청 및 고객 확인서</h2>
     <p class="section-desc">요청 정보 입력 → 고객과 <strong>동의 사항 5가지</strong> 확인 → 고객 서명 → <strong>PDF 저장 · 메일 보내기</strong> → 초기화. 확인 시각은 자동 기록됩니다. <strong>병원 방문 시 고객 서명이 원칙</strong>이며, 방문 전에 받아야 할 때만 아래 <strong>방문 전 링크 보내기</strong>를 쓰세요. <span class="chk-src">(고객 확인서 Rev.D 양식)</span></p>
-    <div class="role-legend" aria-label="칸 색 안내"><span><i class="sw-staff"></i>직원(FSE) 입력</span><span><i class="sw-cust"></i>고객 확인·입력·서명</span></div>
+    <div class="role-legend" aria-label="칸 색 안내"><span><i class="sw-staff"></i>초록 칸 = 직원(FSE) 입력 · 나머지는 고객 확인·서명</span></div>
     <p class="chk-sub">① 서비스 요청 정보<span class="who who-staff">직원 입력</span></p>
     <div class="chk-meta">
       <label class="calc-field"><span>병원명 <em class="req">필수</em></span><input type="text" id="chkHosp" placeholder="예: 밴티브 대학병원" autocomplete="off"></label>
@@ -1918,7 +1908,6 @@ h3 { margin: 1.25rem 0 0.6rem; }
       </span>
     </div>
     <p class="mail-note" id="mailNote" role="status" hidden></p>
-    <div class="cust-zone">
     <ul class="chk" id="chkList">
       <li><label><input type="checkbox"><span>고객께서 의뢰하신 본 점검은 <strong>유상 서비스 대상</strong>입니다.</span></label><input type="datetime-local" class="chk-d" aria-label="확인 일시" hidden></li>
       <li><label><input type="checkbox"><span>서비스 비용에는 <strong>기술료 및 부품 교체 비용</strong>이 포함되며, 자세한 사항은 견적서를 참조하시기 바랍니다.</span></label><input type="datetime-local" class="chk-d" aria-label="확인 일시" hidden></li>
@@ -1940,7 +1929,6 @@ h3 { margin: 1.25rem 0 0.6rem; }
         </div>
       </div>
       <p class="sign-privacy"><b>개인정보 수집·이용 안내</b> · 수집 항목: 부서명, 고객명, 서명, 확인 시각 · 목적: 유상 서비스 요청 확인, 거래 증빙 및 세금계산서 처리 · 보유 기간: 거래 종료 후 5년 뒤 파기 · 문의: 담당 FSE <span class="chk-src">(서명 전 고객에게 보여 주세요)</span></p>
-    </div>
     </div>
     <div class="cc-card" id="ccCard">
       <div class="cc-head"><span class="cc-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>방문 전 고객에게 링크 보내기 <em class="cc-opt">선택</em></span>
