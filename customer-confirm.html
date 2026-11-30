@@ -485,7 +485,7 @@ function renderDone(justSigned) {
   $('keepNote').textContent = isNaN(until) ? '' : '이 링크는 ' + fmtLocal(until.toISOString()).slice(0, 10) + '까지 열립니다. 병원 보관용이 필요하면 지금 PDF를 저장해 두세요.';
   const st = $('saveSt');
   if (justSigned) saveToDrive();
-  else if (DRIVE_URL) { st.hidden = false; st.className = 'save-st'; st.innerHTML = '<button type="button" class="linkbtn" id="saveAgain">Vantive 보관함 저장 확인</button>'; $('saveAgain').onclick = saveToDrive; }
+  else if (DRIVE_URL) { st.hidden = false; st.className = 'save-st'; st.innerHTML = '<button type="button" class="linkbtn" id="saveAgain">Vantive 전달 확인</button>'; $('saveAgain').onclick = saveToDrive; }
   else st.hidden = true;
   $('docView').innerHTML = ''; $('docView').appendChild(buildReport());
   document.title = '고객 확인서(서명 완료) · ' + (rec.hospital || 'Vantive');
@@ -572,7 +572,7 @@ async function saveToDrive() {
   } catch (e) {
     console.error('[drive]', e);
     st.className = 'save-st err';
-    st.innerHTML = '보관함 저장에 실패했습니다 (제출은 완료). <button type="button" class="linkbtn" id="saveRetry">다시 시도</button>';
+    st.innerHTML = '전달에 실패했습니다 (제출은 완료). <button type="button" class="linkbtn" id="saveRetry">다시 시도</button>';
     $('saveRetry').onclick = saveToDrive;
   }
 }
