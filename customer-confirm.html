@@ -560,7 +560,7 @@ const DRIVE_URL = 'https://script.google.com/macros/s/AKfycbzgmH4R0iTRqUkt9B0_w7
 async function saveToDrive() {
   const st = $('saveSt');
   if (!DRIVE_URL) { st.hidden = true; return; }
-  st.hidden = false; st.className = 'save-st ing'; st.innerHTML = '<span class="spin-s"></span>Vantive 보관함에 저장 중…';
+  st.hidden = false; st.className = 'save-st ing'; st.innerHTML = '<span class="spin-s"></span>Vantive에 전달하는 중…';
   try {
     const pdf = await makePdf();
     const b64 = pdf.output('datauristring').split(',').pop();
