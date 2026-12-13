@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <script src="tw-guard.js" data-scope="staff"></script>
-<title>Techwiki 방문 통계</title>
+<title>Techwiki Visit Statistics</title>
 <style>
   :root {
     --plum: #72256B; --plum-d: #58184F; --pine: #105742;
@@ -24,6 +24,15 @@
   header h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
               color: rgba(255,250,235,.62); }
   header .sub { font-size: 12.5px; color: rgba(255,255,255,.82); margin-top: 3px; letter-spacing: 0; text-transform: none; }
+  .hdr-right { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; flex-shrink: 0; }
+  .hdr-tools { display: flex; align-items: center; gap: 10px; }
+  .upd { font-size: 11px; font-weight: 600; color: rgba(255,250,235,.72); letter-spacing: .3px; white-space: nowrap; }
+  .upd b { color: #fff; font-weight: 700; }
+  .xbtn { height: 36px; border-radius: 11px; border: 1.5px solid rgba(255,250,235,.26); background: rgba(0,0,0,.18); color: #fff;
+          display: inline-flex; align-items: center; gap: 7px; padding: 0 14px; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .xbtn:hover { background: rgba(0,0,0,.3); }
+  .xbtn:disabled { opacity: .65; cursor: progress; }
+  .xbtn svg { width: 15px; height: 15px; }
   .who { display: flex; align-items: center; gap: 8px; font-size: 12.5px; flex-shrink: 0; }
   .who button { background: rgba(0,0,0,.22); color: #fff; border: 1px solid rgba(255,255,255,.35);
                 border-radius: 999px; padding: 6px 12px; font: inherit; cursor: pointer; }
@@ -41,6 +50,11 @@
                 font-size: 13px; color: var(--text2); cursor: pointer; white-space: nowrap; }
   .seg button[aria-pressed="true"] { background: #fff; color: var(--plum); font-weight: 700;
                                      box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  .custom { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; font-size: 13px; color: var(--text2); flex-wrap: wrap; }
+  .custom input[type=date] { font: inherit; font-size: 13.5px; color: var(--text); background: #fff; border: 1px solid var(--line);
+                             border-radius: 10px; padding: 5px 8px; min-width: 0; }
+  .custom input[type=date]:focus { outline: 2px solid rgba(114,37,107,.35); outline-offset: 1px; }
+  .custom .span { color: var(--text3); font-size: 12.5px; white-space: nowrap; }
   .flabel { font-size: 12px; color: var(--text3); font-weight: 700; letter-spacing: .06em; margin-right: 6px; }
   .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
   .tile { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
@@ -90,13 +104,64 @@
   #tip b { font-weight: 700; }
   .foot { font-size: 12px; color: var(--text3); line-height: 1.6; margin: 6px 2px 20px; }
   [hidden] { display: none !important; }
+  /* 방문 추이 카드 (Billing Backlog '미청구 금액 추이'와 같은 형식) */
+  .trend { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "info side" "cw cw" "ax ax";
+           column-gap: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px 26px 14px; margin-bottom: 14px; }
+  .tr-info { grid-area: info; min-width: 0; }
+  .tr-lab { font-size: 16px; font-weight: 800; }
+  .tr-big { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; }
+  .tr-big b { font-size: 42px; font-weight: 800; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .tr-big small { font-size: 18px; color: var(--text2); }
+  .tr-sub { font-size: 14px; color: var(--text2); margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .tr-sub b { color: var(--text); font-weight: 700; }
+  .tr-side { grid-area: side; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  .tr-chip { padding: 6px 13px; border-radius: 99px; font-size: 14.5px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tr-chip small { font-weight: 500; opacity: .85; margin-left: 4px; font-size: 12.5px; }
+  .tr-chip.up { background: #E3EFE8; color: #105742; }
+  .tr-chip.dn { background: #F6E3E1; color: #9A4A42; }
+  .tr-chip.eq { background: #F1EAEF; color: var(--text2); }
+  .tr-leg { display: flex; gap: 14px; font-size: 12.5px; color: var(--text2); }
+  .tr-leg i { display: inline-block; width: 18px; height: 0; border-top: 2.4px solid var(--plum); vertical-align: middle; margin-right: 5px; }
+  .tr-leg i.prev { border-top: 2px dashed #A898A6; }
+  .tr-note { font-size: 11.5px; color: var(--text3); max-width: 420px; text-align: right; line-height: 1.5; }
+  .tr-cw { grid-area: cw; position: relative; margin: 12px 0 4px; }
+  .tr-chart { display: block; width: 100%; height: 120px; overflow: visible; touch-action: pan-y; }
+  .tr-line { stroke: var(--plum); }
+  .tr-prev { stroke: #A898A6; stroke-dasharray: 5 5; }
+  .tr-dot { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: var(--plum); box-shadow: 0 0 0 3px #fff; pointer-events: none; }
+  .tr-hv { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(114,37,107,.25); opacity: 0; pointer-events: none; }
+  .tr-ax { grid-area: ax; display: flex; justify-content: space-between; font-size: 12px; color: var(--text3); }
+  @media (prefers-reduced-motion: no-preference) {
+    .tr-line.draw { animation: trDraw .8s cubic-bezier(.22,1,.36,1) both; }
+    .tr-fill.draw { animation: trFade .8s ease both; }
+  }
+  @keyframes trDraw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+  @keyframes trFade { from { opacity: 0; } to { opacity: 1; } }
+  @media (max-width: 860px) {
+    .trend { grid-template-areas: "info chip" "cw cw" "ax ax" "leg leg" "note note"; column-gap: 10px; padding: 16px 14px 14px; }
+    .tr-side { display: contents; }
+    .tr-chip { grid-area: chip; align-self: start; font-size: 13px; padding: 5px 10px; }
+    .tr-chip small { display: block; margin: 1px 0 0; text-align: right; font-size: 11px; }
+    .tr-leg { grid-area: leg; margin-top: 10px; }
+    .tr-note { grid-area: note; max-width: none; text-align: left; margin-top: 6px; }
+    .tr-big b { font-size: 32px; }
+    .tr-chart { height: 100px; }
+  }
   @media (max-width: 860px) {
     .tiles { grid-template-columns: repeat(2, 1fr); }
     .row2 { grid-template-columns: 1fr; }
     .row2 .card { margin-bottom: 14px; }
   }
   @media (max-width: 560px) {
-    header { padding: 14px; } header h1 { font-size: 15px; }
+    header { padding: 14px; align-items: flex-start; } header h1 { font-size: 14px; letter-spacing: .08em; }
+    header .sub { font-size: 11.5px; }
+    header .sub .kst { display: none; }
+    .xbtn { height: 32px; padding: 0 10px; font-size: 12.5px; }
+    .xbtn .xl { display: none; }
+    .who span { display: none; }
+    .upd { font-size: 10px; }
+    .custom { margin-left: 0; margin-top: 6px; width: 100%; }
+    .custom input[type=date] { flex: 1 1 0; }
     main { padding: 10px; }
     .tile .v { font-size: 26px; }
     .hm { grid-template-columns: 22px repeat(24, minmax(0, 1fr)); gap: 2px; }
@@ -109,10 +174,16 @@
 <body>
 <header>
   <div>
-    <h1>Techwiki Visits</h1>
-    <div class="sub">방문 통계 · 관리자 전용 · 시각은 한국 시간</div>
+    <h1>Techwiki Visit Statistics</h1>
+    <div class="sub">방문 통계 · 관리자 전용<span class="kst"> · 시각은 한국 시간</span></div>
   </div>
-  <div class="who" id="who"></div>
+  <div class="hdr-right">
+    <div class="upd" id="upd"></div>
+    <div class="hdr-tools">
+      <button type="button" class="xbtn" id="xlsBtn" hidden title="지금 보이는 조건(기간·대상) 그대로 엑셀로 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><span class="xl">엑셀 저장</span></button>
+      <div class="who" id="who"></div>
+    </div>
+  </div>
 </header>
 
 <main>
@@ -125,7 +196,9 @@
   <div id="app" hidden>
     <div class="filters">
       <div><span class="flabel">기간</span><span class="seg" id="fRange">
-        <button data-v="7">7일</button><button data-v="30">30일</button><button data-v="90">90일</button><button data-v="365">1년</button>
+        <button data-v="7">7일</button><button data-v="30">30일</button><button data-v="90">90일</button><button data-v="365">1년</button><button data-v="custom">기간 선택</button>
+      </span><span class="custom" id="customBox" hidden>
+        <input type="date" id="dFrom" aria-label="시작일"> ~ <input type="date" id="dTo" aria-label="종료일"><span class="span" id="dSpan"></span>
       </span></div>
       <div><span class="flabel">대상</span><span class="seg" id="fEd">
         <button data-v="all">전체</button><button data-v="staff">직원용</button><button data-v="asp">ASP</button>
@@ -141,6 +214,29 @@
       <div class="tile"><div class="k">방문 기기 수</div><div class="v" id="tDev">-</div><div class="s">브라우저 기준 · 사람 수와 다를 수 있음</div></div>
       <div class="tile"><div class="k">휴대폰 비율</div><div class="v" id="tMob">-</div><div class="s" id="tMobS"></div></div>
     </div>
+
+    <section class="trend" id="trend">
+      <div class="tr-info">
+        <div class="tr-lab" id="trLab">방문 추이</div>
+        <div class="tr-big"><b id="trBig">0</b><small>건</small></div>
+        <div class="tr-sub" id="trSub"></div>
+      </div>
+      <div class="tr-side">
+        <span class="tr-chip eq" id="trChip"></span>
+        <div class="tr-leg"><span><i></i>이번 기간</span><span id="trLegPrev"><i class="prev"></i>직전 같은 기간</span></div>
+        <div class="tr-note" id="trNote"></div>
+      </div>
+      <div class="tr-cw" id="trCw">
+        <svg class="tr-chart" id="trChart" aria-hidden="true">
+          <defs><linearGradient id="trArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#72256B" stop-opacity=".26"/><stop offset="1" stop-color="#72256B" stop-opacity="0"/></linearGradient></defs>
+          <path id="trFill" class="tr-fill" fill="url(#trArea)"/>
+          <path id="trPrev" class="tr-prev" fill="none" stroke-width="2" stroke-linecap="round"/>
+          <path id="trLine" class="tr-line" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="tr-dot" id="trDot"></span><span class="tr-hv" id="trHv"></span>
+      </div>
+      <div class="tr-ax" id="trAx"></div>
+    </section>
 
     <div class="row2">
       <div class="card">
@@ -166,7 +262,7 @@
       기록 방식: 로그인 후 30분 넘게 쉬었다가 다시 열면 접속 1건, 메뉴를 열 때마다 페이지 1건(같은 페이지 1분 안 재열기는 1건).
       이름·이메일·IP는 남기지 않고 브라우저마다 무작위 번호만 남기므로 누가 봤는지는 알 수 없습니다.
       기록은 Firestore tw_visits(vantive-annual-leave)에 쌓이며 2026-12-13 이후부터 있습니다.
-      1년을 고르면 기록 수만큼 읽기가 발생하니(무료 하루 5만 건) 평소에는 30일을 권장합니다.
+      '기간 선택'에서는 달력으로 시작일·종료일을 직접 고를 수 있습니다(1년 넘는 기간도 가능 — 92일 이하는 막대, 그보다 길면 달력 칸). 긴 기간은 기록 수만큼 읽기가 발생하니(무료 하루 5만 건) 평소에는 30일을 권장합니다.
     </div>
   </div>
 </main>
@@ -197,8 +293,9 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = n => n.toLocaleString('ko-KR');
 
-  const st = { range: 30, ed: 'all', kind: 'visit' };
-  let rows = [], loadedRange = 0, auth = null, db = null;
+  const DATA_START = '2026-12-13';   // 기록 시작일(이전 날짜는 기록 없음)
+  const st = { range: 30, ed: 'all', kind: 'visit', from: 0, to: 0 };
+  let rows = [], loadedFrom = Infinity, auth = null, db = null;
 
   /* ── 툴팁 ── */
   const tip = $('tip');
@@ -222,6 +319,19 @@
   const dayKey = ms => { const p = kstParts(ms); return p.y + '-' + String(p.m + 1).padStart(2, '0') + '-' + String(p.d).padStart(2, '0'); };
   const kstMidnight = ms => Math.floor((ms + KST) / DAY) * DAY - KST;
   const startOf = range => kstMidnight(Date.now()) - (range - 1) * DAY;
+  const ymd = ms => dayKey(ms);
+  const fromYmd = v => Date.parse(v + 'T00:00:00+09:00');
+  const shortD = ms => { const p = kstParts(ms); return String(p.y).slice(2) + '.' + (p.m + 1) + '.' + p.d; };
+  /* 지금 고른 기간: from(그날 0시), toEnd(끝날 다음 날 0시), 일수, 이름 */
+  function period() {
+    const today = kstMidnight(Date.now());
+    if (st.range === 'custom' && st.from && st.to) {
+      const n = Math.round((st.to - st.from) / DAY) + 1;
+      return { from: st.from, toEnd: st.to + DAY, n, name: shortD(st.from) + ' ~ ' + shortD(st.to) + ' (' + fmt(n) + '일)' };
+    }
+    const r = st.range === 'custom' ? 30 : st.range;
+    return { from: startOf(r), toEnd: today + DAY, n: r, name: '최근 ' + (r === 365 ? '1년' : r + '일') };
+  }
 
   function level(n, max) {
     if (!n) return 'var(--empty)';
@@ -235,21 +345,156 @@
     const sync = () => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === String(st[key]))));
     box.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
-      st[key] = num ? +b.dataset.v : b.dataset.v; sync();
-      if (key === 'range' && st.range > loadedRange) load(); else render();
+      st[key] = num && b.dataset.v !== 'custom' ? +b.dataset.v : b.dataset.v; sync();
+      if (key === 'range') {
+        $('customBox').hidden = st.range !== 'custom';
+        if (st.range === 'custom') initCustom();
+        refresh();
+      } else render();
     });
     sync();
   }
 
+  /* 기간 선택(달력) — 처음 열면 지금 보던 기간으로 채움 */
+  function initCustom() {
+    const fi = $('dFrom'), ti = $('dTo'), today = ymd(Date.now());
+    const minD = DEMO ? ymd(startOf(730)) : DATA_START;
+    fi.min = ti.min = minD; fi.max = ti.max = today;
+    if (!st.from) { st.to = kstMidnight(Date.now()); st.from = Math.max(fromYmd(minD), startOf(365)); }
+    fi.value = ymd(st.from); ti.value = ymd(st.to);
+  }
+  function onDate() {
+    const fi = $('dFrom'), ti = $('dTo');
+    if (!fi.value || !ti.value) return;
+    let a = fromYmd(fi.value), b = fromYmd(ti.value);
+    if (a > b) { const t = a; a = b; b = t; fi.value = ymd(a); ti.value = ymd(b); }
+    st.from = a; st.to = b; refresh();
+  }
+  /* 이미 불러온 범위 안이면 다시 그리기만, 더 이른 날짜가 필요하면 다시 불러오기 */
+  /* 직전 같은 기간 — 기록 시작일보다 앞이면 비교하지 않음 */
+  const prevFromOf = p => p.from - p.n * DAY;
+  const compareMin = () => DEMO ? startOf(730) : fromYmd(DATA_START);
+  const needFrom = p => Math.max(compareMin(), prevFromOf(p));
+  function refresh() { const p = period(); if (needFrom(p) < loadedFrom) load(); else render(); }
+
+  /* ── 방문 추이 (이번 기간 곡선 + 직전 같은 기간 점선) ── */
+  let TR = null;
+  function renderTrend(P, kname) {
+    const match = r => r.kind === st.kind && (st.ed === 'all' || r.ed === st.ed);
+    const pf = prevFromOf(P), canCmp = pf >= compareMin();
+    const cur = rows.filter(r => match(r) && r.t >= P.from && r.t < P.toEnd);
+    const prev = canCmp ? rows.filter(r => match(r) && r.t >= pf && r.t < P.from) : [];
+    const today = kstMidnight(Date.now());
+    const days = Math.min(P.n, Math.round((Math.min(P.toEnd, today + DAY) - P.from) / DAY));   // 오늘 이후 칸은 그리지 않음
+    /* 선 모양: 27일 이하 하루 값 / 28~92일 7일 평균(주말 출렁임 제거) / 그보다 길면 1주 합계 */
+    const mode = P.n > 92 ? 'week' : P.n >= 28 ? 'ma' : 'day';
+    const bs = mode === 'week' ? 7 : 1;
+    const nb = Math.max(1, Math.ceil(days / bs));
+    const cnt = {};
+    rows.forEach(r => { if (match(r)) { const k = dayKey(r.t); cnt[k] = (cnt[k] || 0) + 1; } });
+    const dmin = compareMin();
+    const c1 = t => cnt[dayKey(t)] || 0;
+    const series = start => Array.from({ length: nb }, (_, i) => {
+      const t = start + i * bs * DAY;
+      if (mode === 'week') { let v = 0; for (let k = 0; k < 7; k++) v += c1(t + k * DAY); return v; }
+      if (mode === 'day') return c1(t);
+      let v = 0, m = 0; for (let k = 0; k < 7; k++) { const u = t - k * DAY; if (u >= dmin) { v += c1(u); m++; } } return m ? v / m : 0;
+    });
+    const raw = start => Array.from({ length: nb }, (_, i) => c1(start + i * DAY));
+    const A = series(P.from), B = canCmp ? series(pf) : null;
+    const RA = mode === 'ma' ? raw(P.from) : null, RB = mode === 'ma' && canCmp ? raw(pf) : null;
+    const tot = cur.length, ptot = prev.length;
+    $('trLab').textContent = '방문 추이 · ' + kname;
+    $('trBig').textContent = fmt(tot);
+    $('trSub').innerHTML = canCmp
+      ? '직전 ' + fmt(P.n) + '일 <b>' + fmt(ptot) + '건</b> → ' + esc(P.name) + ' <b>' + fmt(tot) + '건</b> · 하루 평균 ' + (tot / P.n).toFixed(1) + '건'
+      : esc(P.name) + ' <b>' + fmt(tot) + '건</b> · 하루 평균 ' + (tot / P.n).toFixed(1) + '건';
+    const chip = $('trChip');
+    if (!canCmp) { chip.className = 'tr-chip eq'; chip.innerHTML = '비교 기록 부족<small>직전 기간</small>'; }
+    else if (!ptot) { chip.className = 'tr-chip ' + (tot ? 'up' : 'eq'); chip.innerHTML = (tot ? '▲ 새 기록' : '±0') + '<small>직전 기간 0건</small>'; }
+    else {
+      const ch = (tot - ptot) / ptot * 100;
+      chip.className = 'tr-chip ' + (Math.abs(ch) < 0.05 ? 'eq' : ch > 0 ? 'up' : 'dn');
+      chip.innerHTML = (Math.abs(ch) < 0.05 ? '±' : ch > 0 ? '▲ ' : '▼ ') + Math.abs(ch).toFixed(1) + '%<small>직전 기간 대비</small>';
+    }
+    $('trLegPrev').style.display = canCmp ? '' : 'none';
+    $('trNote').textContent = (mode === 'day' ? '점 하나가 하루' : mode === 'ma' ? '선은 7일 평균(주말 출렁임 제거)' : '점 하나가 1주(7일 합계)') + (canCmp ? ' · 점선 = 바로 앞 같은 길이 기간' : ' · 직전 같은 기간이 기록 시작일(' + ymd(compareMin()) + ') 앞이라 비교하지 않음');
+    const lb = i => { const t = P.from + i * bs * DAY, p = kstParts(t); return (p.m + 1) + '/' + p.d + (bs === 1 ? '(' + DOW[p.w] + ')' : ' 주'); };
+    const yr = kstParts(P.from).y !== kstParts(P.toEnd - DAY).y;
+    const fd = t => { const p = kstParts(t); return (yr ? String(p.y).slice(2) + '.' : '') + (p.m + 1) + '/' + p.d; };
+    $('trAx').innerHTML = `<span>${fd(P.from)}</span><span>${fd(P.from + Math.floor(days / 2) * DAY)}</span><span>${fd(P.from + (days - 1) * DAY)}</span>`;
+    TR = { A, B, RA, RB, mode, nb, bs, lb, kname, pf, from: P.from, animate: true };
+    drawTrend();
+  }
+  function drawTrend() {
+    if (!TR) return;
+    const svg = $('trChart'), W = svg.clientWidth, H = svg.clientHeight || 120;
+    if (!W) return;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    const { A, B, nb } = TR;
+    const hi = Math.max(1, ...A, ...(B || [0])) * 1.12;
+    const xy = arr => arr.map((v, i) => [6 + (nb === 1 ? (W - 12) / 2 : i / (nb - 1) * (W - 12)), 8 + (1 - v / hi) * (H - 16)]);
+    const path = P => {
+      if (P.length === 1) return 'M' + (P[0][0] - 6) + ' ' + P[0][1] + ' L' + (P[0][0] + 6) + ' ' + P[0][1];
+      let d = 'M' + P[0][0].toFixed(2) + ' ' + P[0][1].toFixed(2);
+      for (let i = 0; i < P.length - 1; i++) {
+        const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+        const c1y = Math.min(H - 8, p1[1] + (p2[1] - p0[1]) / 6), c2y = Math.min(H - 8, p2[1] - (p3[1] - p1[1]) / 6);   // 0 아래로 꺼지지 않게
+        d += ' C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(2) + ' ' + c1y.toFixed(2) + ' ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(2) + ' ' + c2y.toFixed(2) + ' ' + p2[0].toFixed(2) + ' ' + p2[1].toFixed(2);
+      }
+      return d;
+    };
+    const PA = xy(A), dA = path(PA);
+    const line = $('trLine'), fill = $('trFill');
+    line.setAttribute('d', dA);
+    fill.setAttribute('d', dA + ' L' + PA[PA.length - 1][0].toFixed(2) + ' ' + H + ' L' + PA[0][0].toFixed(2) + ' ' + H + ' Z');
+    $('trPrev').setAttribute('d', B ? path(xy(B)) : '');
+    const last = PA[PA.length - 1], dot = $('trDot');
+    dot.style.left = (last[0] - 5.5) + 'px'; dot.style.top = (last[1] - 5.5) + 'px';
+    TR.XY = PA;
+    if (TR.animate) {
+      TR.animate = false;
+      const len = line.getTotalLength ? line.getTotalLength() : 1000;
+      line.style.setProperty('--len', len); line.style.strokeDasharray = len;
+      [line, fill].forEach(el => { el.classList.remove('draw'); void el.getBoundingClientRect(); el.classList.add('draw'); });
+      clearTimeout(TR.tm);
+      TR.tm = setTimeout(() => { line.style.strokeDasharray = ''; [line, fill].forEach(el => el.classList.remove('draw')); }, 900);   // 가려진 탭에서도 끝 모습으로
+    }
+  }
+  (function bindTrend() {
+    const svg = $('trChart'), hv = $('trHv');
+    function hover(e) {
+      if (!TR || !TR.XY) return;
+      const rc = svg.getBoundingClientRect(), x = e.clientX - rc.left;
+      let i = 0, best = 1e9;
+      TR.XY.forEach((p, k) => { const d = Math.abs(p[0] - x); if (d < best) { best = d; i = k; } });
+      hv.style.left = TR.XY[i][0] + 'px'; hv.style.opacity = 1;
+      let h;
+      if (TR.mode === 'ma') {
+        h = `${TR.lb(i)} · <b>${TR.kname} ${fmt(TR.RA[i])}건</b><br>7일 평균 ${TR.A[i].toFixed(1)}건` + (TR.B ? ` · 직전 기간 평균 ${TR.B[i].toFixed(1)}건` : '');
+      } else {
+        h = `${TR.lb(i)} · <b>${TR.kname} ${fmt(TR.A[i])}건</b>` + (TR.B ? ` · 직전 기간 ${fmt(TR.B[i])}건` : '');
+      }
+      showTip(e, h);
+    }
+    function out() { hv.style.opacity = 0; hideTip(); }
+    svg.addEventListener('pointermove', hover);
+    svg.addEventListener('pointerdown', hover);
+    svg.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') out(); });
+    document.addEventListener('pointerdown', e => { if (!svg.contains(e.target)) out(); });
+    addEventListener('resize', () => drawTrend());
+  })();
+
   /* ── 그리기 ── */
   function render() {
-    const from = startOf(st.range);
-    const R = rows.filter(r => r.t >= from && (st.ed === 'all' || r.ed === st.ed));
+    const P = period(), from = P.from;
+    const R = rows.filter(r => r.t >= from && r.t < P.toEnd && (st.ed === 'all' || r.ed === st.ed));
+    $('dSpan').textContent = st.range === 'custom' ? fmt(P.n) + '일' : '';
     const vis = R.filter(r => r.kind === 'visit'), pg = R.filter(r => r.kind === 'page');
     const devs = new Set(R.map(r => r.vid));
     const mobDevs = new Set(R.filter(r => r.dev === 'm').map(r => r.vid));
     $('tVisit').textContent = fmt(vis.length);
-    $('tVisitS').textContent = '하루 평균 ' + (vis.length / st.range).toFixed(1) + '건';
+    $('tVisitS').textContent = '하루 평균 ' + (vis.length / P.n).toFixed(1) + '건';
     $('tPage').textContent = fmt(pg.length);
     $('tPageS').textContent = vis.length ? '접속당 ' + (pg.length / vis.length).toFixed(1) + '페이지' : '';
     $('tDev').textContent = fmt(devs.size);
@@ -259,6 +504,7 @@
 
     const K = R.filter(r => r.kind === st.kind);
     const kname = st.kind === 'visit' ? '접속' : '페이지 열기';
+    renderTrend(P, kname);
 
     /* 요일 × 시간 */
     const g = Array.from({ length: 7 }, () => new Array(24).fill(0));
@@ -275,17 +521,17 @@
         hm.appendChild(c);
       }
     }
-    $('hmDesc').textContent = kname + ' 기준 · 칸이 진할수록 많음 · 최근 ' + (st.range === 365 ? '1년' : st.range + '일');
+    $('hmDesc').textContent = kname + ' 기준 · 칸이 진할수록 많음 · ' + P.name;
 
     /* 날짜별 — 90일 이하는 막대, 1년은 GitHub식 달력 */
     const byDay = {};
     K.forEach(r => { const k = dayKey(r.t); byDay[k] = (byDay[k] || 0) + 1; });
     const days = [];
-    for (let t = from; t <= Date.now(); t += DAY) days.push(t);
+    for (let t = from; t < P.toEnd && t <= Date.now(); t += DAY) days.push(t);
     const dmax = Math.max(1, ...days.map(t => byDay[dayKey(t)] || 0));
     const box = $('dayBox'); box.innerHTML = '';
     const lbl = t => { const p = kstParts(t); return (p.m + 1) + '/' + p.d + '(' + DOW[p.w] + ')'; };
-    if (st.range <= 90) {
+    if (days.length <= 92) {
       $('dayDesc').textContent = kname + ' 기준 · 하루 최대 ' + fmt(dmax === 1 && !K.length ? 0 : dmax) + '건';
       const bars = document.createElement('div'); bars.className = 'bars';
       days.forEach(t => {
@@ -315,7 +561,7 @@
         const firstReal = wk.find(x => x != null);
         const mo = document.createElement('div'); mo.className = 'mo';
         const m = kstParts(firstReal).m;
-        if (m !== lastMo) { mo.textContent = (m + 1) + '월'; lastMo = m; }
+        if (m !== lastMo) { mo.textContent = (m === 0 && lastMo !== -1) ? kstParts(firstReal).y + '' : (m + 1) + '월'; lastMo = m; }
         cal.appendChild(mo);
         for (let j = 0; j < 7; j++) {
           const t = wk[j]; const c = document.createElement('div');
@@ -350,15 +596,114 @@
       : '<li class="empty">이 기간에 메뉴를 연 기록이 없습니다.</li>';
   }
 
+  /* Updated 표시 — 데이터를 불러온 시각(한국 시간), 마우스를 올리면 마지막 기록 시각 */
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const hhmm = ms => { const d = new Date(ms + KST); return String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0'); };
+  const stampOf = ms => { const p = kstParts(ms); return p.y + ' ' + MON[p.m] + ' ' + String(p.d).padStart(2, '0') + ' ' + hhmm(ms); };
+  function stamp() {
+    const last = rows.reduce((m, r) => Math.max(m, r.t), 0);
+    $('upd').innerHTML = 'Updated <b>' + stampOf(Date.now()) + '</b>';
+    $('upd').title = last ? '마지막 방문 기록: ' + stampOf(last) + ' (새로고침하면 최신 기록을 다시 불러옵니다)' : '아직 기록이 없습니다';
+    $('xlsBtn').hidden = false;
+  }
+
+  /* ── 엑셀 저장: 지금 고른 기간·대상 그대로 (접속·페이지 열기 모두) ── */
+  const XLSX_STYLE_SRC = 'https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js';
+  const XLSX_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+  const addScript = src => new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => window.XLSX ? ok(window.XLSX) : no(new Error('xlsx')); sc.onerror = no; document.head.appendChild(sc); });
+  const loadXlsx = () => window.XLSX ? Promise.resolve(window.XLSX) : addScript(XLSX_STYLE_SRC).catch(() => addScript(XLSX_SRC));
+  const ED_NAME = { all: '전체', staff: '직원용', asp: 'ASP' };
+  const kstFull = ms => { const d = new Date(ms + KST); return dayKey(ms) + ' ' + hhmm(ms) + ':' + String(d.getUTCSeconds()).padStart(2, '0'); };
+  function exportData() {
+    const P = period(), edOk = r => st.ed === 'all' || r.ed === st.ed;
+    const R = rows.filter(r => edOk(r) && r.t >= P.from && r.t < P.toEnd).sort((a, b) => a.t - b.t);
+    const pf = prevFromOf(P), canCmp = pf >= compareMin();
+    const prev = canCmp ? rows.filter(r => edOk(r) && r.t >= pf && r.t < P.from) : [];
+    const V = R.filter(r => r.kind === 'visit'), G = R.filter(r => r.kind === 'page');
+    const pv = prev.filter(r => r.kind === 'visit').length, pp = prev.filter(r => r.kind === 'page').length;
+    const devs = new Set(R.map(r => r.vid)), mob = R.filter(r => r.dev === 'm').length;
+    const pct = (a, b) => b ? Math.round((a - b) / b * 1000) / 10 : '';
+    const sum = [['Techwiki Visit Statistics — 엑셀 저장'], [],
+      ['저장 일시', stampOf(Date.now()) + ' (한국 시간)'],
+      ['기간', P.name + ' · ' + dayKey(P.from) + ' ~ ' + dayKey(P.toEnd - DAY)],
+      ['대상', ED_NAME[st.ed]], ['기록 시작일', DATA_START], [],
+      ['항목', '이번 기간', '직전 같은 기간', '증감률(%)'],
+      ['접속', V.length, canCmp ? pv : '비교 기록 부족', canCmp ? pct(V.length, pv) : ''],
+      ['페이지 열기', G.length, canCmp ? pp : '비교 기록 부족', canCmp ? pct(G.length, pp) : ''],
+      ['방문 기기 수', devs.size], ['휴대폰 비율(%)', R.length ? Math.round(mob / R.length * 1000) / 10 : ''],
+      ['하루 평균 접속', Math.round(V.length / P.n * 10) / 10], [],
+      ['기준', '접속 = 로그인 상태로 30분 넘게 쉬었다가 다시 열 때 1건 · 페이지 열기 = 메뉴를 열 때마다 1건(같은 페이지 1분 안 재열기는 1건) · 기기 = 브라우저별 무작위 번호(사람 식별 불가)']];
+    const daily = [['날짜', '요일', '접속', '페이지 열기', '기기 수']];
+    const today = kstMidnight(Date.now()), byDay = {};
+    R.forEach(r => { const k = dayKey(r.t); (byDay[k] || (byDay[k] = [])).push(r); });
+    for (let t = P.from; t < P.toEnd && t <= today; t += DAY) {
+      const D = byDay[dayKey(t)] || [];
+      daily.push([dayKey(t), DOW[kstParts(t).w], D.filter(r => r.kind === 'visit').length, D.filter(r => r.kind === 'page').length, new Set(D.map(r => r.vid)).size]);
+    }
+    daily.push(['합계', '', V.length, G.length, devs.size]);
+    const hm = (list, name) => {
+      const g = Array.from({ length: 7 }, () => new Array(24).fill(0));
+      list.forEach(r => { const p = kstParts(r.t); g[p.w][p.h]++; });
+      return [[name + ' · 요일/시'].concat(Array.from({ length: 24 }, (_, h) => h + '시'), ['합계'])]
+        .concat(g.map((row, w) => [DOW[w]].concat(row, [row.reduce((a, b) => a + b, 0)])));
+    };
+    const pm = {};
+    G.forEach(r => { const o = pm[r.page] || (pm[r.page] = { n: 0, v: new Set(), m: 0, label: '', t: 0 }); o.n++; o.v.add(r.vid); if (r.dev === 'm') o.m++; if (r.label && r.t >= o.t) { o.label = r.label; o.t = r.t; } });
+    const menus = [['순위', '메뉴', '파일', '페이지 열기', '기기 수', '휴대폰 비율(%)', '비중(%)']]
+      .concat(Object.entries(pm).sort((a, b) => b[1].n - a[1].n).map(([f, o], i) => [i + 1, o.label || f, f, o.n, o.v.size, Math.round(o.m / o.n * 1000) / 10, Math.round(o.n / G.length * 1000) / 10]));
+    const raw = [['시각(한국)', '날짜', '요일', '시', '대상', '종류', '메뉴', '파일', '기기', '기기 번호']]
+      .concat(R.map(r => { const p = kstParts(r.t); return [kstFull(r.t), dayKey(r.t), DOW[p.w], p.h, r.ed === 'asp' ? 'ASP' : '직원용', r.kind === 'visit' ? '접속' : '페이지 열기', r.label, r.page, r.dev === 'm' ? '휴대폰' : 'PC', r.vid]; }));
+    return { sum, daily, hmV: hm(V, '접속'), hmP: hm(G, '페이지 열기'), menus, raw, n: R.length, P };
+  }
+  const xlsName = X => ('Techwiki_Visit_Statistics_' + dayKey(X.P.from).replace(/-/g, '') + '-' + dayKey(X.P.toEnd - DAY).replace(/-/g, '') + (st.ed === 'all' ? '' : '_' + ED_NAME[st.ed])).replace(/[\\\/:*?"<>|\s]+/g, '_');
+  $('xlsBtn').addEventListener('click', function () {
+    const btn = this, lbl = btn.querySelector('.xl'), X = exportData();
+    if (!X.n) { alert('이 기간에 저장할 방문 기록이 없습니다. 기간이나 대상을 바꿔 보세요.'); return; }
+    btn.disabled = true; lbl.textContent = '준비 중…';
+    const HEAD = { font: { bold: true }, fill: { patternType: 'solid', fgColor: { rgb: 'DBE5F1' } }, alignment: { vertical: 'center' } };
+    const BOLD = { font: { bold: true } };
+    loadXlsx().then(XL => {
+      const wb = XL.utils.book_new();
+      const sh = (aoa, cols, o = {}) => {
+        const w = XL.utils.aoa_to_sheet(aoa);
+        w['!cols'] = cols.map(c => ({ wch: c }));
+        const hr = o.headRow || 0;
+        if (o.filter) w['!autofilter'] = { ref: XL.utils.encode_range({ s: { r: hr, c: 0 }, e: { r: aoa.length - 1, c: aoa[hr].length - 1 } }) };
+        for (let c = 0; c < aoa[hr].length; c++) { const h = w[XL.utils.encode_cell({ r: hr, c })]; if (h) h.s = HEAD; }
+        if (o.lastBold) for (let c = 0; c < aoa[aoa.length - 1].length; c++) { const t = w[XL.utils.encode_cell({ r: aoa.length - 1, c })]; if (t) t.s = BOLD; }
+        if (o.firstColBold) for (let r = hr + 1; r < aoa.length; r++) { const t = w[XL.utils.encode_cell({ r, c: 0 })]; if (t) t.s = BOLD; }
+        return w;
+      };
+      const ws = sh(X.sum, [16, 40, 16, 12], { headRow: 7, firstColBold: true });
+      if (ws.A1) ws.A1.s = { font: { bold: true, sz: 13 } };
+      ['A3', 'A4', 'A5', 'A6', 'A16'].forEach(a => { if (ws[a]) ws[a].s = BOLD; });
+      XL.utils.book_append_sheet(wb, ws, '요약');
+      XL.utils.book_append_sheet(wb, sh(X.daily, [12, 6, 8, 11, 8], { filter: true, lastBold: true }), '날짜별');
+      XL.utils.book_append_sheet(wb, sh(X.hmV, [16].concat(new Array(24).fill(5), [7]), { firstColBold: true }), '요일×시간(접속)');
+      XL.utils.book_append_sheet(wb, sh(X.hmP, [16].concat(new Array(24).fill(5), [7]), { firstColBold: true }), '요일×시간(페이지)');
+      XL.utils.book_append_sheet(wb, sh(X.menus, [6, 38, 34, 11, 8, 13, 9], { filter: true }), '메뉴별');
+      XL.utils.book_append_sheet(wb, sh(X.raw, [20, 12, 6, 5, 8, 11, 36, 34, 8, 18], { filter: true }), '기록 원본');
+      XL.writeFile(wb, xlsName(X) + '.xlsx');
+    }).catch(() => {
+      /* 라이브러리를 못 불러오면 기록 원본을 CSV(엑셀에서 열림)로 대신 저장 */
+      const csv = '﻿' + X.raw.map(r => r.map(c => { const t = String(c == null ? '' : c); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; }).join(',')).join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      a.download = xlsName(X) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }).then(() => { btn.disabled = false; lbl.textContent = '엑셀 저장'; });
+  });
+
   /* ── 데이터 ── */
   async function load() {
-    const range = st.range;
-    if (DEMO) { rows = demoRows(); loadedRange = 365; render(); return; }
+    const from = needFrom(period());
+    if (DEMO) { rows = demoRows(); loadedFrom = startOf(730); stamp(); render(); return; }
     $('dayDesc').textContent = '불러오는 중…';
     try {
-      const qs = await db.collection(COL).where('ts', '>=', new Date(startOf(range))).orderBy('ts').get();
+      const qs = await db.collection(COL).where('ts', '>=', new Date(from)).orderBy('ts').get();
       rows = qs.docs.map(d => { const x = d.data(); return { t: x.ts ? x.ts.toMillis() : 0, ed: x.ed, kind: x.kind, page: x.page || '', label: x.label || '', dev: x.dev, vid: x.vid }; });
-      loadedRange = range;
+      loadedFrom = from;
+      stamp();
       render();
     } catch (e) {
       console.error(e);
@@ -376,7 +721,7 @@
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const vids = Array.from({ length: 34 }, (_, i) => 'demo' + String(i).padStart(8, '0'));
     const out = [], end = Date.now();
-    for (let t = startOf(365); t < end; t += DAY) {
+    for (let t = startOf(730); t < end; t += DAY) {
       const w = kstParts(t).w, wk = w < 5;
       const n = Math.round((wk ? 22 : 3) * (0.6 + rnd() * 0.8) * (t > end - 120 * DAY ? 1.25 : 1));
       for (let i = 0; i < n; i++) {
@@ -397,7 +742,8 @@
   }
 
   /* ── 로그인 ── */
-  function showApp() { $('gate').hidden = true; $('app').hidden = false; seg('fRange', 'range', true); seg('fEd', 'ed'); seg('fKind', 'kind'); load(); }
+  function showApp() { $('gate').hidden = true; $('app').hidden = false; seg('fRange', 'range', true); seg('fEd', 'ed'); seg('fKind', 'kind');
+    $('dFrom').addEventListener('change', onDate); $('dTo').addEventListener('change', onDate); load(); }
   function gate(html) { $('gate').hidden = false; $('app').hidden = true; $('gate').innerHTML = html; }
 
   if (DEMO) { $('demoBar').hidden = false; $('who').innerHTML = '<span>예시 보기</span>'; showApp(); return; }
