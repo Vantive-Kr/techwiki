@@ -61,6 +61,11 @@
   .tile .k { font-size: 13px; color: var(--text2); font-weight: 700; }
   .tile .v { font-size: 34px; font-weight: 800; letter-spacing: -.02em; margin-top: 2px; font-variant-numeric: tabular-nums; }
   .tile .s { font-size: 12.5px; color: var(--text3); margin-top: 2px; }
+  .tile .v .mp-sl { color: var(--text3); font-weight: 500; margin: 0 .12em; }
+  .tile .v .mp-pc { color: var(--text2); }
+  .mp-bar { height: 6px; border-radius: 3px; background: rgba(16,87,66,.28); margin: 6px 0 4px; overflow: hidden; display: flex; }
+  .mp-bar[hidden] { display: none; }
+  .mp-bar i { display: block; height: 100%; background: var(--plum, #72256B); border-right: 2px solid var(--card); }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; margin-bottom: 14px; }
   .card h2 { margin: 0 0 2px; font-size: 16px; }
   .card .desc { font-size: 12.5px; color: var(--text3); margin-bottom: 12px; }
@@ -215,7 +220,7 @@
       <div class="tile"><div class="k">접속</div><div class="v" id="tVisit">-</div><div class="s" id="tVisitS"></div></div>
       <div class="tile"><div class="k">페이지 열기</div><div class="v" id="tPage">-</div><div class="s" id="tPageS"></div></div>
       <div class="tile"><div class="k">방문 기기 수</div><div class="v" id="tDev">-</div><div class="s">브라우저 기준 · 사람 수와 다를 수 있음</div></div>
-      <div class="tile"><div class="k">휴대폰 비율</div><div class="v" id="tMob">-</div><div class="s" id="tMobS"></div></div>
+      <div class="tile"><div class="k">휴대폰 / PC</div><div class="v" id="tMob">-</div><div class="mp-bar" id="tMobBar" hidden><i></i></div><div class="s" id="tMobS"></div></div>
     </div>
 
     <section class="trend" id="trend">
@@ -503,8 +508,12 @@
     $('tPageS').textContent = vis.length ? '접속당 ' + (pg.length / vis.length).toFixed(1) + '페이지' : '';
     $('tDev').textContent = fmt(devs.size);
     const mobPct = R.length ? Math.round(R.filter(r => r.dev === 'm').length / R.length * 100) : 0;
-    $('tMob').textContent = R.length ? mobPct + '%' : '-';
-    $('tMobS').textContent = R.length ? '휴대폰 기기 ' + mobDevs.size + '대 · PC ' + (100 - mobPct) + '%' : '';
+    const pcDevs = new Set(R.filter(r => r.dev !== 'm').map(r => r.vid));
+    $('tMob').innerHTML = R.length ? mobPct + '%<span class="mp-sl">/</span><span class="mp-pc">' + (100 - mobPct) + '%</span>' : '-';
+    $('tMobBar').hidden = !R.length;
+    $('tMobBar').firstElementChild.style.width = mobPct + '%';
+    $('tMobBar').firstElementChild.style.borderRightWidth = (mobPct > 0 && mobPct < 100) ? '2px' : '0';
+    $('tMobS').textContent = R.length ? '기기 휴대폰 ' + mobDevs.size + '대 · PC ' + pcDevs.size + '대' : '';
 
     const K = R.filter(r => r.kind === st.kind);
     const kname = st.kind === 'visit' ? '접속' : '페이지 열기';
