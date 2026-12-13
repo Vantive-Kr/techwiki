@@ -203,6 +203,9 @@
       <div><span class="flabel">대상</span><span class="seg" id="fEd">
         <button data-v="all">전체</button><button data-v="staff">직원용</button><button data-v="asp">ASP</button>
       </span></div>
+      <div><span class="flabel">기기</span><span class="seg" id="fDev">
+        <button data-v="all">전체</button><button data-v="m">휴대폰</button><button data-v="pc">PC</button>
+      </span></div>
       <div><span class="flabel">기준</span><span class="seg" id="fKind">
         <button data-v="visit">접속</button><button data-v="page">페이지 열기</button>
       </span></div>
@@ -294,7 +297,8 @@
   const fmt = n => n.toLocaleString('ko-KR');
 
   const DATA_START = '2026-12-13';   // 기록 시작일(이전 날짜는 기록 없음)
-  const st = { range: 30, ed: 'all', kind: 'visit', from: 0, to: 0 };
+  const st = { range: 30, ed: 'all', dev: 'all', kind: 'visit', from: 0, to: 0 };
+  const okSel = r => (st.ed === 'all' || r.ed === st.ed) && (st.dev === 'all' || r.dev === st.dev);   // 대상·기기 필터
   let rows = [], loadedFrom = Infinity, auth = null, db = null;
 
   /* ── 툴팁 ── */
@@ -380,7 +384,7 @@
   /* ── 방문 추이 (이번 기간 곡선 + 직전 같은 기간 점선) ── */
   let TR = null;
   function renderTrend(P, kname) {
-    const match = r => r.kind === st.kind && (st.ed === 'all' || r.ed === st.ed);
+    const match = r => r.kind === st.kind && okSel(r);
     const pf = prevFromOf(P), canCmp = pf >= compareMin();
     const cur = rows.filter(r => match(r) && r.t >= P.from && r.t < P.toEnd);
     const prev = canCmp ? rows.filter(r => match(r) && r.t >= pf && r.t < P.from) : [];
@@ -488,7 +492,7 @@
   /* ── 그리기 ── */
   function render() {
     const P = period(), from = P.from;
-    const R = rows.filter(r => r.t >= from && r.t < P.toEnd && (st.ed === 'all' || r.ed === st.ed));
+    const R = rows.filter(r => r.t >= from && r.t < P.toEnd && okSel(r));
     $('dSpan').textContent = st.range === 'custom' ? fmt(P.n) + '일' : '';
     const vis = R.filter(r => r.kind === 'visit'), pg = R.filter(r => r.kind === 'page');
     const devs = new Set(R.map(r => r.vid));
@@ -613,9 +617,10 @@
   const addScript = src => new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => window.XLSX ? ok(window.XLSX) : no(new Error('xlsx')); sc.onerror = no; document.head.appendChild(sc); });
   const loadXlsx = () => window.XLSX ? Promise.resolve(window.XLSX) : addScript(XLSX_STYLE_SRC).catch(() => addScript(XLSX_SRC));
   const ED_NAME = { all: '전체', staff: '직원용', asp: 'ASP' };
+  const DEV_NAME = { all: '전체', m: '휴대폰', pc: 'PC' };
   const kstFull = ms => { const d = new Date(ms + KST); return dayKey(ms) + ' ' + hhmm(ms) + ':' + String(d.getUTCSeconds()).padStart(2, '0'); };
   function exportData() {
-    const P = period(), edOk = r => st.ed === 'all' || r.ed === st.ed;
+    const P = period(), edOk = okSel;
     const R = rows.filter(r => edOk(r) && r.t >= P.from && r.t < P.toEnd).sort((a, b) => a.t - b.t);
     const pf = prevFromOf(P), canCmp = pf >= compareMin();
     const prev = canCmp ? rows.filter(r => edOk(r) && r.t >= pf && r.t < P.from) : [];
@@ -623,10 +628,10 @@
     const pv = prev.filter(r => r.kind === 'visit').length, pp = prev.filter(r => r.kind === 'page').length;
     const devs = new Set(R.map(r => r.vid)), mob = R.filter(r => r.dev === 'm').length;
     const pct = (a, b) => b ? Math.round((a - b) / b * 1000) / 10 : '';
-    const sum = [['Techwiki Visit Statistics — 엑셀 저장'], [],
+    const sum = [[(DEMO ? '[예시 데이터 — 실제 방문 기록 아님] ' : '') + 'Techwiki Visit Statistics — 엑셀 저장'], [],
       ['저장 일시', stampOf(Date.now()) + ' (한국 시간)'],
       ['기간', P.name + ' · ' + dayKey(P.from) + ' ~ ' + dayKey(P.toEnd - DAY)],
-      ['대상', ED_NAME[st.ed]], ['기록 시작일', DATA_START], [],
+      ['대상', ED_NAME[st.ed]], ['기기', DEV_NAME[st.dev]], ['기록 시작일', DATA_START], [],
       ['항목', '이번 기간', '직전 같은 기간', '증감률(%)'],
       ['접속', V.length, canCmp ? pv : '비교 기록 부족', canCmp ? pct(V.length, pv) : ''],
       ['페이지 열기', G.length, canCmp ? pp : '비교 기록 부족', canCmp ? pct(G.length, pp) : ''],
@@ -655,7 +660,7 @@
       .concat(R.map(r => { const p = kstParts(r.t); return [kstFull(r.t), dayKey(r.t), DOW[p.w], p.h, r.ed === 'asp' ? 'ASP' : '직원용', r.kind === 'visit' ? '접속' : '페이지 열기', r.label, r.page, r.dev === 'm' ? '휴대폰' : 'PC', r.vid]; }));
     return { sum, daily, hmV: hm(V, '접속'), hmP: hm(G, '페이지 열기'), menus, raw, n: R.length, P };
   }
-  const xlsName = X => ('Techwiki_Visit_Statistics_' + dayKey(X.P.from).replace(/-/g, '') + '-' + dayKey(X.P.toEnd - DAY).replace(/-/g, '') + (st.ed === 'all' ? '' : '_' + ED_NAME[st.ed])).replace(/[\\\/:*?"<>|\s]+/g, '_');
+  const xlsName = X => ((DEMO ? 'DEMO_예시데이터_' : '') + 'Techwiki_Visit_Statistics_' + dayKey(X.P.from).replace(/-/g, '') + '-' + dayKey(X.P.toEnd - DAY).replace(/-/g, '') + (st.ed === 'all' ? '' : '_' + ED_NAME[st.ed]) + (st.dev === 'all' ? '' : '_' + DEV_NAME[st.dev])).replace(/[\\\/:*?"<>|\s]+/g, '_');
   $('xlsBtn').addEventListener('click', function () {
     const btn = this, lbl = btn.querySelector('.xl'), X = exportData();
     if (!X.n) { alert('이 기간에 저장할 방문 기록이 없습니다. 기간이나 대상을 바꿔 보세요.'); return; }
@@ -674,9 +679,9 @@
         if (o.firstColBold) for (let r = hr + 1; r < aoa.length; r++) { const t = w[XL.utils.encode_cell({ r, c: 0 })]; if (t) t.s = BOLD; }
         return w;
       };
-      const ws = sh(X.sum, [16, 40, 16, 12], { headRow: 7, firstColBold: true });
+      const ws = sh(X.sum, [16, 40, 16, 12], { headRow: 8, firstColBold: true });
       if (ws.A1) ws.A1.s = { font: { bold: true, sz: 13 } };
-      ['A3', 'A4', 'A5', 'A6', 'A16'].forEach(a => { if (ws[a]) ws[a].s = BOLD; });
+      ['A3', 'A4', 'A5', 'A6', 'A7', 'A17'].forEach(a => { if (ws[a]) ws[a].s = BOLD; });
       XL.utils.book_append_sheet(wb, ws, '요약');
       XL.utils.book_append_sheet(wb, sh(X.daily, [12, 6, 8, 11, 8], { filter: true, lastBold: true }), '날짜별');
       XL.utils.book_append_sheet(wb, sh(X.hmV, [16].concat(new Array(24).fill(5), [7]), { firstColBold: true }), '요일×시간(접속)');
@@ -742,7 +747,7 @@
   }
 
   /* ── 로그인 ── */
-  function showApp() { $('gate').hidden = true; $('app').hidden = false; seg('fRange', 'range', true); seg('fEd', 'ed'); seg('fKind', 'kind');
+  function showApp() { $('gate').hidden = true; $('app').hidden = false; seg('fRange', 'range', true); seg('fEd', 'ed'); seg('fDev', 'dev'); seg('fKind', 'kind');
     $('dFrom').addEventListener('change', onDate); $('dTo').addEventListener('change', onDate); load(); }
   function gate(html) { $('gate').hidden = false; $('app').hidden = true; $('gate').innerHTML = html; }
 
