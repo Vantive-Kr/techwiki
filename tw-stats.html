@@ -109,6 +109,54 @@
   #tip b { font-weight: 700; }
   .foot { font-size: 12px; color: var(--text3); line-height: 1.6; margin: 6px 2px 20px; }
   [hidden] { display: none !important; }
+  /* ── 밴티브 연한 색 보강 (2026-12-13) — Plum·Pine·Sage·Cream 연한 톤을 카드·보조 정보에 나눠 씀 ── */
+  :root { --plum-l: #F7EEF5; --plum-b: #E8D4E4; --pine-l: #EAF3EE; --pine-b: #CFE3D6; --sage: #6CA07A; --sage-m: #A9CDB4;
+          --cream: #FFF8E6; --cream-b: #EFDDB0; --amber-t: #8A6418; --stone: #F5F1EA; --sage-t: #3F7A52; }
+  .tiles .tile { position: relative; }
+  .tiles .tile .k { display: flex; align-items: center; gap: 7px; }
+  .tiles .tile .k::before { content: ''; width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .tiles .tile:nth-child(1) { background: linear-gradient(180deg, var(--plum-l), #fff 78%); border-color: var(--plum-b); }
+  .tiles .tile:nth-child(1) .k { color: var(--plum); } .tiles .tile:nth-child(1) .k::before { background: var(--plum); }
+  .tiles .tile:nth-child(2) { background: linear-gradient(180deg, var(--pine-l), #fff 78%); border-color: var(--pine-b); }
+  .tiles .tile:nth-child(2) .k { color: var(--pine); } .tiles .tile:nth-child(2) .k::before { background: var(--pine); }
+  .tiles .tile:nth-child(3) { background: linear-gradient(180deg, var(--cream), #fff 78%); border-color: var(--cream-b); }
+  .tiles .tile:nth-child(3) .k { color: var(--amber-t); } .tiles .tile:nth-child(3) .k::before { background: #C9A14A; }
+  .tiles .tile:nth-child(4) { background: linear-gradient(180deg, #EEF6F0, #fff 78%); border-color: var(--pine-b); }
+  .tiles .tile:nth-child(4) .k { color: var(--sage-t); } .tiles .tile:nth-child(4) .k::before { background: var(--sage); }
+  .mp-bar { background: var(--sage-m); }
+  .mp-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: 0; }
+  .nw { white-space: nowrap; }
+  .mp-dot.m { background: var(--plum); } .mp-dot.pc { background: var(--sage-m); }
+  /* 방문 추이: 직전 기간 점선은 Sage, 주말은 연한 Stone 띠, 비교 부족 칩은 Cream */
+  .tr-prev { stroke: var(--sage); }
+  .tr-leg i.prev { border-top-color: var(--sage); }
+  .tr-leg i.wk { width: 12px; height: 10px; border: 0; background: var(--stone); border-radius: 2px; vertical-align: -1px; }
+  .tr-wk rect { fill: var(--stone); }
+  .tr-chip.na { background: var(--cream); color: var(--amber-t); border: 1px solid var(--cream-b); }
+  .tr-chip.up { border: 1px solid var(--pine-b); }
+  .tr-chip.dn { border: 1px solid #ECCBC7; }
+  /* 히트맵: 근무시간(9~18시) 머리글 Pine 띠, 주말 줄 이름 Sage 알약 */
+  .hm .hl.biz { background: var(--pine-l); color: var(--sage-t); font-weight: 700; }
+  .hm .hl.biz-s { border-radius: 6px 0 0 6px; } .hm .hl.biz-e { border-radius: 0 6px 6px 0; }
+  .hm .lab.we { color: var(--sage-t); font-weight: 700; }
+  .hm .lab.we span { background: var(--pine-l); border-radius: 6px; padding: 1px 4px; margin-left: -4px; }
+  .hm-key { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .hm-key .legend { margin-top: 0; }
+  .biz-key { font-size: 11.5px; color: var(--sage-t); background: var(--pine-l); border-radius: 999px; padding: 3px 10px; font-weight: 600; }
+  /* 많이 본 메뉴: 1~3위 Plum 원, 나머지 Stone 원 · 막대도 4위부터 연하게 · 기기 수는 Pine 알약 */
+  .top li { grid-template-columns: 24px minmax(0, 1fr) 62px; }
+  .top .n { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+            background: var(--stone); color: var(--text2); font-weight: 700; font-size: 11.5px; justify-self: start; }
+  .top li:nth-child(-n+3) .n { background: var(--plum-l); color: var(--plum); box-shadow: inset 0 0 0 1px var(--plum-b); }
+  .top .tr { background: var(--stone); }
+  .top li:nth-child(n+4) .tr i { background: #B57FAC; }
+  .top .c small { display: inline-block; margin-top: 2px; background: var(--pine-l); color: var(--sage-t); border-radius: 999px; padding: 0 7px; font-weight: 600; }
+  /* 날짜별 막대: 주말은 Sage */
+  .bars .b.we { background: var(--sage-m); }
+  .bars .hit:hover .b.we { background: var(--sage); }
+  .bkey { display: flex; gap: 12px; justify-content: flex-end; font-size: 11.5px; color: var(--text3); margin-top: 6px; }
+  .bkey i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+
   /* 방문 추이 카드 (Billing Backlog '미청구 금액 추이'와 같은 형식) */
   .trend { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "info side" "cw cw" "ax ax";
            column-gap: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px 26px 14px; margin-bottom: 14px; }
@@ -231,12 +279,13 @@
       </div>
       <div class="tr-side">
         <span class="tr-chip eq" id="trChip"></span>
-        <div class="tr-leg"><span><i></i>이번 기간</span><span id="trLegPrev"><i class="prev"></i>직전 같은 기간</span></div>
+        <div class="tr-leg"><span><i></i>이번 기간</span><span id="trLegPrev"><i class="prev"></i>직전 같은 기간</span><span id="trLegWk"><i class="wk"></i>주말</span></div>
         <div class="tr-note" id="trNote"></div>
       </div>
       <div class="tr-cw" id="trCw">
         <svg class="tr-chart" id="trChart" aria-hidden="true">
           <defs><linearGradient id="trArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#72256B" stop-opacity=".26"/><stop offset="1" stop-color="#72256B" stop-opacity="0"/></linearGradient></defs>
+          <g id="trWk" class="tr-wk"></g>
           <path id="trFill" class="tr-fill" fill="url(#trArea)"/>
           <path id="trPrev" class="tr-prev" fill="none" stroke-width="2" stroke-linecap="round"/>
           <path id="trLine" class="tr-line" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -251,7 +300,7 @@
         <h2>요일 × 시간</h2>
         <div class="desc" id="hmDesc">언제 많이 보는지 — 칸이 진할수록 많음</div>
         <div class="hm" id="hm"></div>
-        <div class="legend">적음 <i style="background:var(--empty)"></i><i style="background:var(--h0)"></i><i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i> 많음</div>
+        <div class="hm-key"><span class="biz-key">초록 칸 머리 = 근무시간 9–18시 · 초록 글씨 = 주말</span><div class="legend">적음 <i style="background:var(--empty)"></i><i style="background:var(--h0)"></i><i style="background:var(--h1)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i><i style="background:var(--h4)"></i> 많음</div></div>
       </div>
       <div class="card">
         <h2>많이 본 메뉴</h2>
@@ -419,7 +468,7 @@
       ? '직전 ' + fmt(P.n) + '일 <b>' + fmt(ptot) + '건</b> → ' + esc(P.name) + ' <b>' + fmt(tot) + '건</b> · 하루 평균 ' + (tot / P.n).toFixed(1) + '건'
       : esc(P.name) + ' <b>' + fmt(tot) + '건</b> · 하루 평균 ' + (tot / P.n).toFixed(1) + '건';
     const chip = $('trChip');
-    if (!canCmp) { chip.className = 'tr-chip eq'; chip.innerHTML = '비교 기록 부족<small>직전 기간</small>'; }
+    if (!canCmp) { chip.className = 'tr-chip na'; chip.innerHTML = '비교 기록 부족<small>직전 기간</small>'; }
     else if (!ptot) { chip.className = 'tr-chip ' + (tot ? 'up' : 'eq'); chip.innerHTML = (tot ? '▲ 새 기록' : '±0') + '<small>직전 기간 0건</small>'; }
     else {
       const ch = (tot - ptot) / ptot * 100;
@@ -427,6 +476,7 @@
       chip.innerHTML = (Math.abs(ch) < 0.05 ? '±' : ch > 0 ? '▲ ' : '▼ ') + Math.abs(ch).toFixed(1) + '%<small>직전 기간 대비</small>';
     }
     $('trLegPrev').style.display = canCmp ? '' : 'none';
+    $('trLegWk').style.display = mode === 'week' ? 'none' : '';
     $('trNote').textContent = (mode === 'day' ? '점 하나가 하루' : mode === 'ma' ? '선은 7일 평균(주말 출렁임 제거)' : '점 하나가 1주(7일 합계)') + (canCmp ? ' · 점선 = 바로 앞 같은 길이 기간' : ' · 직전 같은 기간이 기록 시작일(' + ymd(compareMin()) + ') 앞이라 비교하지 않음');
     const lb = i => { const t = P.from + i * bs * DAY, p = kstParts(t); return (p.m + 1) + '/' + p.d + (bs === 1 ? '(' + DOW[p.w] + ')' : ' 주'); };
     const yr = kstParts(P.from).y !== kstParts(P.toEnd - DAY).y;
@@ -458,6 +508,19 @@
     line.setAttribute('d', dA);
     fill.setAttribute('d', dA + ' L' + PA[PA.length - 1][0].toFixed(2) + ' ' + H + ' L' + PA[0][0].toFixed(2) + ' ' + H + ' Z');
     $('trPrev').setAttribute('d', B ? path(xy(B)) : '');
+    /* 주말(토·일) 연한 띠 — 하루 단위 선(day·ma)일 때만 */
+    const wk = $('trWk'); wk.innerHTML = '';
+    if (TR.bs === 1 && nb > 1) {
+      const step = (W - 12) / (nb - 1);
+      for (let i = 0; i < nb; i++) {
+        const w = kstParts(TR.from + i * DAY).w;
+        if (w < 5) continue;   // 토(5)·일(6)
+        const x = Math.max(0, PA[i][0] - step / 2), x2 = Math.min(W, PA[i][0] + step / 2);
+        const rc = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rc.setAttribute('x', x.toFixed(1)); rc.setAttribute('y', 0); rc.setAttribute('width', Math.max(1, x2 - x).toFixed(1)); rc.setAttribute('height', H);
+        wk.appendChild(rc);
+      }
+    }
     const last = PA[PA.length - 1], dot = $('trDot');
     dot.style.left = (last[0] - 5.5) + 'px'; dot.style.top = (last[1] - 5.5) + 'px';
     TR.XY = PA;
@@ -513,7 +576,7 @@
     $('tMobBar').hidden = !R.length;
     $('tMobBar').firstElementChild.style.width = mobPct + '%';
     $('tMobBar').firstElementChild.style.borderRightWidth = (mobPct > 0 && mobPct < 100) ? '2px' : '0';
-    $('tMobS').textContent = R.length ? '기기 휴대폰 ' + mobDevs.size + '대 · PC ' + pcDevs.size + '대' : '';
+    $('tMobS').innerHTML = R.length ? '<span class="nw"><i class="mp-dot m"></i>휴대폰 ' + mobDevs.size + '대</span> · <span class="nw"><i class="mp-dot pc"></i>PC ' + pcDevs.size + '대</span>' : '';
 
     const K = R.filter(r => r.kind === st.kind);
     const kname = st.kind === 'visit' ? '접속' : '페이지 열기';
@@ -525,9 +588,9 @@
     const gmax = Math.max(1, ...g.flat());
     const hm = $('hm'); hm.innerHTML = '';
     hm.appendChild(document.createElement('div'));
-    for (let h = 0; h < 24; h++) { const d = document.createElement('div'); d.className = 'hl'; d.textContent = h % 3 === 0 ? h : ''; hm.appendChild(d); }
+    for (let h = 0; h < 24; h++) { const d = document.createElement('div'); d.className = 'hl' + (h >= 9 && h < 18 ? ' biz' + (h === 9 ? ' biz-s' : h === 17 ? ' biz-e' : '') : ''); d.textContent = h % 3 === 0 ? h : ''; hm.appendChild(d); }
     for (let w = 0; w < 7; w++) {
-      const l = document.createElement('div'); l.className = 'lab'; l.textContent = DOW[w]; hm.appendChild(l);
+      const l = document.createElement('div'); l.className = 'lab' + (w >= 5 ? ' we' : ''); l.innerHTML = '<span>' + DOW[w] + '</span>'; hm.appendChild(l);
       for (let h = 0; h < 24; h++) {
         const c = document.createElement('div'); c.className = 'cell'; c.style.background = level(g[w][h], gmax);
         bindTip(c, `${DOW[w]}요일 ${h}시~${h + 1}시 · <b>${kname} ${fmt(g[w][h])}건</b>`);
@@ -550,7 +613,7 @@
       days.forEach(t => {
         const n = byDay[dayKey(t)] || 0;
         const hit = document.createElement('div'); hit.className = 'hit';
-        const b = document.createElement('div'); b.className = 'b' + (n ? '' : ' z');
+        const wd = kstParts(t).w, b = document.createElement('div'); b.className = 'b' + (n ? '' : ' z') + (wd >= 5 ? ' we' : '');
         b.style.height = (n ? Math.max(3, n / dmax * 100) : 0) + '%';
         hit.appendChild(b); bars.appendChild(hit);
         bindTip(hit, `${lbl(t)} · <b>${kname} ${fmt(n)}건</b>`);
@@ -559,6 +622,9 @@
       const ax = document.createElement('div'); ax.className = 'baxis';
       ax.innerHTML = `<span>${lbl(days[0])}</span><span>${lbl(days[Math.floor(days.length / 2)])}</span><span>${lbl(days[days.length - 1])}</span>`;
       box.appendChild(ax);
+      const bk = document.createElement('div'); bk.className = 'bkey';
+      bk.innerHTML = '<span><i style="background:var(--plum)"></i>평일</span><span><i style="background:var(--sage-m)"></i>주말</span>';
+      box.appendChild(bk);
     } else {
       $('dayDesc').textContent = kname + ' 기준 · 칸 하나가 하루, 진할수록 많음 (GitHub 기여 그래프와 같은 방식)';
       const wrap = document.createElement('div'); wrap.className = 'calbox';
