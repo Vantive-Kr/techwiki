@@ -2120,6 +2120,7 @@ rotateBanner();   // 페이지 읽는 즉시 이번 주 이미지로 (로그인 
   function hidePdfPanel() { pdfmPanel.hidden = true; }
 
   function loadPage(file, linkEl) {
+    try { if (window.twStat) window.twStat.page(file, linkEl && linkEl.textContent); } catch (e) {}   // 방문 기록(tw-stats.js)
     if (activeLink) activeLink.classList.remove('active');
     activeLink = linkEl;
     if (linkEl && linkEl.classList) linkEl.classList.add('active');
@@ -2381,6 +2382,7 @@ rotateBanner();   // 페이지 읽는 즉시 이번 주 이미지로 (로그인 
         try { localStorage.setItem('vantive_tw_pass', String(exp)); } catch (e) {}   // 하위 페이지 직접 접근 확인용(tw-guard.js)
         gate.classList.add('hiding');
         setTimeout(() => { gate.style.display = 'none'; rotateBanner(); showNoticeIfNeeded(); }, 300);
+        try { if (window.twStat) window.twStat.visit(); } catch (e) {}   // 방문 기록(tw-stats.js)
 
       } else {
         // ❌ 인증 실패
@@ -2428,5 +2430,6 @@ rotateBanner();   // 페이지 읽는 즉시 이번 주 이미지로 (로그인 
   }
 </script>
 <script src="tw-updates.js" data-audience="staff"></script>
+<script src="tw-stats.js" data-edition="staff"></script>
 </body>
 </html>
