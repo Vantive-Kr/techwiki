@@ -584,7 +584,7 @@ var ls = { get: function(k) { try { return localStorage.getItem(k) || ''; } catc
 
 /* 헤더 */
 var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], ad = D.asof.split('-');
-document.getElementById('upd').innerHTML = 'Updated <b>' + ad[0] + ' ' + MON[+ad[1] - 1] + ' ' + ad[2] + '</b>';
+document.getElementById('upd').innerHTML = 'Data as of <b>' + ad[0] + ' ' + MON[+ad[1] - 1] + ' ' + ad[2] + '</b>';
 if (MGR) document.getElementById('tagline').textContent = 'TS Billing Backlog · Mgr';
 
 var red = D.wos.filter(isR), amber = D.wos.filter(isA), green = D.wos.filter(isG), sop = D.wos.filter(isS);
