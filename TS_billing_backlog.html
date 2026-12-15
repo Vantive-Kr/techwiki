@@ -499,6 +499,7 @@ body{letter-spacing:-.005em;}
 }
 .s-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.02em;color:#72256B;background:rgba(114,37,107,.08);border:1px solid rgba(114,37,107,.28);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap;}
 .mn-name .s-tag{font-size:11px;margin-left:8px;vertical-align:3px;}
+.ok-ic{width:1.05em;height:1.05em;vertical-align:-0.17em;margin-left:2px;fill:none;stroke:var(--green-t,var(--green));stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
 </style>
 </head>
 <body>
@@ -735,7 +736,7 @@ function renderMine() {
       td('d', 'SOP 60+<span class="td-h"> · 최우선</span>', nS, ws.filter(isS), '') +
       td('g', 'Green<span class="td-h"> · 30일 이내</span>', gA.length, gA, gA.length ? 'D-' + Math.min.apply(null, gA.map(function(w) { return D.law - w.days; })) + '부터' : '') +
     '</div>' +
-    (ws.length ? '<div class="det">' + rows(ws, []) + '</div>' : '<div class="me-empty">미청구 건이 없습니다 👍</div>');
+    (ws.length ? '<div class="det">' + rows(ws, []) + '</div>' : '<div class="me-empty">미청구 건이 없습니다 ' + '<svg class="ok-ic" viewBox="0 0 16 16" aria-label="완료"><circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.2l1.9 1.9 3.7-3.9"/></svg>' + '</div>');
   document.getElementById('toAll').onclick = function() { st.view = 'all'; renderAll(); };
 }
 
@@ -940,7 +941,7 @@ function renderChg() {
     var allClear = Object.keys(pStaff).filter(function(n) { return !staff[n]; }).sort(function(a, b) { return a.localeCompare(b, 'ko'); });
     var parts = [];
     if (top.length) parts.push('<b>청구 완료 건</b> ' + top.map(function(n) { return esc(n) + ' ' + by[n]; }).join(' · '));
-    if (allClear.length) parts.push('<b>모두 완료</b> ' + allClear.map(esc).join(', ') + ' 👍');
+    if (allClear.length) parts.push('<b>모두 완료</b> ' + allClear.map(esc).join(', ') + ' ' + '<svg class="ok-ic" viewBox="0 0 16 16" aria-label="완료"><circle cx="8" cy="8" r="6.6"/><path d="M5.2 8.2l1.9 1.9 3.7-3.9"/></svg>');
     who = parts.join('<span aria-hidden="true"> &nbsp;|&nbsp; </span>');
   }
   box.hidden = false;
