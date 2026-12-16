@@ -82,7 +82,8 @@ h1 { font-size: 1.65rem; line-height: 1.3; letter-spacing: -.03em; font-weight: 
 .agree label { display: flex; align-items: flex-start; gap: .85rem; padding: .9rem 0; cursor: pointer; font-size: .93rem; color: var(--text-2); line-height: 1.7; }
 .agree label strong { color: var(--text); }
 .agree input { width: 22px; height: 22px; margin-top: .15rem; flex-shrink: 0; accent-color: var(--pine); cursor: pointer; }
-.agree .t { display: block; font-size: .74rem; font-weight: 700; color: var(--pine); font-variant-numeric: tabular-nums; margin-top: .15rem; }
+.agree .t { display: none; } /* 2026-12-16 항목별 확인 시각 표시 안 함(저장은 그대로 — 규칙 필수) */
+.agree .t.__old { display: block; font-size: .74rem; font-weight: 700; color: var(--pine); font-variant-numeric: tabular-nums; margin-top: .15rem; }
 .agree-all { display: inline-flex; align-items: center; gap: .5rem; margin-bottom: .6rem; font-size: .84rem; font-weight: 800; color: var(--pine); cursor: pointer; }
 .agree-all input { width: 18px; height: 18px; accent-color: var(--pine); }
 .cnt { float: right; font-size: .8rem; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -234,7 +235,7 @@ h1 { font-size: 1.65rem; line-height: 1.3; letter-spacing: -.03em; font-weight: 
 
     <section class="card" aria-labelledby="h-agree">
       <h2 id="h-agree">② 고객 확인 및 동의 사항 <span class="cnt" id="cnt">0 / 6</span></h2>
-      <p class="desc">각 항목을 읽고 체크해 주세요. 체크한 시각이 함께 기록됩니다.</p>
+      <p class="desc">각 항목을 읽고 체크해 주세요.</p>
       <label class="agree-all"><input type="checkbox" id="allChk">모두 확인</label>
       <ul class="agree" id="agree">
         <li><label><input type="checkbox"><span>고객께서 의뢰하신 본 점검은 <strong>유상 서비스 대상</strong>입니다.<span class="t"></span></span></label></li>
@@ -256,16 +257,6 @@ h1 { font-size: 1.65rem; line-height: 1.3; letter-spacing: -.03em; font-weight: 
           <div class="sig-pad" id="sigPad"><canvas id="sigCanvas" aria-label="서명 입력 영역"></canvas><span class="sig-hint">손가락이나 마우스로 서명하세요</span></div>
           <div class="sig-tools"><span class="tm" id="sigTm"></span><button type="button" class="linkbtn" id="sigClear">서명 지우기</button></div>
         </div>
-      </div>
-      <div class="privacy" id="privacy">
-        <b>개인정보 수집·이용 안내</b>
-        <ul>
-          <li>수집 항목: 부서명, 고객명, 서명, 확인 시각</li>
-          <li>목적: 유상 서비스 요청 확인, 거래 증빙 및 세금계산서 처리</li>
-          <li>보유 기간: 거래 종료 후 5년(관계 법령에 따른 증빙 보관) 뒤 파기</li>
-          <li>이 링크는 서명 후 14일이 지나면 열리지 않습니다. 필요하면 제출 후 보관용 PDF를 저장해 두세요.</li>
-          <li id="privacyAsk">문의: 담당 FSE</li>
-        </ul>
       </div>
       <div class="submit">
         <p class="msg" id="msg" role="alert" hidden></p>
@@ -330,7 +321,7 @@ const ID = new URLSearchParams(location.search).get('id') || '';
 /* 개인정보 안내 (2026-11-30) — 회사 개인정보처리방침 주소가 정해지면 PRIVACY_URL에 넣는다(비우면 링크 없이 '문의: 담당 FSE') */
 const PRIVACY_URL = '';
 const PRIVACY_FOOT = '개인정보(부서명·고객명·서명)는 유상 서비스 확인·거래 증빙 목적으로만 이용하며 거래 종료 후 5년 뒤 파기합니다.';
-if (PRIVACY_URL) $('privacyAsk').innerHTML = '문의: 담당 FSE · <a href="' + esc(PRIVACY_URL) + '" target="_blank" rel="noopener">Vantive 개인정보처리방침</a>';
+if (PRIVACY_URL && $('privacyAsk')) $('privacyAsk').innerHTML = '문의: 담당 FSE · <a href="' + esc(PRIVACY_URL) + '" target="_blank" rel="noopener">Vantive 개인정보처리방침</a>';
 let rec = null;                         // 불러온 문서
 const agreeAt = ['', '', '', '', '', ''];   // 항목별 확인 시각(ISO) — Rev.E 6개(2026-12-11)
 let sigData = '', sigTime = '';
