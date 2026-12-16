@@ -1932,7 +1932,7 @@ h3 { margin: 1.25rem 0 0.6rem; }
       <label class="calc-field"><span>작업 예정일 (인도·설치·수리)</span><input type="date" id="chkWorkDone"></label>
       <div class="calc-field"><span>세금계산서 발급 예정일</span><output class="chk-due" id="chkDue" aria-live="polite">예정일 입력 시 자동</output></div>
       <label class="calc-field chk-reg"><span>지역 <em class="opt-s">받는 사람 자동</em></span><select id="chkRegion"><option value="">선택</option><option>서울</option><option>대전</option><option>광주</option><option>대구</option><option>부산</option></select></label>
-      <label class="calc-field mail-to"><span>메일 받는 사람 (지역 선택 시 자동 · 추가는 쉼표로)</span><input type="email" id="chkMailTo" multiple placeholder="예: order@company.com, cs@company.com" autocomplete="email"></label>
+      <label class="calc-field mail-to"><span>메일 받는 사람 (지역 선택 시 자동 · 추가는 쉼표로 · 지우면 제외)</span><input type="email" id="chkMailTo" multiple placeholder="예: order@company.com, cs@company.com" autocomplete="email"></label>
     </div>
     <p class="chk-msg" id="chkMsg" role="alert" hidden></p>
 <p class="chk-sub">② 고객 확인 및 동의 사항<span class="who who-cust">고객 입력</span></p>
@@ -2660,6 +2660,14 @@ function applyRegionMail() {
   var seen = {}, out = list.concat(extra).filter(function(a) { var k = a.toLowerCase(); return !seen[k] && (seen[k] = 1); });
   el.value = out.join(', ');
 }
+function ccMailTo() {
+  var seen = {}, co = [], ext = [];
+  document.getElementById('chkMailTo').value.split(/[,;\s]+/).forEach(function(a) {
+    a = a.trim().toLowerCase(); if (!a || seen[a]) return; seen[a] = 1;
+    (/^[a-z0-9._%+-]+@vantive\.com$/.test(a) ? co : ext).push(a);
+  });
+  return { co: co, ext: ext };
+}
 function ccMsg(t, err) {
   var m = document.getElementById('ccMsg');
   m.textContent = t || ''; m.hidden = !t; m.classList.toggle('err', !!err);
@@ -2671,7 +2679,7 @@ function ccMake() {
   var g = function(id) { return document.getElementById(id).value.trim(); };
   var mail = g('chkFseMail'), region = g('chkRegion');
   var mf = document.getElementById('chkFseMail').closest('.calc-field'), rf = document.getElementById('chkRegion').closest('.calc-field');
-  mf.classList.remove('miss'); rf.classList.remove('miss');
+  mf.classList.remove('miss'); rf.classList.remove('miss'); document.getElementById('chkMailTo').closest('.calc-field').classList.remove('miss');
   if (!region) { rf.classList.add('miss'); ccMsg('위 TS 기록에서 지역을 선택해 주세요 — 드라이브 보관 폴더(지역/월)를 정합니다.', true); document.getElementById('chkRegion').focus(); return; }
   if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(mail)) {
     mf.classList.add('miss'); ccMsg(mail ? '담당 FSE 메일주소 형식을 확인해 주세요 (한 개만).' : '담당 FSE 메일주소를 입력해 주세요 — 서명된 확인서 PDF를 받을 주소입니다.', true);
@@ -2681,11 +2689,19 @@ function ccMake() {
     mf.classList.add('miss'); ccMsg('회사 메일(@vantive.com)만 입력할 수 있습니다.', true);
     document.getElementById('chkFseMail').focus(); return;
   }
+  /* 자동 메일 받는 사람 = 지금 '메일 받는 사람' 칸에 남아 있는 주소만 (지운 기본 주소는 빠짐) — 2026-12-16
+   * 서버 자동 메일은 회사 메일(@vantive.com)만 보낼 수 있어 외부 주소는 제외하고 알려 준다 */
+  var mt = ccMailTo();
+  if (mt.co.length > 8) {
+    document.getElementById('chkMailTo').closest('.calc-field').classList.add('miss');
+    ccMsg('자동 메일 받는 사람은 8명까지입니다 — 메일 받는 사람 칸을 줄여 주세요.', true);
+    document.getElementById('chkMailTo').focus(); return;
+  }
   var rec = {
     cid: ccCid(), hospital: g('chkHosp').slice(0, 80), place: g('chkPlace').slice(0, 60),
     reqDate: g('chkDate').slice(0, 10), device: g('chkDev').slice(0, 60), serial: g('chkSn').slice(0, 40),
     issue: g('chkIssue').slice(0, 300), note: g('chkNote').slice(0, 200),
-    fseName: g('chkFse').slice(0, 50), fseEmail: mail.slice(0, 100), region: region,
+    fseName: g('chkFse').slice(0, 50), fseEmail: mail.slice(0, 100), region: region, mailTo: mt.co.join(','),
     status: 'sent', createdAt: new Date().toISOString()
   };
   var btn = document.getElementById('ccMakeBtn'), lab = btn.querySelector('span');
@@ -2696,6 +2712,9 @@ function ccMake() {
     ccSaveSent(list);
     ccShow(id, rec);
     ccRender();
+    var who = mt.co.filter(function(a) { return a !== mail.toLowerCase(); });
+    ccMsg('서명되면 PDF 자동 메일 → ' + (who.length ? who.join(', ') + ' + ' : '') + '담당 FSE(' + mail + ')' +
+          (mt.ext.length ? ' · 외부 주소 ' + mt.ext.join(', ') + '는 자동 메일에서 제외' : ''));
   }).catch(function(err) {
     console.error('[customer_confirms]', err);
     ccMsg('링크를 만들지 못했습니다 — 인터넷 연결을 확인하고 다시 눌러 주세요. 계속되면 관리자에게 알려 주세요(Firestore 규칙).', true);
