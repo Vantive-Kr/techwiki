@@ -1593,8 +1593,6 @@ h3 { margin: 1.25rem 0 0.6rem; }
 .s-expired .cc-badge { background: rgba(27,18,25,0.08); color: var(--text-muted); }
 /* 개인정보 안내·환자 정보 경고 (2026-11-30) */
 .calc-field small.pii { font-size: 0.72rem; font-weight: 600; color: var(--negative, #AE4048); }
-.sign-privacy { margin: 0.9rem 0 0; padding: 0.6rem 0.8rem; border-radius: 10px; background: var(--bg, #F6F0EA); font-size: 0.74rem; line-height: 1.6; color: var(--text-secondary); }
-.sign-privacy b { color: var(--text); }
 .cc-acts { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
 .cc-acts .cc-btn { min-height: 32px; padding: 0 0.7rem; font-size: 0.74rem; }
 .cc-acts .cc-btn.main { background: var(--positive); border-color: var(--positive); color: #fff; }
@@ -1628,6 +1626,28 @@ h3 { margin: 1.25rem 0 0.6rem; }
 .chk-reset-top svg { width: 11px; height: 11px; }
 .chk-reset-top:hover { color: #72256B; border-color: rgba(114,37,107,0.45); background: rgba(114,37,107,0.05); }
 @media print { .chk-reset-top { display: none; } }
+/* Install Base 연동 (2026-12-16) — 병원명·장비명·Serial No. 자동 완성 */
+.chk-meta .calc-field { position: relative; }
+.ib-st { display: inline-flex; align-items: center; gap: 0.3rem; vertical-align: 0.1em; margin-left: 0.45rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0; color: var(--text-muted); }
+.ib-st::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #C9BFC8; }
+.ib-st.ok { color: #3F7A52; } .ib-st.ok::before { background: #6CA07A; }
+.ib-st.loading::before { background: #C9A14A; } .ib-st.err { color: #8A6418; } .ib-st.err::before { background: #C9A14A; }
+.calc-field span .ib-tag { font-style: normal; margin-left: 0.4rem; padding: 0 0.45rem; border-radius: 999px; font-size: 0.64rem; font-weight: 800; letter-spacing: 0; vertical-align: 0.05em; cursor: help; }
+.ib-tag.ok { background: #E3EFE8; color: #105742; } .ib-tag.warn { background: #FFF1D2; color: #8A6418; }
+.ib-list { position: absolute; top: calc(100% + 4px); left: 0; z-index: 60; width: max(100%, min(380px, calc(100vw - 24px))); max-height: 320px; overflow-y: auto;
+  background: var(--surface); border: 1px solid rgba(114,37,107,0.2); border-radius: 12px; box-shadow: 0 14px 34px rgba(40,10,36,0.18); padding: 4px; }
+.ib-list[hidden] { display: none; }
+.ib-hd { padding: 6px 10px 3px; font-size: 0.68rem; font-weight: 800; color: var(--text-muted); }
+.ib-empty { padding: 9px 10px; font-size: 0.78rem; color: var(--text-muted); }
+.ib-it { display: block; width: 100%; text-align: left; border: 0; background: none; font: inherit; color: var(--text); padding: 7px 10px; border-radius: 8px; cursor: pointer; }
+.ib-it.on, .ib-it:hover { background: rgba(114,37,107,0.07); }
+.ib-it b { display: block; font-size: 0.86rem; font-weight: 700; line-height: 1.35; word-break: keep-all; }
+.ib-it b.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.02em; }
+.ib-it small { display: block; margin-top: 1px; font-size: 0.72rem; color: var(--text-secondary); line-height: 1.35; }
+.ib-it mark { background: rgba(255,205,90,0.5); color: inherit; border-radius: 2px; padding: 0; }
+.theme-dark .ib-tag.ok { background: rgba(108,160,122,0.18); color: #A9CDB4; } .theme-dark .ib-tag.warn { background: rgba(201,161,74,0.18); color: #E8C979; }
+.theme-dark .ib-it.on, .theme-dark .ib-it:hover { background: rgba(243,239,228,0.08); }
+@media print { .ib-st, .ib-tag, .ib-list { display: none !important; } }
 </style>
 </head>
 <body>
@@ -1896,13 +1916,13 @@ h3 { margin: 1.25rem 0 0.6rem; }
     <h2 id="chk-title">유상 서비스 요청 및 고객 확인서</h2>
     <p class="section-desc"><strong>현장 서명이 원칙</strong> · 입력 → 동의 6개 → 서명 → PDF·메일 <span class="chk-src">(Rev.E 양식)</span></p>
     <div class="role-legend" aria-label="칸 색 안내"><span><i class="sw-staff"></i>초록 칸 = 직원(FSE) 입력 · 나머지는 고객 확인·서명</span><button type="button" class="chk-reset-top" onclick="resetChecks(true)" title="입력 내용·체크·서명을 모두 지웁니다. 창(탭)을 닫았다 다시 열어도 비워집니다."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 3 3 9 9 9"/></svg>초기화</button></div>
-    <p class="chk-sub">① 서비스 요청 정보<span class="who who-staff">직원 입력</span></p>
+    <p class="chk-sub">① 서비스 요청 정보<span class="who who-staff">직원 입력</span><span class="ib-st idle" id="ibSt" title="병원명·장비명·Serial No.는 Install Base Viewer 공식 자료에서 골라 넣을 수 있습니다">Install Base 연동</span></p>
     <div class="chk-meta">
-      <label class="calc-field"><span>병원명 <em class="req">필수</em></span><input type="text" id="chkHosp" placeholder="예: 밴티브 대학병원" autocomplete="off"></label>
+      <label class="calc-field"><span>병원명 <em class="req">필수</em><em class="ib-tag" data-for="chkHosp" hidden></em></span><input type="text" id="chkHosp" placeholder="병원명 입력 → 목록에서 선택" autocomplete="off"></label>
       <label class="calc-field"><span>사용 장소</span><input type="text" id="chkPlace" placeholder="예: 내과 중환자실" autocomplete="off"></label>
       <label class="calc-field"><span>수리 요청일</span><input type="date" id="chkDate"></label>
-      <label class="calc-field"><span>장비명</span><input type="text" id="chkDev" placeholder="예: Prismaflex" autocomplete="off"></label>
-      <label class="calc-field"><span>Serial No.</span><input type="text" id="chkSn" placeholder="예: PA12345" autocomplete="off"></label>
+      <label class="calc-field"><span>장비명<em class="ib-tag" data-for="chkDev" hidden></em></span><input type="text" id="chkDev" placeholder="누르면 기종 목록" autocomplete="off"></label>
+      <label class="calc-field"><span>Serial No.<em class="ib-tag" data-for="chkSn" hidden></em></span><input type="text" id="chkSn" placeholder="시리얼 입력 또는 누르면 병원 장비" autocomplete="off"></label>
       <label class="calc-field"><span>비고</span><input type="text" id="chkNote" placeholder="장비·작업 관련 내용만 (환자 정보 제외)" autocomplete="off"></label>
       <label class="calc-field chk-wide"><span>고장 내용</span><input type="text" id="chkIssue" placeholder="예: 저울 관련 알람 발생" autocomplete="off"><small class="pii">환자 이름·병명 등 환자 정보는 쓰지 마세요 (고객 링크·PDF·메일에 그대로 남습니다).</small></label>
     </div>
@@ -1945,7 +1965,6 @@ h3 { margin: 1.25rem 0 0.6rem; }
           <div class="sig-tools"><span id="sigTime" class="sig-time"></span><button type="button" class="sig-clear" onclick="clearSig()">서명 지우기</button></div>
         </div>
       </div>
-      <p class="sign-privacy"><b>개인정보 수집·이용 안내</b> · 수집 항목: 부서명, 고객명, 서명, 확인 시각 · 목적: 유상 서비스 요청 확인, 거래 증빙 및 세금계산서 처리 · 보유 기간: 거래 종료 후 5년 뒤 파기 · 문의: 담당 FSE <span class="chk-src">(서명 전 고객에게 보여 주세요)</span></p>
     </div>
     <div class="cc-card" id="ccCard">
       <div class="cc-head"><span class="cc-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>방문 전 고객에게 링크 보내기 <em class="cc-opt">선택</em><a class="cc-guide" href="customer-confirm-guide.html" target="_blank" rel="noopener" title="링크 서명 사용 가이드 (새 창)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>가이드 보기<span class="go" aria-hidden="true">›</span></a></span>
@@ -2027,6 +2046,7 @@ function selectTop(id, scroll) {
   if (pan) pan.querySelectorAll('[data-reveal]').forEach(function(el) { el.classList.add('visible'); });
   if (id === 'chk' && typeof sizeSig === 'function') sizeSig();
   if (id === 'chk' && typeof ccAutoRefresh === 'function') ccAutoRefresh();
+  if (id === 'chk' && window.ibCheck) window.ibCheck();
   try { history.replaceState(null, '', '#tab-' + id); } catch (e) {}
   if (scroll) {
     var bar = document.querySelector('.topbar'), hdr = document.querySelector('.site-header');
@@ -2163,6 +2183,7 @@ function resetChecks(ask) {
   clearReqMarks();
   renderDue();
   saveChecks();
+  if (window.ibCheck) window.ibCheck();
 }
 
 /* ---- 병원 확인 서명 패드 ----
@@ -2863,6 +2884,199 @@ document.addEventListener('DOMContentLoaded', function() {
   selectTop(TOP_IDS.indexOf(h) >= 0 ? h : 'chk', false);
 });
 window.addEventListener('beforeprint', function(){ document.querySelectorAll('#top-todo details').forEach(function(d){ d.open = true; }); document.querySelectorAll('[data-reveal]').forEach(function(el){ el.classList.add('visible'); }); });
+</script>
+
+<script>
+/* ---- Install Base 연동 (2026-12-16) ----
+ * 병원명·Serial No.·장비명을 Install Base Viewer(Vantive_Equipment_Viewer.html)의 공식 자료로 맞춘다.
+ * 그 파일의 DATA·REGION·FSE 줄을 처음 칸을 누를 때 한 번 읽어 온다 → 매월 IBV를 다시 만들면 여기도 자동으로 최신.
+ * 목록에 없는 값도 입력은 막지 않고, 칸 이름 옆 표시만 바꾼다(✓ Install Base / 목록에 없음). */
+(function () {
+  var SRC = ['Vantive_Equipment_Viewer.html', '../../05_Techwiki/Vantive_Equipment_Viewer.html'];
+  var REG_KO = { Seoul: '서울', Daejeon: '대전', Gwangju: '광주', Busan: '부산', Daegu: '대구' };
+  var IB = { st: 'idle', acc: [], byName: {}, bySer: {}, fams: [], upd: '', p: null };
+  var $ = function (id) { return document.getElementById(id); };
+  var nName = function (s) { return String(s || '').toLowerCase().replace(/-g?hd/g, '').replace(/[\s()\[\]·.,\-_\/]/g, ''); };
+  var nSer = function (s) { return String(s || '').toUpperCase().replace(/[\s\-_.]/g, ''); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var FIELDS = ['chkHosp', 'chkSn', 'chkDev'];
+
+  function parse(t) {
+    var g = function (re) { var m = re.exec(t); return m ? JSON.parse(m[1]) : null; };
+    var data = g(/^const DATA = (\[.*\]);/m), reg = g(/^const REGION = (\{.*?\});/m) || {}, fse = g(/^const FSE = (\{.*?\});/m) || {};
+    if (!data || !data.length) throw new Error('no data');
+    var m = /class="upd">Updated <b>([^<]+)</.exec(t); IB.upd = m ? m[1] : '';
+    var fam = {};
+    data.forEach(function (d) {
+      var a = IB.byName[d.account];
+      if (!a) { a = IB.byName[d.account] = { name: d.account, n: nName(d.account), region: REG_KO[reg[d.account]] || '', fse: fse[d.account] || '', units: [] }; IB.acc.push(a); }
+      a.units.push(d);
+      if (d.serial && d.serial !== '미확인') IB.bySer[nSer(d.serial)] = d;
+      fam[d.family] = (fam[d.family] || 0) + 1;
+    });
+    IB.fams = Object.keys(fam).sort(function (x, y) { return fam[y] - fam[x]; });
+  }
+  function load() {
+    if (IB.p) return IB.p;
+    IB.st = 'loading'; status();
+    IB.p = SRC.reduce(function (pr, url) {
+      return pr.catch(function () {
+        return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(parse);
+      });
+    }, Promise.reject()).then(function () { IB.st = 'ok'; status(); check(); if (cur) render(); })
+      .catch(function () { IB.st = 'err'; status(); });
+    return IB.p;
+  }
+  function status() {
+    var el = $('ibSt'); if (!el) return;
+    el.className = 'ib-st ' + IB.st;
+    el.textContent = IB.st === 'ok' ? 'Install Base 연동 · ' + IB.upd + ' 기준 ' + IB.acc.length + '곳'
+      : IB.st === 'loading' ? 'Install Base 불러오는 중…'
+      : IB.st === 'err' ? 'Install Base 연결 안 됨 · 직접 입력' : 'Install Base 연동 · 칸을 누르면 목록';
+  }
+  /* 칸 이름 옆 표시 */
+  function tag(id, cls, txt, tip) {
+    var t = document.querySelector('.ib-tag[data-for="' + id + '"]'); if (!t) return;
+    t.hidden = !cls; t.className = 'ib-tag ' + (cls || ''); t.textContent = txt || ''; t.title = tip || '';
+  }
+  function check() {
+    var h = $('chkHosp').value.trim(), s = $('chkSn').value.trim(), d = $('chkDev').value.trim();
+    if (IB.st !== 'ok') { FIELDS.forEach(function (id) { tag(id); }); return; }
+    var a = IB.byName[h];
+    if (!h) tag('chkHosp'); else if (a) tag('chkHosp', 'ok', '✓ Install Base', (a.region || '지역 미지정') + ' · 장비 ' + a.units.length + '대' + (a.fse ? ' · 담당 ' + a.fse : ''));
+    else tag('chkHosp', 'warn', '목록에 없음', 'Install Base Viewer의 공식 거래처명을 목록에서 골라 주세요');
+    var u = IB.bySer[nSer(s)];
+    if (!s) tag('chkSn'); else if (!u) tag('chkSn', 'warn', '목록에 없음', 'Install Base에 없는 시리얼입니다');
+    else if (a && u.account !== h) tag('chkSn', 'warn', '다른 거래처 장비', 'Install Base에는 ' + u.account + ' 장비로 등록');
+    else if (s !== u.serial) tag('chkSn', 'warn', '표기 다름', '공식 표기: ' + u.serial);
+    else tag('chkSn', 'ok', '✓ Install Base', u.family + ' · ' + u.account);
+    if (!d) tag('chkDev'); else if (IB.fams.indexOf(d) >= 0) tag('chkDev', 'ok', '✓ 공식 기종명');
+    else tag('chkDev', 'warn', '공식 기종명 아님', '목록에서 골라 주세요 (예: ' + IB.fams.slice(0, 4).join(', ') + ')');
+  }
+  /* 칸을 떠날 때 표기만 다른 값은 공식 표기로 바꿈 (대전성모병원 → 대전성모병원-GHD, ak 075362 → AK075362) */
+  function autoFix(id) {
+    var v = $(id).value.trim(); if (!v) return;
+    if (id === 'chkHosp' && !IB.byName[v]) {
+      var q = nName(v), hit = IB.acc.filter(function (x) { return x.n === q; });
+      if (hit.length === 1) pickAcc(hit[0]);
+    } else if (id === 'chkSn') {
+      var u = IB.bySer[nSer(v)];
+      if (u && u.serial !== v) { setVal('chkSn', u.serial); if (!$('chkDev').value.trim()) setVal('chkDev', u.family); if (!$('chkHosp').value.trim()) pickAcc(IB.byName[u.account]); }
+    } else if (id === 'chkDev' && IB.fams.indexOf(v) < 0) {
+      var k = v.toLowerCase().replace(/\s/g, ''), f = IB.fams.filter(function (x) { return x.toLowerCase().replace(/\s/g, '') === k; });
+      if (f.length === 1) setVal('chkDev', f[0]);
+    }
+  }
+  window.ibCheck = function () { if (IB.st === 'ok') check(); else if (FIELDS.some(function (id) { return $(id).value.trim(); })) load(); else check(); };
+
+  /* 값 넣기 — 기존 저장·필수 표시 해제가 그대로 돌도록 input/change 이벤트를 보낸다 */
+  function setVal(id, v, ev) { var el = $(id); if (el.value === v) return; el.value = v; el.dispatchEvent(new Event(ev || 'input', { bubbles: true })); }
+  function pickAcc(a) {
+    setVal('chkHosp', a.name);
+    if (a.region && !$('chkRegion').value) setVal('chkRegion', a.region, 'change');
+    if (a.fse && !$('chkFse').value.trim()) setVal('chkFse', a.fse);
+    check();
+  }
+  function pickUnit(u) {
+    setVal('chkSn', u.serial); setVal('chkDev', u.family);
+    if ($('chkHosp').value.trim() !== u.account) pickAcc(IB.byName[u.account]); else check();
+  }
+
+  /* 자동 완성 목록 */
+  var cur = null, items = [], act = -1, box = document.createElement('div');
+  box.className = 'ib-list'; box.setAttribute('role', 'listbox'); box.hidden = true;
+  box.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('.ib-it'); if (!b) return;
+    e.preventDefault(); choose(+b.dataset.i);
+  });
+  function hl(txt, q) {
+    if (!q) return esc(txt);
+    var i = txt.toLowerCase().indexOf(q.toLowerCase());
+    return i < 0 ? esc(txt) : esc(txt.slice(0, i)) + '<mark>' + esc(txt.slice(i, i + q.length)) + '</mark>' + esc(txt.slice(i + q.length));
+  }
+  function build(id) {
+    var raw = $(id).value.trim(), out = [], head = '';
+    var a = IB.byName[$('chkHosp').value.trim()];
+    if (id === 'chkHosp') {
+      var q = nName(raw); if (!q) return { head: '병원명을 입력하면 Install Base 거래처가 나옵니다', list: [] };
+      var hit = IB.acc.filter(function (x) { return x.n.indexOf(q) >= 0; });
+      hit.sort(function (x, y) { return (y.n.indexOf(q) === 0) - (x.n.indexOf(q) === 0) || y.units.length - x.units.length; });
+      out = hit.slice(0, 10).map(function (x) {
+        return { v: x, html: '<b>' + hl(x.name, raw) + '</b><small>' + esc([x.region || '지역 미지정', '장비 ' + x.units.length + '대', x.fse && '담당 ' + x.fse].filter(Boolean).join(' · ')) + '</small>' };
+      });
+      head = hit.length ? 'Install Base 거래처 ' + hit.length + '곳' + (hit.length > 10 ? ' 중 10곳' : '') : '';
+    } else if (id === 'chkSn') {
+      var qs = nSer(raw), list;
+      if (!qs && a) { list = a.units.filter(function (u) { return u.serial !== '미확인'; }); head = a.name + ' 장비 ' + list.length + '대'; }
+      else if (qs.length >= 2) {
+        list = Object.keys(IB.bySer).filter(function (k) { return k.indexOf(qs) >= 0; }).map(function (k) { return IB.bySer[k]; });
+        list.sort(function (x, y) { return (a ? (y.account === a.name) - (x.account === a.name) : 0) || (nSer(y.serial).indexOf(qs) === 0) - (nSer(x.serial).indexOf(qs) === 0); });
+        head = list.length ? '시리얼 ' + list.length + '건' + (list.length > 30 ? ' 중 30건' : '') : '';
+      } else return { head: a ? '' : '시리얼 2자 이상 입력 · 병원명을 먼저 고르면 그 병원 장비 목록', list: [] };
+      out = list.slice(0, 30).map(function (u) {
+        return { v: u, html: '<b class="mono">' + hl(u.serial, raw) + '</b><small>' + esc(u.family + (a && u.account === a.name ? '' : ' · ' + u.account) + (u.date ? ' · 설치 ' + u.date : '')) + '</small>' };
+      });
+    } else {
+      var cnt = {};
+      (a ? a.units : []).forEach(function (u) { cnt[u.family] = (cnt[u.family] || 0) + 1; });
+      var fams = a ? Object.keys(cnt) : IB.fams, qd = raw.toLowerCase();
+      fams = fams.filter(function (f) { return !qd || f.toLowerCase().replace(/\s/g, '').indexOf(qd.replace(/\s/g, '')) >= 0; });
+      head = a ? a.name + ' 기종' : '공식 기종명';
+      out = fams.map(function (f) { return { v: f, html: '<b>' + hl(f, raw) + '</b>' + (a ? '<small>' + cnt[f] + '대</small>' : '') }; });
+    }
+    return { head: head, list: out };
+  }
+  function render() {
+    if (!cur) return;
+    if (IB.st !== 'ok') { box.innerHTML = '<div class="ib-empty">' + (IB.st === 'err' ? 'Install Base를 불러오지 못했습니다 · 직접 입력해 주세요' : 'Install Base 불러오는 중…') + '</div>'; show(); return; }
+    var r = build(cur.id); items = r.list; act = items.length ? 0 : -1;
+    var html = r.head ? '<div class="ib-hd">' + esc(r.head) + '</div>' : '';
+    if (items.length) html += items.map(function (it, i) { return '<button type="button" tabindex="-1" role="option" class="ib-it' + (i === act ? ' on' : '') + '" data-i="' + i + '">' + it.html + '</button>'; }).join('');
+    else if (!r.head) html = '<div class="ib-empty">일치하는 항목이 없습니다 · 그대로 입력할 수 있습니다</div>';
+    box.innerHTML = html;
+    show();
+  }
+  function show() {
+    var f = cur.closest('.calc-field'); if (box.parentNode !== f) f.appendChild(box);
+    box.hidden = false; box.style.left = '0px';
+    var r = box.getBoundingClientRect(), over = r.right - (document.documentElement.clientWidth - 8);
+    if (over > 0) box.style.left = (-over) + 'px';
+  }
+  function hide() { box.hidden = true; items = []; act = -1; }
+  function choose(i) {
+    var it = items[i]; if (!it || !cur) return;
+    var id = cur.id;
+    if (id === 'chkHosp') pickAcc(it.v); else if (id === 'chkSn') pickUnit(it.v); else { setVal('chkDev', it.v); check(); }
+    hide();
+  }
+  function move(d) {
+    if (!items.length) return;
+    act = (act + d + items.length) % items.length;
+    box.querySelectorAll('.ib-it').forEach(function (b, i) { b.classList.toggle('on', i === act); if (i === act) b.scrollIntoView({ block: 'nearest' }); });
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    FIELDS.forEach(function (id) {
+      var el = $(id);
+      el.setAttribute('aria-autocomplete', 'list');
+      el.addEventListener('focus', function () { cur = el; load(); render(); });
+      el.addEventListener('input', function () {
+        if (cur === el) render();
+        if (IB.st === 'ok') { check(); var t = document.querySelector('.ib-tag[data-for="' + id + '"]'); if (t && t.classList.contains('warn')) t.hidden = true; }   // 입력 중에는 경고 숨김
+      });
+      el.addEventListener('blur', function () { setTimeout(function () { if (document.activeElement !== el) { if (cur === el) cur = null; hide(); } }, 120); if (IB.st === 'ok') { autoFix(id); check(); } });
+      el.addEventListener('keydown', function (e) {
+        if (box.hidden) return;
+        if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+        else if (e.key === 'Enter' && act >= 0) { e.preventDefault(); choose(act); }
+        else if (e.key === 'Escape') { hide(); }
+      });
+    });
+    status();
+    window.ibCheck();
+  });
+})();
 </script>
 
 </body>
