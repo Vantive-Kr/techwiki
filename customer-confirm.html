@@ -456,7 +456,7 @@ function buildReport() {
   const at = Array.isArray(r.agreeAt) ? r.agreeAt : [];
   const revD = at.length === 5;          // 2026-12-10 이전 서명분은 Rev.D(동의 5개) 그대로 표시
   const REV = revD ? 'Rev.D' : 'Rev.E';
-  const rows = (revD ? ITEMS.slice(0, 5) : ITEMS).map((t, i) => '<tr><td class="rp-box">' + (at[i] ? '☑' : '☐') + '</td><td class="rp-item">' + t + '</td><td class="rp-dt">' + fmtLocal(at[i]) + '</td></tr>').join('');
+  const rows = (revD ? ITEMS.slice(0, 5) : ITEMS).map((t, i) => '<tr><td class="rp-box">' + (at[i] ? '☑' : '☐') + '</td><td class="rp-item">' + t + '</td></tr>').join('');   // 2026-12-16 확인 일시 열 삭제(서명 날짜로 확인)
   const n = at.filter(Boolean).length;
   const el = document.createElement('div');
   el.className = 'rp';
@@ -469,7 +469,7 @@ function buildReport() {
     '<tr><th>Serial No.</th><td>' + v('serial') + '</td><th>비고</th><td>' + v('note') + '</td></tr>' +
     '<tr><th>고장 내용</th><td class="rp-wide" colspan="3">' + v('issue') + '</td></tr></table>' +
     '<div class="rp-sec">2. 고객 확인 및 동의 사항</div>' +   /* 2026-12-16 확인 개수 삭제 */
-    '<table class="rp-list"><thead><tr><th></th><th>확인 및 동의 사항</th><th>확인 일시</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<table class="rp-list"><thead><tr><th></th><th>확인 및 동의 사항</th></tr></thead><tbody>' + rows + '</tbody></table>' +
     '<p class="rp-sign-s"><b>본인은 위 내용을 충분히 이해하였으며, 위 장비에 대한 유상 서비스를 요청합니다.</b></p>' +
     '<table class="rp-meta rp-sign-tb"><tr><th>부서명</th><td>' + v('dept') + '</td><th>고객명</th><td>' + v('custName') + '</td></tr>' +
     '<tr><th>서명</th><td class="rp-sig">' + (r.sig ? '<img src="' + r.sig + '" alt="서명">' : '—') + '</td><th>날짜</th><td>' + fmtLocal(r.signedAt) + '</td></tr></table>' +
