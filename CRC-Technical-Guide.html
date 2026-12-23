@@ -591,6 +591,18 @@ details[open] summary { border-bottom: 1px solid var(--border-soft); }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 </style>
+<style id="tw-hero-v241">
+/* 후속241: Device Info 헤더 압축(로고 삭제·왼쪽 정렬) */
+.hero{padding:22px 76px 18px 32px !important;text-align:left !important;min-height:0 !important;align-items:flex-start !important}
+.hero > *{margin-left:0 !important;margin-right:0 !important;max-width:none !important}
+.hero-logo-wrap,.hero .hero-logo{display:none !important}
+.hero-badge{margin-top:0 !important;margin-bottom:10px !important}
+.hero h1{font-size:30px !important;line-height:1.2 !important;margin-top:0 !important;margin-bottom:6px !important}
+.hero-sub{font-size:14px !important;line-height:1.55 !important;margin-top:0 !important;margin-bottom:10px !important}
+.hero-sub br{display:none}
+.hero-meta{justify-content:flex-start !important;margin-top:0 !important}
+@media (max-width:760px){ .hero{padding:16px 64px 14px 16px !important} .hero h1{font-size:21px !important} .hero-sub{font-size:13px !important} }
+</style>
 </head>
 <body>
 <a href="#main-content" class="skip-link">본문으로 이동</a>
