@@ -18,6 +18,14 @@
  */
 var TW_UPDATES = [
   {
+    id: 'u-2026-12-23-crrt-inspection',
+    date: '2026-12-23',
+    kind: 'improve',
+    title: 'CRRT Inspection: 사례 11건 추가',
+    body: 'PRISMAX 정보 공유방 내용 반영, 총 66건 — B1593·Slave/PBP 펌프·SW 3.7 한국어 미지원 등.',
+    menu: 'CRRT Inspection',
+  },
+  {
     id: 'u-2026-11-26-fse-custlink',
     date: '2026-11-26',
     kind: 'new',
