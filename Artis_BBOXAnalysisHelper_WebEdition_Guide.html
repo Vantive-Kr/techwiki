@@ -359,6 +359,24 @@ footer { border-top: 1px solid var(--rule); max-width: 900px; margin: 0 auto; pa
 .shot figcaption b { color: var(--text); font-weight: 700; }
 .shot .no { font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
 </style>
+<style id="tw-hdr-v240">
+/* ══ 헤더 정리 (2026-12-23 후속240) — 로고 삭제, 제목은 2026 Spare Parts Price List와 같은 모양 ══ */
+.site-header{padding:1rem 2rem;justify-content:space-between;}
+.hx-title{font-size:24px;font-weight:700;color:rgba(255,250,235,0.55);letter-spacing:.13em;line-height:1.2;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.header-badge{background:rgba(0,0,0,0.2);border:1px solid rgba(255,255,255,0.32);font-size:11px;font-weight:700;padding:5px 13px;line-height:1;}
+.viz-menu{top:calc(var(--hdr-h, 62px) + 10px);}
+@media (max-width:768px){.site-header{padding:.8rem 1rem;}.hx-title{font-size:14px;letter-spacing:.09em;}.t-long{display:none;}.viz-menu{top:calc(var(--hdr-h, 44px) + 10px);}}
+
+/* ══ 휴대폰 헤더 자동 숨김 (2026-12-23 후속240, Price List와 같은 방식) ══ */
+@media(max-width:760px){
+  .site-header{will-change:transform,opacity;}
+  .site-header.ah-snap{transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .42s cubic-bezier(.22,1,.36,1),box-shadow .42s;}
+  .site-header.ah-hide{box-shadow:none;pointer-events:none;}
+  html.ah-snap-doc .s-tabs, html.ah-snap-doc .viz-menu{transition:top .42s cubic-bezier(.22,1,.36,1);}
+}
+@media(prefers-reduced-motion:reduce){.site-header.ah-snap{transition:opacity .25s ease;}}
+@media print{.site-header{transform:none!important;opacity:1!important;}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">본문 바로가기</a>
@@ -374,9 +392,7 @@ footer { border-top: 1px solid var(--rule); max-width: 900px; margin: 0 auto; pa
 </nav>
 
 <header class="site-header" role="banner">
-  <div class="header-logo"><img src="data:image/png;base64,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" alt="Vantive"></div>
-  <div class="header-divider"></div>
-  <div class="header-title">Mediartis Tech &amp; Analysis Helper Guide · 사용 가이드</div>
+  <div class="hx-title">Mediartis <span class="t-long">Tech &amp; Analysis </span>Helper Guide</div>
   <span class="header-badge">Web Edition · v2.0</span>
 </header>
 
@@ -843,6 +859,49 @@ window.addEventListener('resize', syncHdr); syncHdr();
   }, { rootMargin: '-35% 0px -60% 0px' });
   document.querySelectorAll('main > section').forEach(function(s){ io.observe(s); });
 })();
+</script>
+<script>
+/* ── 휴대폰 헤더 자동 숨김 (2026-12-23 후속240 — 2026 Spare Parts Price List 후속164·169와 같은 방식) ──
+   760px 이하에서 아래로 스크롤하면 위 막대가 스크롤한 만큼 올라가며 흐려지고, 위로 스크롤하면 그만큼 내려오며 나타남.
+   0.14초 멈췄을 때 반쯤 걸쳐 있으면 마지막 방향대로 0.42초 마무리. 맨 위 근처·검색 입력 중·바닥 튕김에서는 항상 보임. PC는 그대로. */
+(function twAutoHide(sel, opt) {
+  opt = opt || {};
+  var hd = document.querySelector(sel); if (!hd) return;
+  var mq = window.matchMedia('(max-width:760px)'), lastY = Math.max(0, window.scrollY), off = 0, dir = 0, ticking = false, idle = 0;
+  var root = document.documentElement;
+  function base() { return opt.start ? opt.start() : 0; }   /* 막대가 화면 맨 위에 붙기 시작하는 스크롤 위치 */
+  function isField(el) { return el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName); }
+  function paint(o, snap) {
+    var h = hd.offsetHeight || 1, p = Math.min(1, o / h);
+    off = o;
+    hd.classList.toggle('ah-snap', !!snap);
+    hd.style.transform = o > 0 ? 'translate3d(0,' + (-o).toFixed(1) + 'px,0)' : '';
+    hd.style.opacity = o > 0 ? (1 - Math.pow(p, 1.4)).toFixed(3) : '';
+    hd.classList.toggle('ah-hide', p >= 1);
+    if (opt.hdrVar) { root.classList.toggle('ah-snap-doc', !!snap); root.style.setProperty(opt.hdrVar, Math.max(0, h - o).toFixed(1) + 'px'); }
+  }
+  function settle() {
+    if (!mq.matches) return;
+    var h = hd.offsetHeight, shown = h - off, hide;
+    if (off <= 0 || off >= h) return;
+    if (dir > 0 && off >= 20) hide = true; else if (dir < 0 && shown >= 20) hide = false; else hide = off > h / 2;
+    paint(hide && window.scrollY - base() > h ? h : 0, true);
+  }
+  function onScroll() {
+    ticking = false;
+    var y = Math.max(0, window.scrollY), dy = y - lastY; lastY = y;
+    if (!mq.matches) { if (off) paint(0, false); return; }
+    if (isField(document.activeElement) && hd.contains(document.activeElement)) { if (off) paint(0, true); return; }
+    if (y + window.innerHeight >= document.documentElement.scrollHeight - 2 && dy < 0) return;   /* iOS 바닥 튕김 무시 */
+    if (dy) dir = dy > 0 ? 1 : -1;
+    var o = Math.max(0, Math.min(hd.offsetHeight, off + dy, y - base()));   /* 맨 위 근처에서는 항상 보임 */
+    if (o !== off) paint(o, false);
+    clearTimeout(idle); idle = setTimeout(settle, 140);
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  if (mq.addEventListener) mq.addEventListener('change', onScroll); else if (mq.addListener) mq.addListener(onScroll);
+  hd.addEventListener('focusin', function (e) { if (off && (isField(e.target) || off >= hd.offsetHeight)) paint(0, true); });
+})('.site-header', { hdrVar: '--hdr-h' });
 </script>
 </body>
 </html>
