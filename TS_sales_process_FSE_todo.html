@@ -2639,7 +2639,12 @@ var CC_SENT_KEY = 'ts_cc_sent_v1', CC_PAGE = 'customer-confirm.html';
 var ccCur = null, ccBusy = false, ccLastRefresh = 0;
 function ccSent() { try { return JSON.parse(localStorage.getItem(CC_SENT_KEY) || '[]') || []; } catch (e) { return []; } }
 function ccSaveSent(a) { try { localStorage.setItem(CC_SENT_KEY, JSON.stringify(a.slice(0, 60))); } catch (e) {} }
-function ccLinkOf(id) { return new URL(CC_PAGE + '?id=' + encodeURIComponent(id), location.href).href; }
+// 병원 링크는 항상 공개 주소(GitHub Pages)로 — 직원 전용 사이트(Cloudflare 로그인 보호)에서 만들어도 병원이 로그인 없이 열 수 있게
+var CC_PUBLIC_BASE = 'https://vantive-kr.github.io/techwiki/';
+function ccLinkOf(id) {
+  var base = /(^|\.)workers\.dev$|\.pages\.dev$/.test(location.hostname) ? CC_PUBLIC_BASE : location.href;
+  return new URL(CC_PAGE + '?id=' + encodeURIComponent(id), base).href;
+}
 function ccCid() {
   var t = new Date(), r = (Math.random().toString(36).slice(2) + '0000').slice(0, 4).toUpperCase();
   return 'CC-' + String(t.getFullYear()).slice(2) + pad2(t.getMonth() + 1) + pad2(t.getDate()) + '-' + r;
