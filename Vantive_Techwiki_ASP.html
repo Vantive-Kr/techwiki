@@ -1806,7 +1806,7 @@ rotateBanner();   // 페이지 읽는 즉시 이번 주 이미지로 (로그인 
     else       frame.setAttribute('sandbox', FRAME_SANDBOX);
     // PDF는 캐시버스터를 붙이지 않는다 — 열 때마다 수 MB를 다시 받게 되고,
     // 뷰어의 Range 요청과도 궁합이 나쁘다.
-    frame.src = isPdf ? file : (file + '?v=' + Date.now());
+    frame.src = isPdf ? file : (file + (file.indexOf('?') >= 0 ? '&' : '?') + 'v=' + Date.now());
   }
 
   /* ── Process welcome logo: Pine text on cream bg (base64 embedded → no CORS) ── */
@@ -2088,6 +2088,8 @@ rotateBanner();   // 페이지 읽는 즉시 이번 주 이미지로 (로그인 
   }
 </script>
 <script src="tw-updates.js" data-audience="asp"></script>
+<script src="tw-nav.js" data-edition="asp"></script>
+<script src="tw-search.js" data-edition="asp"></script>
 <script src="tw-stats.js" data-edition="asp"></script>
 </body>
 </html>
