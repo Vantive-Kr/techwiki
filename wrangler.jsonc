@@ -3,6 +3,9 @@
 {
   "name": "vantive-techwiki",
   "compatibility_date": "2026-12-01",
+  // 주소는 vantive-techwiki.<계정>.workers.dev 하나만 — 버전별 미리보기 주소는 로그인 보호가 안 걸릴 수 있어 끔
+  "workers_dev": true,
+  "preview_urls": false,
   "assets": {
     "directory": ".",
     // 주소를 GitHub Pages와 똑같이: …/파일명.html 그대로(확장자 없는 주소로 바꾸지 않음)
