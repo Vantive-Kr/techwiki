@@ -18,6 +18,30 @@
  */
 var TW_UPDATES = [
   {
+    id: 'u-2026-12-25-case-report',
+    date: '2026-12-25',
+    kind: 'new',
+    title: 'Case Report: 현장 사례 제보',
+    body: '현장에서 겪은 고장·해결 사례를 보내 주세요. 검토 후 CRRT Inspection 등에 반영합니다. 사진은 제보 번호와 함께 카톡으로.',
+    menu: 'Case Report (현장 사례 제보)',
+  },
+  {
+    id: 'u-2026-12-25-equipment-card',
+    date: '2026-12-25',
+    kind: 'new',
+    title: 'Equipment Card: 시리얼로 장비 한눈에',
+    body: '시리얼·병원명 → 거래처·담당·설치일·SW, 알람·가이드 바로가기, 미청구 WO, 같은 병원 장비, 현장 메모.',
+    menu: 'Equipment Card (장비 카드)',
+    audience: 'staff',
+  },
+  {
+    id: 'u-2026-12-25-offline',
+    date: '2026-12-25',
+    kind: 'new',
+    title: '오프라인 저장: 인터넷 없이 보기',
+    body: '메인 화면 \'오프라인 저장\'으로 알람·점검·장비 정보·Tools를 기기에 받아 두면 기계실·지하에서도 열리고 검색도 됩니다.',
+  },
+  {
     id: 'u-2026-12-25-search-nav',
     date: '2026-12-25',
     kind: 'new',

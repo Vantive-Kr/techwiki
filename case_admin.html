@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<script src="tw-guard.js" data-scope="staff"></script>
+<title>Case Report 관리 · Vantive</title>
+<!--
+  현장 사례 제보(tw_cases) 관리자 화면 — 메뉴 미등록, 관리자 Google 계정만.
+  상태: new(새 제보) → reviewing(검토 중) → published(반영) / rejected(보류). 메모(note)는 관리자만 봄.
+  'CRRT 형식 복사' = CRRT_inspection.html 의 const D = [ … ] 에 붙일 한 항목(id·parts·tags는 붙인 뒤 확인).
+-->
+<style>
+:root{--plum:#72256B;--pine:#105742;--ink:#1B1219;--sub:#6B5468;--mute:#9B879A;--bg:#F6F0EA;--line:rgba(114,37,107,.14);--red:#9A3F46;--amber:#986A24}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.hdr{background:linear-gradient(90deg,#58184F 0%,#72256B 26%,#105742 62%,#6CA07A 100%);color:#FFFAEB;padding:16px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hdr h1{margin:0;font-size:22px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,250,235,.55);flex:1}
+#who{font-size:12.5px;display:flex;gap:8px;align-items:center}
+#who button,.tb button{border:1px solid rgba(255,250,235,.3);background:rgba(27,18,25,.2);color:#FFFAEB;border-radius:999px;padding:5px 12px;font:600 12.5px/1 inherit;cursor:pointer}
+main{max-width:1080px;margin:0 auto;padding:16px 16px 48px}
+#gate{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--sub);word-break:keep-all}
+.btn-main{margin-top:14px;min-height:42px;padding:0 18px;border-radius:12px;border:0;background:var(--plum);color:#fff;font:700 14px/1 inherit;cursor:pointer}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.seg{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;padding:6px 12px;font:600 13px/1 inherit;color:var(--sub);cursor:pointer}
+.seg button.on{background:var(--plum);color:#fff}
+.seg b{font-weight:800;margin-left:3px;opacity:.75}
+.bar .sp{flex:1}
+.bar .x{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:600 13px/1 inherit;color:var(--pine);cursor:pointer}
+.case{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:8px;overflow:hidden}
+.case>summary{list-style:none;display:flex;gap:10px;align-items:center;padding:12px 14px;cursor:pointer}
+.case>summary::-webkit-details-marker{display:none}
+.st{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.st.new{background:rgba(114,37,107,.12);color:var(--plum)}.st.reviewing{background:rgba(152,106,36,.14);color:var(--amber)}
+.st.published{background:rgba(16,87,66,.12);color:var(--pine)}.st.rejected{background:#eee;color:#777}
+.case code{font:700 12px ui-monospace,Menlo,monospace;color:var(--sub);white-space:nowrap}
+.case .t{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.case small{color:var(--mute);white-space:nowrap;font-size:12.5px}
+.body{padding:4px 16px 16px;border-top:1px solid rgba(114,37,107,.08)}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 14px;margin:12px 0}
+.kv dt{font-size:12.5px;font-weight:700;color:var(--mute)}
+.kv dd{margin:0;white-space:pre-wrap;word-break:break-word}
+.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.acts button{min-height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font:600 13px/1 inherit;color:var(--sub);cursor:pointer}
+.acts button.on{border-color:var(--plum);color:var(--plum);background:rgba(114,37,107,.06)}
+.acts .del{margin-left:auto;color:var(--red)}
+textarea{width:100%;min-height:60px;border-radius:10px;border:1px solid var(--line);padding:8px 10px;font:inherit;font-size:14px;background:#FFFCF6}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1B1219;color:#FFFAEB;padding:9px 16px;border-radius:12px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media (max-width:700px){.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}.case small.m{display:none}}
+</style>
+</head>
+<body>
+<header class="hdr"><h1>Case Report 관리</h1><div id="who"></div></header>
+<main>
+  <div id="gate">불러오는 중…</div>
+  <div id="app" hidden>
+    <div class="bar"><div class="seg" id="fSt"></div><span class="sp"></span><button class="x" id="csv">엑셀(CSV) 저장</button><button class="x" id="reload">새로고침</button></div>
+    <div id="list"></div>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+(function () {
+  'use strict';
+  // 관리자 — firestore.rules isAdmin() 목록과 반드시 동일하게 유지
+  var ADMIN_EMAILS = ['mybeing07@gmail.com'];
+  var FIREBASE_CONFIG = {
+    apiKey: 'AIzaSyDpMjh7trMGz6D-W9If2YCgPHXNzgBVl6k', authDomain: 'vantive-annual-leave.firebaseapp.com',
+    projectId: 'vantive-annual-leave', storageBucket: 'vantive-annual-leave.firebasestorage.app',
+    messagingSenderId: '1050871221334', appId: '1:1050871221334:web:8e1d96cc64d5011d997ff7'
+  };
+  var COL = 'tw_cases';
+  var ST = [['new', '새 제보'], ['reviewing', '검토 중'], ['published', '반영'], ['rejected', '보류'], ['all', '전체']];
+  var ST_NAME = {}; ST.forEach(function (s) { ST_NAME[s[0]] = s[1]; });
+  var $ = function (id) { return document.getElementById(id); };
+  var db, auth, rows = [], filt = 'new', openId = null;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  function dt(ts) { if (!ts) return ''; var d = ts.toDate ? ts.toDate() : new Date(ts); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function gate(h) { $('gate').hidden = false; $('app').hidden = true; $('gate').innerHTML = h; }
+
+  function load() {
+    $('list').innerHTML = '<div class="empty">불러오는 중…</div>';
+    db.collection(COL).orderBy('ts', 'desc').limit(500).get().then(function (snap) {
+      rows = snap.docs.map(function (d) { var x = d.data(); x._id = d.id; return x; });
+      render();
+    }).catch(function (e) { $('list').innerHTML = '<div class="empty">불러오지 못했습니다: ' + esc(e.code || e.message) + '</div>'; });
+  }
+  function render() {
+    var cnt = {}; rows.forEach(function (r) { cnt[r.status] = (cnt[r.status] || 0) + 1; });
+    $('fSt').innerHTML = ST.map(function (s) { var n = s[0] === 'all' ? rows.length : (cnt[s[0]] || 0); return '<button data-f="' + s[0] + '" class="' + (filt === s[0] ? 'on' : '') + '">' + s[1] + '<b>' + n + '</b></button>'; }).join('');
+    var list = rows.filter(function (r) { return filt === 'all' || r.status === filt; });
+    $('list').innerHTML = list.length ? list.map(item).join('') : '<div class="empty">해당하는 제보가 없습니다.</div>';
+  }
+  function item(r) {
+    var kv = [['제보 번호', r.cid], ['받은 시각', dt(r.ts)], ['제보자', r.name + (r.region ? ' · ' + r.region : '') + (r.ed === 'asp' ? ' · ASP' : '')],
+      ['장비', r.device + (r.serial ? ' · S/N ' + r.serial : '')], ['알람', r.alarm], ['분류 · 결과', r.cat + ' · ' + r.result],
+      ['증상', r.symptom], ['원인', r.cause], ['조치', r.action]].filter(function (x) { return x[1]; });
+    return '<details class="case" data-id="' + r._id + '"' + (openId === r._id ? ' open' : '') + '><summary><span class="st ' + esc(r.status) + '">' + esc(ST_NAME[r.status] || r.status) + '</span>' +
+      '<code>' + esc(r.cid) + '</code><span class="t">' + esc(r.title) + '</span><small class="m">' + esc(r.device) + '</small><small>' + esc(r.name) + ' · ' + esc(dt(r.ts).slice(5, 10)) + '</small></summary>' +
+      '<div class="body"><dl class="kv">' + kv.map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' +
+      '<textarea data-note placeholder="관리자 메모 (제보자에게는 안 보임)">' + esc(r.note || '') + '</textarea>' +
+      '<div class="acts">' + ST.slice(0, 4).map(function (s) { return '<button data-st="' + s[0] + '" class="' + (r.status === s[0] ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') +
+      '<button data-savenote>메모 저장</button><button data-crrt>CRRT 형식 복사</button><button data-txt>글로 복사</button><button class="del" data-del>삭제</button></div></div></details>';
+  }
+  function find(id) { return rows.filter(function (r) { return r._id === id; })[0]; }
+  function copy(t, m) { if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { toast(m); }, function () { window.prompt('복사하세요', t); }); else window.prompt('복사하세요', t); }
+  function js(s) { return JSON.stringify(String(s || '')); }
+  function crrt(r) {
+    var catMap = { '하드웨어': '하드웨어', '소프트웨어': 'SW', '소모품·세트': '하드웨어', '설치·환경': '전원', '사용·교육': '알람', '기타': '하드웨어' };
+    var d = r.ts && r.ts.toDate ? r.ts.toDate() : new Date();
+    var date = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    var sol = [r.cause ? '원인: ' + r.cause : '', r.action || '', r.result !== '해결' ? '(' + r.result + ')' : ''].filter(Boolean).join('\n');
+    return '{id:0,date:' + js(date) + ',alarm:' + js(r.alarm) + ',device:' + js(r.device) + ',cat:' + js(r.alarm ? '알람' : (catMap[r.cat] || '하드웨어')) + ',\n' +
+      'title:' + js(r.title) + ',\nsymptom:' + js(r.symptom) + ',\nsolution:' + js(sol) + ',\nparts:[],tags:[' + (r.alarm ? js(r.alarm) : '') + ']},  // ' + r.cid + ' ' + r.name;
+  }
+  function text(r) {
+    return '[' + r.cid + '] ' + r.title + '\n장비: ' + r.device + (r.serial ? ' (S/N ' + r.serial + ')' : '') + (r.alarm ? ' / 알람 ' + r.alarm : '') +
+      '\n제보: ' + r.name + (r.region ? ' · ' + r.region : '') + ' · ' + dt(r.ts) + '\n분류: ' + r.cat + ' / 결과: ' + r.result +
+      '\n\n증상: ' + r.symptom + (r.cause ? '\n원인: ' + r.cause : '') + (r.action ? '\n조치: ' + r.action : '');
+  }
+  $('list').addEventListener('toggle', function (e) { if (e.target.open) openId = e.target.getAttribute('data-id'); }, true);
+  $('list').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var box = b.closest('.case'), id = box.getAttribute('data-id'), r = find(id);
+    if (b.hasAttribute('data-st')) {
+      var s = b.getAttribute('data-st'); if (s === r.status) return;
+      db.collection(COL).doc(id).update({ status: s }).then(function () { r.status = s; openId = id; render(); toast(ST_NAME[s] + '(으)로 바꿨습니다'); }, function (er) { alert('바꾸지 못했습니다: ' + (er.code || er.message)); });
+    } else if (b.hasAttribute('data-savenote')) {
+      var v = box.querySelector('[data-note]').value.trim().slice(0, 1000);
+      db.collection(COL).doc(id).update({ note: v }).then(function () { r.note = v; toast('메모를 저장했습니다'); }, function (er) { alert('저장하지 못했습니다: ' + (er.code || er.message)); });
+    } else if (b.hasAttribute('data-crrt')) copy(crrt(r), 'CRRT_inspection.html 의 D 목록에 붙이고 id·parts·tags를 확인하세요');
+    else if (b.hasAttribute('data-txt')) copy(text(r), '복사했습니다');
+    else if (b.hasAttribute('data-del')) {
+      if (!confirm(r.cid + ' 제보를 삭제할까요? 되돌릴 수 없습니다.')) return;
+      db.collection(COL).doc(id).delete().then(function () { rows = rows.filter(function (x) { return x._id !== id; }); render(); toast('삭제했습니다'); }, function (er) { alert('삭제하지 못했습니다: ' + (er.code || er.message)); });
+    }
+  });
+  $('fSt').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) { filt = b.getAttribute('data-f'); render(); } });
+  $('reload').addEventListener('click', load);
+  $('csv').addEventListener('click', function () {
+    var H = ['제보 번호', '받은 시각', '상태', '판', '제보자', '지역', '장비', 'Serial', '알람', '분류', '결과', '제목', '증상', '원인', '조치', '관리자 메모'];
+    var L = [H].concat(rows.map(function (r) { return [r.cid, dt(r.ts), ST_NAME[r.status] || r.status, r.ed, r.name, r.region, r.device, r.serial, r.alarm, r.cat, r.result, r.title, r.symptom, r.cause, r.action, r.note]; }));
+    var csv = '\ufeff' + L.map(function (row) { return row.map(function (c) { c = String(c == null ? '' : c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    var d = new Date(); a.download = 'Techwiki_Case_Reports_' + d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  try { firebase.initializeApp(FIREBASE_CONFIG); db = firebase.firestore(); auth = firebase.auth(); }
+  catch (e) { gate('Firebase를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.'); return; }
+  var shown = false;
+  auth.onAuthStateChanged(function (u) {
+    var email = u && u.email ? u.email.toLowerCase() : '';
+    $('who').innerHTML = u ? '<span>' + esc(u.email) + '</span><button id="out">로그아웃</button>' : '';
+    if (u) $('out').onclick = function () { auth.signOut(); };
+    if (!u) {
+      shown = false;
+      gate('<b>관리자만 볼 수 있습니다.</b><br>관리자 Google 계정으로 로그인하면 현장 사례 제보를 불러옵니다.<br><button class="btn-main" id="in">Google로 로그인</button>');
+      $('in').onclick = function () { auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (e) { if (e.code !== 'auth/popup-closed-by-user') alert('로그인하지 못했습니다: ' + (e.code || e.message)); }); };
+    } else if (ADMIN_EMAILS.indexOf(email) < 0) {
+      gate('<b>' + esc(u.email) + '</b> 계정은 관리자가 아닙니다.');
+    } else if (!shown) { shown = true; $('gate').hidden = true; $('app').hidden = false; load(); }
+  });
+})();
+</script>
+</body>
+</html>

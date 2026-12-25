@@ -8,6 +8,26 @@
 'use strict';
 
 const CACHE_NAME = 'vantive-techwiki-v3';
+/* 사용자가 '오프라인 저장'(tw-offline.js)으로 받은 페이지 — 버전이 바뀌어도 지우지 않음 */
+const OFFLINE_CACHE = 'tw-offline-v1';
+
+/* 오프라인일 때 저장되지 않은 페이지 자리에 보여 줄 안내 */
+function offlineNotice() {
+  const html = '<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>오프라인</title><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F6F0EA;' +
+    'font:15px/1.6 -apple-system,BlinkMacSystemFont,\'Apple SD Gothic Neo\',sans-serif;color:#1B1219;text-align:center;padding:24px;box-sizing:border-box">' +
+    '<div><div style="font-size:34px">📴</div><h2 style="margin:6px 0 6px;font-size:18px;color:#72256B">오프라인 — 저장되지 않은 페이지</h2>' +
+    '<p style="margin:0;color:#6B5468;word-break:keep-all">인터넷이 연결되면 다시 열어 주세요.<br>현장에서 자주 쓰는 페이지는 메인 화면의 <b>오프라인 저장</b>으로 미리 받아 두세요.</p></div></body></html>';
+  return new Response(html, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
+
+/* 오프라인 저장본이 있는 파일이면 새로 받은 내용으로 함께 갱신 */
+function refreshOffline(key, resp) {
+  return caches.has(OFFLINE_CACHE).then((has) => {
+    if (!has) return;
+    return caches.open(OFFLINE_CACHE).then((oc) => oc.match(key).then((hit) => { if (hit) return oc.put(key, resp); }));
+  }).catch(() => {});
+}
 
 /* 설치 시 미리 캐시할 핵심 자산 (모두 상대경로 → scope 기준으로 해석됨) */
 const PRECACHE_URLS = [
@@ -32,7 +52,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+        keys.filter((k) => k !== CACHE_NAME && k !== OFFLINE_CACHE).map((k) => caches.delete(k))
       ))
       .then(() => self.clients.claim())
   );
@@ -74,15 +94,20 @@ self.addEventListener('fetch', (event) => {
       fetch(url.href, { cache: 'no-cache', credentials: 'same-origin' })
         .then((resp) => {
           if (resp && resp.ok && (resp.type === 'basic' || resp.type === 'default')) {
-            const copy = resp.clone();
+            const copy = resp.clone(), copy2 = resp.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy));
+            refreshOffline(cacheKey, copy2);
           }
           return resp;
         })
-        .catch(() => caches.open(CACHE_NAME).then((cache) =>
-          cache.match(cacheKey).then((cached) =>
-            cached || cache.match(new URL('./Vantive_Techwiki_index_pw.html', self.location.href).href)
-                   || Response.error())))
+        /* 오프라인: 일반 캐시 + 오프라인 저장본 어디서든 → 없으면 index */
+        .catch(() => caches.match(cacheKey, { ignoreSearch: true }).then((cached) => {
+          if (cached) return cached;
+          /* 메뉴 안(iframe)·스크립트 요청에는 Techwiki 첫 화면 대신 짧은 안내 */
+          if (req.mode !== 'navigate' || req.destination === 'iframe' || req.destination === 'frame') return offlineNotice();
+          return caches.match(new URL('./Vantive_Techwiki_index_pw.html', self.location.href).href)
+            .then((ix) => ix || offlineNotice());
+        }))
     );
     return;
   }
@@ -95,16 +120,20 @@ self.addEventListener('fetch', (event) => {
           .then((resp) => {
             if (resp && resp.ok && (resp.type === 'basic' || resp.type === 'default')) {
               cache.put(cacheKey, resp.clone());
+              refreshOffline(cacheKey, resp.clone());
             }
             return resp;
           })
           .catch(() => {
-            /* 오프라인: 캐시본, 내비게이션이면 index 폴백 */
+            /* 오프라인: 캐시본 → 오프라인 저장본 → 내비게이션이면 index 폴백 */
             if (cached) return cached;
-            if (req.mode === 'navigate') {
-              return cache.match(new URL('./Vantive_Techwiki_index_pw.html', self.location.href).href);
-            }
-            return Response.error();
+            return caches.match(cacheKey, { ignoreSearch: true }).then((hit) => {
+              if (hit) return hit;
+              if (req.mode === 'navigate') {
+                return cache.match(new URL('./Vantive_Techwiki_index_pw.html', self.location.href).href);
+              }
+              return Response.error();
+            });
           });
         /* stale-while-revalidate: 캐시본 즉시 응답 + 백그라운드 갱신 */
         return cached || network;

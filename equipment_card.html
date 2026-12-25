@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<script src="tw-guard.js" data-scope="staff"></script>
+<title>Equipment Card · Vantive</title>
+<!--
+  장비 카드 — 시리얼 또는 병원명으로 장비 한 대의 정보를 한 장에.
+  자료: 같은 폴더의 Vantive_Equipment_Viewer.html(DATA·REGION·FSE 줄)과 TS_billing_backlog.html(var D)을 읽어서 씀
+        → Install Base Viewer·Billing Backlog를 다시 만들면 자동으로 최신. 이 파일은 고칠 필요 없음.
+  주소: equipment_card.html?q=시리얼 (Techwiki 통합 검색 '장비 카드'에서도 열림)
+  현장 메모는 이 기기에만 저장(localStorage tw_eqcard_memo_v1).
+-->
+<style>
+:root{--plum:#72256B;--pine:#105742;--ink:#1B1219;--sub:#6B5468;--mute:#9B879A;--bg:#F6F0EA;--line:rgba(114,37,107,.14);--amber:#986A24;--red:#9A3F46}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-text-size-adjust:100%}
+.hdr{background:linear-gradient(90deg,#58184F 0%,#72256B 26%,#105742 62%,#6CA07A 100%);color:#FFFAEB;padding:18px 24px 16px;box-shadow:0 2px 10px rgba(27,18,25,.18)}
+.hdr-top{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.hdr h1{margin:0;font-size:24px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,250,235,.55);line-height:1.2}
+.upd{font-size:11.5px;color:rgba(255,250,235,.7);white-space:nowrap}
+.sbox{position:relative;margin-top:12px;max-width:720px}
+.sbox svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:none;stroke:rgba(255,250,235,.7);stroke-width:2;stroke-linecap:round}
+#q{width:100%;height:46px;border-radius:14px;border:1px solid rgba(255,250,235,.25);background:rgba(27,18,25,.22);color:#FFFAEB;font:inherit;font-size:16px;padding:0 44px 0 42px;outline:none}
+#q::placeholder{color:rgba(255,250,235,.6)}
+#q:focus{border-color:rgba(255,250,235,.6);background:rgba(27,18,25,.3)}
+#qClr{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#FFFAEB;font-size:18px;cursor:pointer;display:none}
+#qClr.show{display:block}
+.ex{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;font-size:12px;color:rgba(255,250,235,.65);align-items:center}
+.ex button{border:0;border-radius:999px;background:rgba(27,18,25,.25);color:#FFFAEB;font:600 12px/1 inherit;padding:5px 10px;cursor:pointer}
+main{max-width:980px;margin:0 auto;padding:18px 16px 40px}
+.msg{padding:28px 16px;text-align:center;color:var(--sub);word-break:keep-all}
+.grp{margin:0 0 18px}
+.grp h2{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.list{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border:0;border-top:1px solid rgba(114,37,107,.08);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.row:first-child{border-top:0}
+.row:hover{background:rgba(114,37,107,.04)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.row b{font-weight:700}
+.row .sn{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;font-weight:700}
+.row .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row small{color:var(--mute);font-size:12.5px;white-space:nowrap}
+.more{padding:10px 14px;font-size:12.5px;color:var(--mute)}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 20px 18px;box-shadow:0 2px 12px rgba(27,18,25,.04)}
+.back{border:0;background:none;color:var(--plum);font:600 13.5px/1 inherit;padding:4px 0 12px;cursor:pointer}
+.c-top{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.c-fam{font-size:24px;font-weight:800;line-height:1.2;display:flex;align-items:center;gap:9px}
+.c-fam .dot{width:12px;height:12px}
+.c-sn{margin-top:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;font-weight:700;color:var(--sub);letter-spacing:.02em}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(16,87,66,.09);color:var(--pine)}
+.pill.r{background:rgba(114,37,107,.09);color:var(--plum)}
+.pill.u{background:rgba(152,106,36,.12);color:var(--amber)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 18px;margin:18px 0 4px}
+.fact span{display:block;font-size:11.5px;font-weight:700;color:var(--mute);letter-spacing:.04em}
+.fact b{display:block;font-size:15px;font-weight:650;word-break:keep-all}
+.fact b a{color:var(--plum);text-decoration:none;cursor:pointer}
+.fact b small{font-weight:500;color:var(--sub);font-size:12.5px}
+.sec{margin-top:18px;padding-top:14px;border-top:1px solid rgba(114,37,107,.09)}
+.sec h3{margin:0 0 10px;font-size:13px;font-weight:800;color:var(--sub)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.lk{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--pine);font:600 13px/1.2 inherit;cursor:pointer;text-align:left}
+.lk:hover{border-color:rgba(114,37,107,.35);color:var(--plum)}
+.lk.main{background:var(--plum);border-color:var(--plum);color:#fff}
+.lk svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bl{display:flex;flex-direction:column;gap:6px}
+.bl button{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;border:1px solid rgba(174,64,72,.2);background:rgba(174,64,72,.05);font:inherit;font-size:13.5px;color:inherit;cursor:pointer;text-align:left}
+.bl .st{font-weight:800;font-size:12px;padding:2px 8px;border-radius:999px;color:#fff;background:#AE4048;white-space:nowrap}
+.bl .st.g{background:#55755F}
+.bl .grow{flex:1;min-width:0}
+.bl small{color:var(--sub)}
+.sib{display:flex;flex-wrap:wrap;gap:6px}
+.sib button{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 12.5px/1.2 inherit;color:var(--ink);cursor:pointer}
+.sib button .sn{font-family:ui-monospace,Menlo,monospace;color:var(--sub);font-weight:600}
+.sib-h{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;font-size:12.5px;color:var(--sub)}
+.sib-h span{padding:3px 9px;border-radius:999px;background:var(--bg)}
+textarea{width:100%;min-height:74px;border-radius:12px;border:1px solid var(--line);padding:10px 12px;font:inherit;font-size:14px;resize:vertical;background:#FFFCF6}
+textarea:focus{outline:none;border-color:rgba(114,37,107,.4)}
+.memo-meta{margin-top:4px;font-size:11.5px;color:var(--mute)}
+.c-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1B1219;color:#FFFAEB;padding:9px 16px;border-radius:12px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+mark{background:#FFF0B8;color:inherit;border-radius:3px}
+@media (max-width:760px){
+  .hdr{padding:14px 14px 12px}
+  .hdr h1{font-size:14px;letter-spacing:.09em}
+  main{padding:14px 10px 32px}
+  .card{padding:16px 14px;border-radius:18px}
+  .c-fam{font-size:20px}
+  .pills{margin-left:0;width:100%}
+  .facts{grid-template-columns:1fr 1fr;gap:10px 12px}
+  .row small.hide-m{display:none}
+}
+@media print{.hdr,.back,.c-acts,.lk,.ex{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-top"><h1>Equipment Card</h1><span class="upd" id="upd"></span></div>
+  <div class="sbox">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="search" placeholder="시리얼 또는 병원명 (예: PA24210, 서울대)" autocomplete="off" spellcheck="false" aria-label="시리얼 또는 병원명 검색">
+    <button id="qClr" type="button" aria-label="지우기">×</button>
+  </div>
+  <div class="ex" id="ex"></div>
+</header>
+<main id="out"><div class="msg">자료를 불러오는 중…</div></main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+  var IB_SRC = ['Vantive_Equipment_Viewer.html', '../05_Techwiki/Vantive_Equipment_Viewer.html'];
+  var BL_SRC = 'TS_billing_backlog.html';
+  var MEMO_KEY = 'tw_eqcard_memo_v1';
+  var REG_KO = { Seoul: '서울', Daejeon: '대전', Gwangju: '광주', Busan: '부산', Daegu: '대구' };
+  var GROUPS = [
+    { k: 'ARTIS', c: '#72256B', m: ['Artis', 'Artis physio', 'Artis physio plus'] },
+    { k: 'AK', c: '#3B4DC8', m: ['AK 96', 'AK 98'] },
+    { k: 'PHOENIX', c: '#6CA07A', m: ['Phoenix'] },
+    { k: 'PRISMAFLEX', c: '#A4599C', m: ['Prismaflex'] },
+    { k: 'PRISMAX', c: '#105742', m: ['PrisMax'] },
+    { k: 'WARMER', c: '#986A24', m: ['Warmer'] },
+    { k: 'CWP', c: '#0A7A8F', m: ['CWP 64', 'CWP 66', 'CWP 106 H'] },
+    { k: 'WRO', c: '#5BA3B0', m: ['WRO 95', 'WRO 300', 'WRO 300 H'] },
+    { k: 'EXALIS', c: '#6B5468', m: ['Exalis'] }
+  ];
+  // 기기 그룹 → 바로 가기 (알람 검색이 맨 앞)
+  var LINKS = {
+    ARTIS: [['artis_alarm_search.html', 'ARTIS Alarm Search', 1], ['UF_Deviation_alarm_505_506_weightloss.html', 'UF Deviation (505/506)'],
+      ['Artis_disinfection_guide_kor.html', '소독·유압 회로 문제 해결'], ['Artis_Physio_Plus_Hydraulic_Manual.html', 'Hydraulic Circuit'],
+      ['Artis_Physio_Plus_Electronic_Description.html', 'Electronic Description'], ['CRC-Technical-Guide.html', 'CRC 기술 가이드'],
+      ['Artis_BBOXAnalysisHelper_WebEdition_v2.html', 'BBOX Helper']],
+    AK: [['ak98_alarm_search_eng.html', 'AK98 Error Code Search', 1], ['ak98_diascan_guide_kor.html', 'AK98 Diascan']],
+    PHOENIX: [['phoenix_alarm_search.html', 'Phoenix Alarm Search', 1]],
+    PRISMAFLEX: [['prismaflex_alarm_search.html', 'Prismaflex Alarm Search', 1], ['CRRT_inspection.html?q=Prismaflex', 'CRRT Inspection 사례']],
+    PRISMAX: [['prismax_alarm_search.html', 'PrisMax Alarm Search', 1], ['CRRT_inspection.html?q=PrisMax', 'CRRT Inspection 사례'],
+      ['prismax_simulated_treatment_kor_v2.html', '모의 환자 치료 절차'], ['prismax_sst_guide_kor_v3.html', '시스템 자가진단(SST)']],
+    WRO: [['wro300h_hygiene_guide_kor.html', 'WRO 300 H 위생·소독'], ['ROTreatmentHead_742_system_guide.html', 'RO Treatment Head 742']]
+  };
+  var ICON_GO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  var ICON_COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var q = $('q'), out = $('out');
+  var DATA = [], REGION = {}, FSE = {}, BL = null, BYSN = {}, BYACC = {}, ACCS = [], stack = [];
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function norm(s) { return String(s || '').toUpperCase().replace(/-GHD$/i, '').replace(/[\s\-_()（）.·]/g, ''); }
+  function grpOf(fam) { for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].m.indexOf(fam) >= 0) return GROUPS[i]; return { k: '', c: '#9B879A' }; }
+  function accName(a) { return String(a || '').replace(/-GHD$/, ''); }
+  function isSold(p) { return /^SO/.test(p || ''); }
+  function pDate(s) { var m = String(s || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }
+  function iso(d) { return d ? d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) : ''; }
+  function age(d) {
+    if (!d) return '';
+    var n = new Date(), m = (n.getFullYear() - d.getFullYear()) * 12 + n.getMonth() - d.getMonth() - (n.getDate() < d.getDate() ? 1 : 0);
+    if (m < 0) return ''; var y = Math.floor(m / 12); m %= 12;
+    return (y ? y + '년 ' : '') + (m || !y ? m + '개월' : '').trim();
+  }
+  function won(n) { return n >= 1e8 ? (n / 1e8).toFixed(2).replace(/\.?0+$/, '') + '억원' : n >= 1e4 ? Math.round(n / 1e4).toLocaleString() + '만원' : n.toLocaleString() + '원'; }
+  function hl(text, term) {
+    var t = esc(text); if (!term) return t;
+    var i = norm(text).indexOf(term); if (i < 0) return t;
+    var raw = String(text), k = 0, start = -1, end = -1;
+    for (var j = 0; j < raw.length; j++) { var c = norm(raw[j]); if (!c) continue; if (k === i && start < 0) start = j; k += c.length; if (k >= i + term.length) { end = j + 1; break; } }
+    if (start < 0 || end < 0) return t;
+    return esc(raw.slice(0, start)) + '<mark>' + esc(raw.slice(start, end)) + '</mark>' + esc(raw.slice(end));
+  }
+  var toastT;
+  function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2200); }
+
+  /* 다른 Techwiki 페이지 열기: Techwiki 안이면 메뉴처럼(주소·최근 기록), 아니면 그냥 이동 */
+  function go(file) {
+    try { if (window.top !== window && window.top.twNav) { window.top.twNav.open(file); return; } } catch (e) {}
+    location.href = file;
+  }
+
+  /* ── 자료 읽기 ───────────────────────────────────────────────── */
+  function fetchFirst(list) {
+    var i = 0;
+    return new Promise(function (res, rej) {
+      (function next() {
+        if (i >= list.length) return rej(new Error('not found'));
+        fetch(list[i++], { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(res, next);
+      })();
+    });
+  }
+  function grab(t, re) { var m = t.match(re); if (!m) return null; try { return JSON.parse(m[1]); } catch (e) { return null; } }
+  var loadIB = fetchFirst(IB_SRC).then(function (t) {
+    DATA = grab(t, /^const DATA = (\[.*\]);/m) || [];
+    REGION = grab(t, /^const REGION = (\{.*?\});/m) || {};
+    FSE = grab(t, /^const FSE = (\{.*?\});/m) || {};
+    var upd = t.match(/Updated\s+(?:<b>)?(\d{4}\s+\w{3}\s+\d{1,2})/);
+    $('upd').textContent = 'Install Base ' + (upd ? upd[1] : '') + ' 기준';
+    DATA.forEach(function (d) {
+      d.sn = norm(d.serial);
+      (BYSN[d.sn] = BYSN[d.sn] || []).push(d);
+      (BYACC[d.account] = BYACC[d.account] || []).push(d);
+    });
+    ACCS = Object.keys(BYACC).map(function (a) { return { a: a, n: norm(a) }; });
+  });
+  var loadBL = fetch(BL_SRC, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+    var line = t.split('\n').filter(function (l) { return l.indexOf('var D = {"asof"') === 0; })[0];
+    if (line) BL = JSON.parse(line.slice(8).replace(/;\s*$/, ''));
+  }).catch(function () {});
+
+  /* ── 검색 ─────────────────────────────────────────────────────── */
+  function search(raw) {
+    var term = norm(raw);
+    if (!term) return { units: [], accs: [] };
+    var units = [];
+    if (BYSN[term]) units = BYSN[term].slice();
+    else if (term.length >= 3) DATA.forEach(function (d) { if (d.sn.indexOf(term) >= 0) units.push(d); });
+    units.sort(function (a, b) { return (a.sn.indexOf(term) - b.sn.indexOf(term)) || a.sn.localeCompare(b.sn); });
+    var accs = term.length >= 2 ? ACCS.filter(function (x) { return x.n.indexOf(term) >= 0; }).map(function (x) { return x.a; }) : [];
+    accs.sort(function (a, b) { return norm(a).indexOf(term) - norm(b).indexOf(term) || BYACC[b].length - BYACC[a].length; });
+    return { units: units, accs: accs, term: term };
+  }
+  function unitRow(d, term, inAcc) {
+    var g = grpOf(d.family), di = iso(pDate(d.date));
+    return '<button class="row" type="button" data-sn="' + esc(d.serial) + '" data-acc="' + esc(d.account) + '">' +
+      '<i class="dot" style="background:' + g.c + '"></i><span class="sn">' + hl(d.serial, term) + '</span>' +
+      '<b>' + esc(d.family) + '</b><span class="grow"><small>' + esc(inAcc ? (di ? '설치 ' + di : '') + (d.rd ? ' · 중고' : '') : accName(d.account)) + '</small></span>' +
+      (inAcc ? '' : '<small class="hide-m">' + esc(di) + '</small>') + '</button>';
+  }
+  function renderSearch(raw, push) {
+    var r = search(raw);
+    if (!r.term) { out.innerHTML = '<div class="msg">시리얼 번호나 병원명을 입력하세요. 시리얼은 일부만 입력해도 됩니다.</div>'; return; }
+    if (r.units.length === 1 && !r.accs.length) { renderCard(r.units[0], push); return; }
+    var h = '';
+    if (r.units.length) {
+      h += '<section class="grp"><h2>장비 ' + r.units.length + '</h2><div class="list">' +
+        r.units.slice(0, 40).map(function (d) { return unitRow(d, r.term); }).join('') +
+        (r.units.length > 40 ? '<div class="more">외 ' + (r.units.length - 40) + '대 — 시리얼을 더 입력하세요</div>' : '') + '</div></section>';
+    }
+    if (r.accs.length) {
+      h += '<section class="grp"><h2>거래처 ' + r.accs.length + '</h2><div class="list">' +
+        r.accs.slice(0, 30).map(function (a) {
+          return '<button class="row" type="button" data-accview="' + esc(a) + '"><span class="grow"><b>' + hl(accName(a), r.term) + '</b></span>' +
+            '<small>' + esc(REG_KO[REGION[a]] || '기타') + (FSE[a] ? ' · ' + esc(FSE[a]) : '') + ' · ' + BYACC[a].length + '대</small></button>';
+        }).join('') + '</div></section>';
+    }
+    out.innerHTML = h || '<div class="msg">‘' + esc(raw) + '’에 맞는 장비·거래처가 없습니다.<br>시리얼은 Install Base에 등록된 번호 기준입니다.</div>';
+    stack = [];
+  }
+  function renderAcc(a, push) {
+    if (push !== false) stack.push(function () { renderSearch(q.value, false); });
+    var units = BYACC[a] || [], byG = {};
+    units.forEach(function (d) { var k = grpOf(d.family).k || d.family; (byG[k] = byG[k] || []).push(d); });
+    var sold = units.filter(function (d) { return isSold(d.purpose); }).length;
+    var h = '<button class="back" type="button" data-back>‹ 검색 결과</button><div class="card">' +
+      '<div class="c-fam">' + esc(accName(a)) + '</div>' +
+      '<div class="facts"><div class="fact"><span>지역</span><b>' + esc(REG_KO[REGION[a]] || '기타') + '</b></div>' +
+      '<div class="fact"><span>담당 FSE</span><b>' + esc(FSE[a] || '—') + '</b></div>' +
+      '<div class="fact"><span>장비</span><b>' + units.length + '대 <small>Sold ' + sold + ' · Rental ' + (units.length - sold) + '</small></b></div></div>';
+    Object.keys(byG).forEach(function (k) {
+      var list = byG[k].slice().sort(function (x, y) { return x.family.localeCompare(y.family) || x.sn.localeCompare(y.sn); });
+      h += '<div class="sec"><h3>' + esc(k) + ' · ' + list.length + '대</h3><div class="list">' + list.map(function (d) { return unitRow(d, '', true); }).join('') + '</div></div>';
+    });
+    h += '<div class="c-acts"><button class="lk" type="button" data-go="Vantive_Equipment_Viewer.html?q=' + encodeURIComponent(accName(a)) + '">' + ICON_GO + 'Install Base Viewer에서 보기</button></div></div>';
+    out.innerHTML = h; window.scrollTo(0, 0);
+  }
+
+  /* ── 장비 카드 ────────────────────────────────────────────────── */
+  function memos() { try { return JSON.parse(localStorage.getItem(MEMO_KEY) || '{}'); } catch (e) { return {}; } }
+  function blFor(sn) {
+    if (!BL) return [];
+    return BL.wos.filter(function (w) { return w.parts.some(function (p) { return norm(p[4]) === sn; }); });
+  }
+  function cardText(d) {
+    var g = grpOf(d.family), di = pDate(d.date), rd = pDate(d.rd);
+    return ['[장비] ' + d.family + ' / S/N ' + d.serial,
+      '거래처: ' + accName(d.account) + ' (' + (REG_KO[REGION[d.account]] || '기타') + ')',
+      '담당 FSE: ' + (FSE[d.account] || '-'),
+      '최초 설치: ' + (iso(di) || '-') + (di ? ' (' + age(di) + ')' : '') + (rd ? ' / 재설치 ' + iso(rd) + ' 중고' : ''),
+      'SW: ' + (d.sw || '-') + ' / 제품코드 ' + (d.code || '-') + ' / ' + (isSold(d.purpose) ? 'Sold' : 'Rental')].join('\n');
+  }
+  function renderCard(d, push) {
+    if (push === true) stack.push(null);
+    var g = grpOf(d.family), di = pDate(d.date), rd = pDate(d.rd), a = d.account;
+    var h = (stack.length ? '<button class="back" type="button" data-back>‹ 뒤로</button>' : '') + '<article class="card">' +
+      '<div class="c-top"><div><div class="c-fam"><i class="dot" style="background:' + g.c + '"></i>' + esc(d.family) + '</div>' +
+      '<div class="c-sn">S/N ' + esc(d.serial) + '</div></div><div class="pills">' +
+      '<span class="pill' + (isSold(d.purpose) ? '' : ' r') + '">' + (isSold(d.purpose) ? 'Sold' : 'Rental') + '</span>' +
+      (d.rd ? '<span class="pill u">중고 재설치</span>' : '') + '</div></div>' +
+      '<div class="facts">' +
+      '<div class="fact"><span>거래처</span><b><a data-accview="' + esc(a) + '">' + esc(accName(a)) + '</a></b></div>' +
+      '<div class="fact"><span>지역 · 담당 FSE</span><b>' + esc(REG_KO[REGION[a]] || '기타') + ' · ' + esc(FSE[a] || '—') + '</b></div>' +
+      '<div class="fact"><span>최초 설치</span><b>' + esc(iso(di) || '—') + (di ? ' <small>' + esc(age(di)) + '</small>' : '') + '</b></div>' +
+      (rd ? '<div class="fact"><span>재설치 (중고)</span><b>' + esc(iso(rd)) + ' <small>' + esc(age(rd)) + '</small></b></div>' : '') +
+      '<div class="fact"><span>SW</span><b>' + esc(d.sw || '—') + '</b></div>' +
+      '<div class="fact"><span>제품코드 · 구분</span><b>' + esc(d.code || '—') + ' <small>' + esc(d.purpose || '') + '</small></b></div>' +
+      '</div>';
+    var links = LINKS[g.k] || [];
+    h += '<div class="sec"><h3>바로 가기</h3><div class="links">' +
+      links.map(function (l) { return '<button class="lk' + (l[2] ? ' main' : '') + '" type="button" data-go="' + esc(l[0]) + '">' + ICON_GO + esc(l[1]) + '</button>'; }).join('') +
+      '<button class="lk" type="button" data-go="Vantive_Equipment_Viewer.html?q=' + encodeURIComponent(d.serial) + '">' + ICON_GO + 'Install Base Viewer</button>' +
+      '<button class="lk" type="button" data-go="Vantive_Serviceplan_search.html">' + ICON_GO + 'Service Plan 검색</button></div></div>';
+    var bl = blFor(d.sn);
+    if (bl.length) {
+      h += '<div class="sec"><h3>미청구 Work Order · ' + bl.length + '건 <small style="font-weight:500;color:#9B879A">(Billing Backlog ' + esc(BL.asof) + ' 기준, 이 장비 부품 포함)</small></h3><div class="bl">' +
+        bl.map(function (w) {
+          var red = w.days > BL.law, p = w.parts.filter(function (p) { return norm(p[4]) === d.sn; });
+          return '<button type="button" data-go="TS_billing_backlog.html?q=' + encodeURIComponent(w.sr) + '"><span class="st' + (red ? '' : ' g') + '">' + (red ? 'Red' : 'Green') + ' ' + w.days + '일</span>' +
+            '<span class="grow">WO ' + esc(w.sr) + ' · ' + esc(p.map(function (x) { return x[1]; }).join(', ')) + '<br><small>' + esc(w.ts) + ' · 생성 ' + esc(w.created) + '</small></span><b>' + won(w.amt) + '</b></button>';
+        }).join('') + '</div></div>';
+    }
+    var sib = (BYACC[a] || []).filter(function (x) { return x !== d; });
+    if (sib.length) {
+      var cnt = {}; sib.forEach(function (x) { cnt[x.family] = (cnt[x.family] || 0) + 1; });
+      var same = sib.filter(function (x) { return x.family === d.family; }).slice(0, 24);
+      h += '<div class="sec"><h3>같은 병원 다른 장비 · ' + sib.length + '대</h3><div class="sib-h">' +
+        Object.keys(cnt).map(function (k) { return '<span>' + esc(k) + ' ' + cnt[k] + '</span>'; }).join('') + '</div>' +
+        (same.length ? '<div class="sib">' + same.map(function (x) {
+          return '<button type="button" data-sn="' + esc(x.serial) + '" data-acc="' + esc(x.account) + '">' + esc(x.family) + ' <span class="sn">' + esc(x.serial) + '</span></button>';
+        }).join('') + (sib.filter(function (x) { return x.family === d.family; }).length > 24 ? '<button type="button" data-accview="' + esc(a) + '">전체 보기 ›</button>' : '') + '</div>' : '') + '</div>';
+    }
+    var m = memos()[d.sn];
+    h += '<div class="sec"><h3>현장 메모 <small style="font-weight:500;color:#9B879A">— 이 기기에만 저장</small></h3>' +
+      '<textarea id="memo" placeholder="예: 2층 투석실 3번 베드, 전원 콘센트 불안정">' + esc(m ? m.t : '') + '</textarea>' +
+      '<div class="memo-meta" id="memoMeta">' + (m ? '저장 ' + esc(m.at) : '') + '</div></div>' +
+      '<div class="c-acts"><button class="lk" type="button" data-copy>' + ICON_COPY + '정보 복사 (카톡 등)</button>' +
+      '<button class="lk" type="button" data-go="case_report.html?device=' + encodeURIComponent(d.family) + '&serial=' + encodeURIComponent(d.serial) + '">' + ICON_GO + '이 장비로 사례 제보</button></div></article>';
+    out.innerHTML = h; window.scrollTo(0, 0);
+    var ta = $('memo'), tm;
+    ta.addEventListener('input', function () {
+      clearTimeout(tm); tm = setTimeout(function () {
+        var all = memos(), v = ta.value.trim(), now = new Date();
+        var at = iso(now) + ' ' + ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+        if (v) all[d.sn] = { t: v, at: at }; else delete all[d.sn];
+        try { localStorage.setItem(MEMO_KEY, JSON.stringify(all)); $('memoMeta').textContent = v ? '저장 ' + at : ''; } catch (e) {}
+      }, 400);
+    });
+    out.querySelector('[data-copy]').addEventListener('click', function () {
+      var txt = cardText(d) + (ta.value.trim() ? '\n메모: ' + ta.value.trim() : '');
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast('복사했습니다'); }, function () { window.prompt('복사하세요', txt); });
+      else window.prompt('복사하세요', txt);
+    });
+  }
+
+  /* ── 이벤트 ──────────────────────────────────────────────────── */
+  out.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go],[data-sn],[data-accview],[data-back]');
+    if (!b) return;
+    if (b.hasAttribute('data-back')) { var f = stack.pop(); if (f) f(); else renderSearch(q.value, false); return; }
+    if (b.hasAttribute('data-go')) { go(b.getAttribute('data-go')); return; }
+    if (b.hasAttribute('data-accview')) { renderAcc(b.getAttribute('data-accview')); return; }
+    var sn = norm(b.getAttribute('data-sn')), acc = b.getAttribute('data-acc');
+    var d = (BYSN[sn] || []).filter(function (x) { return x.account === acc; })[0] || (BYSN[sn] || [])[0];
+    if (d) { var html = out.innerHTML, y = window.scrollY; stack.push(function () { out.innerHTML = html; window.scrollTo(0, y); }); renderCard(d); }
+  });
+  var tmr;
+  q.addEventListener('input', function () {
+    $('qClr').classList.toggle('show', !!q.value);
+    clearTimeout(tmr); tmr = setTimeout(function () { loadIB.then(function () { renderSearch(q.value); }); }, 150);
+  });
+  $('qClr').addEventListener('click', function () { q.value = ''; q.dispatchEvent(new Event('input')); q.focus(); });
+
+  Promise.all([loadIB, loadBL]).then(function () {
+    var ex = DATA.filter(function (d) { return /PrisMax|Artis physio plus|AK 98/.test(d.family) && /^[A-Z]/i.test(d.serial); });
+    var picks = [ex.filter(function (d) { return d.family === 'PrisMax'; })[0], ex.filter(function (d) { return d.family === 'AK 98'; })[0]].filter(Boolean);
+    $('ex').innerHTML = 'e.g.' + picks.map(function (d) { return '<button type="button">' + esc(d.serial) + '</button>'; }).join('') + '<button type="button">서울대</button>';
+    $('ex').addEventListener('click', function (e) { if (e.target.tagName === 'BUTTON') { q.value = e.target.textContent; q.dispatchEvent(new Event('input')); } });
+    var p = new URLSearchParams(location.search).get('q');
+    if (p) { q.value = p; $('qClr').classList.add('show'); renderSearch(p); }
+    else renderSearch('');
+  }).catch(function () {
+    out.innerHTML = '<div class="msg">Install Base 자료를 불러오지 못했습니다. 인터넷 연결을 확인하거나, 오프라인이면 Install Base Search 메뉴를 오프라인 저장해 두세요.</div>';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<script src="tw-guard.js" data-scope="shared"></script>
+<title>Case Report · Vantive</title>
+<!--
+  현장 사례 제보 — FSE·ASP 엔지니어가 현장에서 겪은 고장·해결 사례를 보내면
+  Firestore tw_cases(vantive-annual-leave)에 저장 → 관리자가 case_admin.html에서 검토 후 CRRT Inspection 등에 반영.
+  규칙: 누구나 추가만(읽기·수정 불가), 크기 제한. 제보자 이름 외 개인정보 칸 없음, 환자 정보 입력 금지 안내.
+  주소 미리 채우기: case_report.html?device=PrisMax&serial=PX…&alarm=B1593
+  이 기기에서 보낸 제보 목록: localStorage tw_case_sent_v1 (제보자 이름 tw_case_name_v1)
+  localhost에서는 실제로 보내지 않고 '시험 모드'로 끝남(?send=on 이면 전송).
+-->
+<style>
+:root{--plum:#72256B;--pine:#105742;--ink:#1B1219;--sub:#6B5468;--mute:#9B879A;--bg:#F6F0EA;--line:rgba(114,37,107,.14);--red:#9A3F46}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-text-size-adjust:100%}
+.hdr{background:linear-gradient(90deg,#58184F 0%,#72256B 26%,#105742 62%,#6CA07A 100%);color:#FFFAEB;padding:18px 24px 16px;box-shadow:0 2px 10px rgba(27,18,25,.18)}
+.hdr h1{margin:0;font-size:24px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,250,235,.55);line-height:1.2}
+.hdr p{margin:6px 0 0;font-size:13.5px;color:rgba(255,250,235,.85);word-break:keep-all}
+main{max-width:760px;margin:0 auto;padding:18px 16px 48px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px}
+.card h2{margin:0 0 14px;font-size:14px;font-weight:800;color:var(--sub)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.full{grid-column:1/-1}
+label.f{display:block}
+label.f>span{display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:5px}
+label.f>span i{font-style:normal;color:var(--plum)}
+input[type=text],select,textarea{width:100%;border-radius:12px;border:1px solid rgba(114,37,107,.18);background:#FFFCF6;padding:10px 12px;font:inherit;font-size:15px;color:inherit}
+input[type=text],select{height:44px}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(114,37,107,.5);background:#fff}
+.bad{border-color:#AE4048!important;background:#FFF6F6!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:36px;padding:0 13px;border-radius:999px;border:1px solid rgba(114,37,107,.2);background:#fff;color:var(--sub);font:600 13.5px/1 inherit;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.chips.bad{outline:2px solid rgba(174,64,72,.4);outline-offset:3px;border-radius:12px}
+.warn{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(174,64,72,.07);color:var(--red);font-size:13px;word-break:keep-all}
+.hint{font-size:12px;color:var(--mute);margin-top:4px;word-break:keep-all}
+.cnt{float:right;font-weight:500;color:var(--mute)}
+.acts{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.acts .msg{margin-right:auto;font-size:13px;color:var(--red)}
+.btn{min-height:46px;padding:0 20px;border-radius:13px;border:1px solid rgba(114,37,107,.22);background:#fff;color:var(--sub);font:700 15px/1 inherit;cursor:pointer}
+.btn.main{background:var(--plum);border-color:var(--plum);color:#fff}
+.btn:disabled{opacity:.55;cursor:default}
+.done{text-align:center;padding:26px 20px}
+.done .ok{width:56px;height:56px;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center;margin:0 auto 10px;font-size:28px}
+.done h2{color:var(--pine);font-size:19px;margin:0 0 6px}
+.cid{display:inline-block;margin:8px 0 4px;padding:8px 16px;border-radius:12px;background:var(--bg);font:800 20px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.04em}
+.done p{margin:6px 0;color:var(--sub);word-break:keep-all}
+.test{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:#FFF0B8;color:#7A5A00;font-size:12px;font-weight:700}
+.sent{list-style:none;margin:0;padding:0}
+.sent li{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(114,37,107,.08);font-size:14px}
+.sent li:first-child{border-top:0}
+.sent code{font:700 12.5px ui-monospace,Menlo,monospace;color:var(--plum);white-space:nowrap}
+.sent span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sent small{color:var(--mute);white-space:nowrap}
+@media (max-width:760px){
+  .hdr{padding:14px 14px 12px}.hdr h1{font-size:14px;letter-spacing:.09em}
+  main{padding:12px 10px 40px}.card{padding:16px 14px;border-radius:18px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <h1>Case Report</h1>
+  <p>현장에서 겪은 고장·해결 사례를 보내 주세요. 검토 후 CRRT Inspection 등 Techwiki에 반영해 모두가 함께 씁니다.</p>
+</header>
+<main>
+  <form id="frm" novalidate>
+    <section class="card">
+      <h2>장비 · 제보자</h2>
+      <div class="grid">
+        <label class="f"><span>장비 <i>*</i></span>
+          <select id="device">
+            <option value="">선택</option>
+            <option>PrisMax</option><option>Prismaflex</option><option>Artis physio plus</option><option>Artis physio</option>
+            <option>AK 98</option><option>Phoenix</option><option>WRO 300 H</option><option>CWP</option><option>Warmer</option>
+            <option value="__etc">기타 (직접 입력)</option>
+          </select>
+        </label>
+        <label class="f" id="devEtcW" hidden><span>장비 이름 <i>*</i></span><input type="text" id="devEtc" maxlength="40" placeholder="예: TherMax, Exalis"></label>
+        <label class="f"><span>Serial No.</span><input type="text" id="serial" maxlength="30" autocomplete="off" placeholder="선택"></label>
+        <label class="f"><span>알람 코드</span><input type="text" id="alarm" maxlength="60" autocomplete="off" placeholder="예: B1593, 505"></label>
+        <label class="f"><span>제보자 이름 <i>*</i></span><input type="text" id="name" maxlength="30" autocomplete="name" placeholder="이 기기에 기억됨"></label>
+        <label class="f"><span>지역</span>
+          <select id="region"><option value="">선택</option><option>서울</option><option>대전</option><option>광주</option><option>부산</option><option>대구</option><option>기타</option></select>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>사례</h2>
+      <div class="warn">⚠ 환자 이름·등록번호 등 환자 정보는 쓰지 마세요. 병원 이름도 꼭 필요할 때만.</div>
+      <div class="grid">
+        <div class="f full"><span style="display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:5px">분류 <i style="font-style:normal;color:var(--plum)">*</i></span>
+          <div class="chips" id="cat" role="group" aria-label="분류"></div></div>
+        <label class="f full"><span>제목 <i>*</i> <b class="cnt" data-for="title"></b></span><input type="text" id="title" maxlength="100" placeholder="한 줄 요약 — 예: 프라이밍 중 B1593 반복 (압력센서 정상)"></label>
+        <label class="f full"><span>증상 <i>*</i> <b class="cnt" data-for="symptom"></b></span><textarea id="symptom" maxlength="2000" placeholder="언제·어떤 상황에서·어떻게 나타났는지"></textarea></label>
+        <label class="f full"><span>원인 (확인 또는 추정) <b class="cnt" data-for="cause"></b></span><textarea id="cause" maxlength="1500" placeholder="모르면 비워 두세요"></textarea></label>
+        <label class="f full"><span>조치 <b class="cnt" data-for="action"></b></span><textarea id="action" maxlength="2000" placeholder="교체 부품·설정·점검 순서 등"></textarea></label>
+        <div class="f full"><span style="display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:5px">결과 <i style="font-style:normal;color:var(--plum)">*</i></span>
+          <div class="chips" id="result" role="group" aria-label="결과"></div></div>
+      </div>
+      <p class="hint">사진·로그 파일은 제출 후 나오는 <b>제보 번호</b>와 함께 담당자에게 카톡·메일로 보내 주세요.</p>
+    </section>
+
+    <div class="acts"><span class="msg" id="msg"></span><button type="button" class="btn" id="reset">비우기</button><button type="submit" class="btn main" id="send">제보 보내기</button></div>
+  </form>
+
+  <section class="card done" id="done" hidden></section>
+
+  <section class="card" id="sentW" hidden>
+    <h2>이 기기에서 보낸 제보</h2>
+    <ul class="sent" id="sent"></ul>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var PROJECT = 'vantive-annual-leave', API_KEY = 'AIzaSyDpMjh7trMGz6D-W9If2YCgPHXNzgBVl6k';
+  var URL_ = 'https://firestore.googleapis.com/v1/projects/' + PROJECT + '/databases/(default)/documents:commit?key=' + API_KEY;
+  var CATS = ['하드웨어', '소프트웨어', '소모품·세트', '설치·환경', '사용·교육', '기타'];
+  var RESULTS = ['해결', '임시 조치', '미해결'];
+  var NAME_KEY = 'tw_case_name_v1', SENT_KEY = 'tw_case_sent_v1', DRAFT_KEY = 'tw_case_draft_v1';
+  var host = location.hostname;
+  var LOCAL = location.protocol === 'file:' || host === 'localhost' || host === '127.0.0.1';
+  var TEST = LOCAL && !/[?&]send=on\b/.test(location.search);   // 로컬 시험: 실제 DB에 쓰지 않음
+  var ED = (function () { try { return sessionStorage.getItem('vantive_asp_auth') === '1' && sessionStorage.getItem('vantive_tw_auth') !== '1' ? 'asp' : 'staff'; } catch (e) { return 'staff'; } })();
+
+  var $ = function (id) { return document.getElementById(id); };
+  var FIELDS = ['device', 'devEtc', 'serial', 'alarm', 'name', 'region', 'title', 'symptom', 'cause', 'action'];
+  var state = { cat: '', result: '' };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function chips(id, list, key) {
+    var w = $(id);
+    list.forEach(function (v) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = v; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { state[key] = state[key] === v ? '' : v; paint(); saveDraft(); w.classList.remove('bad'); });
+      w.appendChild(b);
+    });
+  }
+  function paint() {
+    [['cat', 'cat'], ['result', 'result']].forEach(function (p) {
+      [].forEach.call($(p[0]).children, function (b) { b.setAttribute('aria-pressed', String(b.textContent === state[p[1]])); });
+    });
+    $('devEtcW').hidden = $('device').value !== '__etc';
+  }
+  chips('cat', CATS, 'cat'); chips('result', RESULTS, 'result');
+
+  /* 미리 채우기: 주소 → 임시 저장 → 이름 */
+  function saveDraft() {
+    var d = { cat: state.cat, result: state.result };
+    FIELDS.forEach(function (k) { d[k] = $(k).value; });
+    try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) {}
+  }
+  (function init() {
+    var d = null; try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) {}
+    if (d) { FIELDS.forEach(function (k) { if (d[k]) $(k).value = d[k]; }); state.cat = d.cat || ''; state.result = d.result || ''; }
+    var p = new URLSearchParams(location.search);
+    var dev = p.get('device');
+    if (dev) {
+      var opt = [].filter.call($('device').options, function (o) { return o.value.toLowerCase() === dev.toLowerCase(); })[0];
+      if (opt) $('device').value = opt.value; else { $('device').value = '__etc'; $('devEtc').value = dev; }
+    }
+    ['serial', 'alarm', 'title'].forEach(function (k) { if (p.get(k)) $(k).value = p.get(k); });
+    if (!$('name').value) { try { $('name').value = localStorage.getItem(NAME_KEY) || ''; } catch (e) {} }
+    paint(); counts(); renderSent();
+  })();
+  function counts() {
+    [].forEach.call(document.querySelectorAll('.cnt'), function (c) {
+      var el = $(c.getAttribute('data-for')), n = el.value.length;
+      c.textContent = n ? n + ' / ' + el.maxLength : '';
+    });
+  }
+  document.getElementById('frm').addEventListener('input', function (e) { if (e.target.classList) e.target.classList.remove('bad'); counts(); paint(); saveDraft(); $('msg').textContent = ''; });
+  $('device').addEventListener('change', function () { paint(); saveDraft(); });
+
+  $('reset').addEventListener('click', function () {
+    if (!confirm('입력한 내용을 모두 비울까요?')) return;
+    FIELDS.forEach(function (k) { if (k !== 'name' && k !== 'region') $(k).value = ''; });
+    state.cat = state.result = ''; paint(); counts();
+    try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  });
+
+  /* 보내기 */
+  function rid(n, abc) { var s = '', b; try { b = crypto.getRandomValues(new Uint8Array(n)); } catch (e) { b = null; } for (var i = 0; i < n; i++) s += abc[(b ? b[i] : Math.floor(Math.random() * 256)) % abc.length]; return s; }
+  function caseId() { var d = new Date(); return 'CS-' + String(d.getFullYear()).slice(2) + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '-' + rid(4, 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'); }
+  function val(k) { return $(k).value.replace(/\s+$/g, '').replace(/^\s+/g, ''); }
+
+  document.getElementById('frm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var dev = $('device').value === '__etc' ? val('devEtc') : $('device').value;
+    var bad = [];
+    if (!dev) bad.push($('device').value === '__etc' ? 'devEtc' : 'device');
+    if (!val('name')) bad.push('name');
+    if (val('title').length < 2) bad.push('title');
+    if (val('symptom').length < 5) bad.push('symptom');
+    if (!state.cat) $('cat').classList.add('bad');
+    if (!state.result) $('result').classList.add('bad');
+    bad.forEach(function (k) { $(k).classList.add('bad'); });
+    if (bad.length || !state.cat || !state.result) {
+      $('msg').textContent = '* 표시 항목을 채워 주세요' + (bad.indexOf('symptom') >= 0 && val('symptom') ? ' (증상은 5자 이상)' : '');
+      var first = bad.length ? $(bad[0]) : $(!state.cat ? 'cat' : 'result');
+      first.scrollIntoView({ block: 'center', behavior: 'smooth' }); if (first.focus && bad.length) first.focus();
+      return;
+    }
+    var cid = caseId();
+    var data = { ed: ED, name: val('name'), device: dev, cat: state.cat, title: val('title'), symptom: val('symptom'), result: state.result, status: 'new', cid: cid };
+    ['region', 'serial', 'alarm', 'cause', 'action'].forEach(function (k) { var v = val(k); if (v) data[k] = v; });
+    var fields = {}; Object.keys(data).forEach(function (k) { fields[k] = { stringValue: data[k] }; });
+    var body = JSON.stringify({ writes: [{
+      update: { name: 'projects/' + PROJECT + '/databases/(default)/documents/tw_cases/' + rid(20, 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'), fields: fields },
+      updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }],
+      currentDocument: { exists: false }
+    }] });
+    var btn = $('send'); btn.disabled = true; btn.textContent = '보내는 중…';
+    var p = TEST ? new Promise(function (r) { setTimeout(function () { r({ ok: true }); }, 500); })
+                 : fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body });
+    p.then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error(r.status + (/PERMISSION_DENIED/.test(t) ? ' 권한' : '')); });
+      try { localStorage.setItem(NAME_KEY, data.name); } catch (e) {}
+      var list = sent(); list.unshift({ cid: cid, t: data.title, d: data.device, r: data.result, at: Date.now(), test: TEST || undefined });
+      try { localStorage.setItem(SENT_KEY, JSON.stringify(list.slice(0, 30))); sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+      showDone(cid);
+    }).catch(function (err) {
+      btn.disabled = false; btn.textContent = '제보 보내기';
+      $('msg').textContent = '보내지 못했습니다 (' + (err && err.message || err) + '). 인터넷 연결을 확인하고 다시 눌러 주세요. 입력 내용은 남아 있습니다.';
+    });
+  });
+  function sent() { try { var v = JSON.parse(localStorage.getItem(SENT_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function md(t) { var d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate(); }
+  function renderSent() {
+    var l = sent(); $('sentW').hidden = !l.length;
+    $('sent').innerHTML = l.map(function (x) { return '<li><code>' + esc(x.cid) + '</code><span>' + esc(x.t) + ' · ' + esc(x.d) + '</span><small>' + esc(x.r) + ' · ' + md(x.at) + (x.test ? ' · 시험' : '') + '</small></li>'; }).join('');
+  }
+  function showDone(cid) {
+    $('frm').hidden = true;
+    var d = $('done'); d.hidden = false;
+    d.innerHTML = '<div class="ok">✓</div><h2>제보를 보냈습니다. 고맙습니다!</h2>' +
+      '<div class="cid">' + esc(cid) + '</div>' + (TEST ? '<br><span class="test">시험 모드 — 실제로 보내지 않음(localhost)</span>' : '') +
+      '<p>사진·로그가 있으면 이 <b>제보 번호</b>와 함께 담당자에게 카톡·메일로 보내 주세요.<br>검토 후 Techwiki에 반영되면 업데이트 알림으로 알려 드립니다.</p>' +
+      '<div class="acts" style="justify-content:center;margin-top:14px"><button type="button" class="btn" id="cp">번호 복사</button><button type="button" class="btn main" id="again">새 제보 쓰기</button></div>';
+    $('cp').onclick = function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(cid).then(function () { $('cp').textContent = '복사됨'; }, function () { window.prompt('복사하세요', cid); });
+      else window.prompt('복사하세요', cid);
+    };
+    $('again').onclick = function () {
+      FIELDS.forEach(function (k) { if (k !== 'name' && k !== 'region' && k !== 'device' && k !== 'devEtc') $(k).value = ''; });
+      state.cat = state.result = ''; paint(); counts();
+      d.hidden = true; $('frm').hidden = false; $('send').disabled = false; $('send').textContent = '제보 보내기'; window.scrollTo(0, 0);
+    };
+    renderSent(); window.scrollTo(0, 0);
+  }
+})();
+</script>
+</body>
+</html>

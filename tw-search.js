@@ -202,7 +202,7 @@
   }
   /* 아래 줄: 검색어를 그대로 페이지 검색창에 넣어 열기 (시리얼·긴 문장 등 색인에 없는 내용용) */
   var PAGE_FIND = [
-    ['Vantive_Equipment_Viewer.html', 'Install Base'], ['Vantive_Device_price_search_v3.html', 'Spare Parts'],
+    ['equipment_card.html', '장비 카드'], ['Vantive_Equipment_Viewer.html', 'Install Base'], ['Vantive_Device_price_search_v3.html', 'Spare Parts'],
     ['CRRT_inspection.html', 'CRRT 사례'], ['artis_alarm_search.html', 'ARTIS'], ['ak98_alarm_search_eng.html', 'AK98'],
     ['prismax_alarm_search.html', 'PrisMax'], ['prismaflex_alarm_search.html', 'Prismaflex'], ['phoenix_alarm_search.html', 'Phoenix'],
     ['TS_billing_backlog.html', 'Billing Backlog']
