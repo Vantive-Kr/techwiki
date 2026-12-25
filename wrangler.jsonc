@@ -1,0 +1,12 @@
+// Cloudflare Workers 정적 사이트 설정 (2026-12-25 시범 운영) — GitHub Pages와 같은 파일을 그대로 배포
+// GitHub Pages에는 영향 없음. Cloudflare 프로젝트 이름은 아래 name과 같아야 함.
+{
+  "name": "vantive-techwiki",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    // 주소를 GitHub Pages와 똑같이: …/파일명.html 그대로(확장자 없는 주소로 바꾸지 않음)
+    "html_handling": "none",
+    "not_found_handling": "none"
+  }
+}
