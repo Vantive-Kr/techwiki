@@ -21,6 +21,18 @@ function offlineNotice() {
   return new Response(html, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
+/* 로그인 보호(Cloudflare Access 등) 시간이 지나 메뉴 페이지가 로그인 화면으로 보내질 때 — iframe 안에는
+ * 로그인 화면을 띄울 수 없으므로, 전체 화면을 새로고침해 로그인 화면으로 가게 하는 안내 */
+function reloginNotice() {
+  const html = '<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>다시 로그인</title><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F6F0EA;' +
+    'font:15px/1.6 -apple-system,BlinkMacSystemFont,\'Apple SD Gothic Neo\',sans-serif;color:#1B1219;text-align:center;padding:24px;box-sizing:border-box">' +
+    '<div><div style="font-size:34px">🔒</div><h2 style="margin:6px 0 6px;font-size:18px;color:#72256B">로그인 시간이 지났습니다</h2>' +
+    '<p style="margin:0 0 16px;color:#6B5468;word-break:keep-all">회사 메일로 다시 로그인하면 이 페이지가 열립니다.</p>' +
+    '<button type="button" onclick="try{top.location.reload()}catch(e){location.reload()}" style="font:inherit;font-weight:700;color:#fff;background:#72256B;border:0;border-radius:999px;padding:10px 22px;cursor:pointer">다시 로그인</button></div></body></html>';
+  return new Response(html, { status: 401, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
+
 /* 오프라인 저장본이 있는 파일이면 새로 받은 내용으로 함께 갱신 */
 function refreshOffline(key, resp) {
   return caches.has(OFFLINE_CACHE).then((has) => {
@@ -90,9 +102,21 @@ self.addEventListener('fetch', (event) => {
   const isDoc = req.mode === 'navigate' || req.destination === 'document' ||
                 req.destination === 'iframe' || /\.html?$/i.test(url.pathname) || url.pathname.endsWith('/');
   if (isDoc) {
+    /* 화면 이동(맨 위 창·메뉴 iframe)은 redirect:'manual' — 로그인 시간이 지나 Cloudflare Access가 로그인 화면(다른 주소)으로
+     * 보내면, 예전처럼 '연결 실패 → 캐시된 첫 화면·오프라인 안내'로 덮지 않고 로그인 화면으로 가게 함 (2026-12-27) */
+    const isNav = req.mode === 'navigate';
+    const isFrame = req.destination === 'iframe' || req.destination === 'frame';
     event.respondWith(
-      fetch(url.href, { cache: 'no-cache', credentials: 'same-origin' })
+      fetch(url.href, { cache: 'no-cache', credentials: 'same-origin', redirect: isNav ? 'manual' : 'follow' })
         .then((resp) => {
+          if (resp.type === 'opaqueredirect') {
+            /* 맨 위 창: 브라우저가 리디렉션을 그대로 따라감(로그인 화면 → 로그인 후 원래 주소로 돌아옴) */
+            if (!isFrame) return resp;
+            /* 메뉴 iframe: 같은 사이트 안 이동이면 따라가서 받고, 다른 사이트(로그인 화면)면 다시 로그인 안내 */
+            return fetch(url.href, { cache: 'no-cache', credentials: 'same-origin' })
+              .then((r2) => (r2 && r2.ok ? r2 : reloginNotice()))
+              .catch(() => reloginNotice());
+          }
           if (resp && resp.ok && (resp.type === 'basic' || resp.type === 'default')) {
             const copy = resp.clone(), copy2 = resp.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, copy));
