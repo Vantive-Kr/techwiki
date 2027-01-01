@@ -433,6 +433,68 @@ header.bb-hdr .bb-badge{flex-shrink:0;background:rgba(0,0,0,0.2);border:1px soli
 @media(prefers-reduced-motion:reduce){header.bb-hdr.ah-snap{transition:opacity .25s ease;}}
 @media print{header.bb-hdr{transform:none!important;opacity:1!important;}}
 </style>
+<style id="az-v252">
+/* ══ Analyze 탭 · Files 정리 (2027-01-01 후속252 — Ver.8 매크로 기능) ══ */
+.az-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.az-top select{flex:1 1 320px;min-width:0;max-width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;font:600 12.5px 'Inter','Noto Sans KR',sans-serif;color:var(--text)}
+.az-range{font:600 11.5px 'Inter',sans-serif;color:var(--text-muted);white-space:nowrap}
+.az-sec{font:800 11px 'Inter','Noto Sans KR',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin:16px 0 8px}
+.az-sub{font-weight:500;letter-spacing:0;text-transform:none;color:var(--text-muted);margin-left:6px;font-size:11px}
+.az-tech{display:flex;flex-direction:column;gap:4px;max-height:180px;overflow:auto;background:#fff;border:1px solid var(--border);border-radius:12px;padding:6px}
+.az-te{display:flex;align-items:baseline;gap:10px;text-align:left;border:0;background:none;padding:6px 8px;border-radius:8px;cursor:pointer;font:500 12px 'Noto Sans KR',sans-serif;color:var(--text)}
+.az-te:hover{background:var(--brand-light)}
+.az-te-t{font:600 11px 'Inter',sans-serif;color:var(--text-muted);flex-shrink:0}
+.az-te-c{font:800 11px 'Inter',sans-serif;color:var(--brand);flex-shrink:0;min-width:38px}
+.az-te-m{min-width:0}
+.az-none{padding:10px;color:var(--text-muted);font-size:12px}
+.az-cats{display:flex;flex-wrap:wrap;gap:6px}
+.az-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--text-secondary);font:700 12px 'Inter','Noto Sans KR',sans-serif;cursor:pointer}
+.az-chip b{font-weight:800;font-size:10.5px;background:var(--brand-light);color:var(--brand);border-radius:999px;padding:1px 7px}
+.az-chip.hit{color:var(--brand);border-color:rgba(114,37,107,.35)}
+.az-chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.az-chip.on b{background:rgba(255,255,255,.22);color:#fff}
+.az-tip{margin-top:10px;padding:10px 14px;border-radius:12px;background:#FFFAEB;border:1px solid rgba(176,125,46,.28);font-size:12.5px;color:#5C4214;line-height:1.55}
+.az-tip-en{display:block;font:500 11px 'Inter',sans-serif;color:#9A7A3C;margin-top:2px}
+.az-bar{display:flex;align-items:center;gap:12px;margin:16px 0 8px;flex-wrap:wrap}
+.az-chk{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary);cursor:pointer}
+.az-count{font:600 11.5px 'Inter',sans-serif;color:var(--text-muted)}
+.az-export{margin-left:auto;display:inline-flex;gap:6px}
+.az-export[hidden]{display:none}
+button.az-btn{padding:6px 14px;font-size:12px}
+.az-wrap{max-height:62vh;overflow:auto;background:#fff;border:1px solid var(--border);border-radius:12px;-webkit-overflow-scrolling:touch}
+.az-table{border-collapse:separate;border-spacing:0;font:500 11.5px 'Inter','Noto Sans KR',sans-serif;white-space:nowrap;width:max-content;min-width:100%}
+.az-table.cat{min-width:0}
+.az-table th{position:sticky;top:0;z-index:2;background:#F7F2F6;color:var(--text);font-weight:800;font-size:10.5px;padding:8px 9px;border-bottom:1px solid var(--border);text-align:left;text-transform:none;letter-spacing:0}
+.az-table td{padding:5px 9px;border-bottom:1px solid #F1ECEF;font-variant-numeric:tabular-nums}
+.az-table .az-s0{position:sticky;left:0;z-index:1;background:inherit;box-shadow:1px 0 0 #EDE4EB}
+.az-table th.az-s0{z-index:3;background:#F7F2F6}
+.az-table tr{background:#fff}
+.az-table td.az-ph,.az-table th.az-ph{border-right:2px solid #E3D6E1}
+.az-de,.az-va{display:inline-block;vertical-align:bottom;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.az-va{max-width:170px}
+.az-ty{color:var(--text-muted);font-size:10.5px}
+.az-al td{font-weight:700}
+.az-more{text-align:center;color:var(--text-muted);padding:12px!important}
+@keyframes azFlash{0%,60%{box-shadow:inset 0 0 0 2px var(--brand)}100%{box-shadow:inset 0 0 0 2px transparent}}
+.az-flash td{animation:azFlash 1.6s ease-out}
+.az-legend{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-size:11px;color:var(--text-muted)}
+.az-legend span{display:inline-flex;align-items:center;gap:5px}.az-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid rgba(0,0,0,.12)}
+.az-keys{margin-top:18px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+.az-keys summary{cursor:pointer;font:800 12px 'Inter','Noto Sans KR',sans-serif;color:var(--brand)}
+.az-keys table{margin-top:10px;border-collapse:collapse;font-size:11.5px;width:100%}
+.az-keys td{padding:4px 8px;border-bottom:1px solid #F1ECEF}
+.az-keys td:first-child{color:var(--text-muted);font-weight:700;white-space:nowrap}
+.az-keys td:nth-child(2){font-family:ui-monospace,Menlo,monospace;font-size:11px}
+.az-credit{margin-top:14px;font-size:10.5px;color:var(--text-muted);text-align:right}
+.mc-az{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;margin-top:6px;border-radius:8px;border:1px solid var(--brand);background:#fff;color:var(--brand);font:800 11px 'Inter','Noto Sans KR',sans-serif;cursor:pointer}
+.mc-az:hover{background:var(--brand-light)}
+.dz-folder{display:flex;justify-content:flex-end;margin:8px 2px 0}
+.dz-folder button{border:0;background:none;color:var(--brand);font:700 12px 'Noto Sans KR',sans-serif;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(114,37,107,.35);text-underline-offset:4px}
+@media (hover:none){.dz-folder{display:none}}
+@media (max-width:760px){.az-wrap{max-height:70vh}.az-de{max-width:130px}.az-va{max-width:90px}.az-range{white-space:normal}.az-table td,.az-table th{padding:5px 7px}.az-table .az-ty,.az-table th.az-tyh{display:none}.az-de{max-width:112px}.az-va{max-width:64px}}
+@media print{.az-wrap{max-height:none;overflow:visible}}
+@media (max-width:760px){#macro-table-wrap{overflow:visible}#macro-table-wrap table,#macro-table-wrap tbody{display:block;min-width:0!important;width:100%}#macro-table-wrap thead{display:none}#macro-table-wrap tr{display:flex;flex-wrap:wrap;align-items:flex-start;border-bottom:1px solid var(--border)!important}#macro-table-wrap td{display:block;padding:8px 14px!important;border:0!important}#macro-table-wrap td:nth-child(1){width:100%;padding-bottom:0!important}#macro-table-wrap td:nth-child(2){width:100%;padding-top:2px!important}#macro-table-wrap td:nth-child(3){flex:1 1 0;min-width:0}#macro-table-wrap td:nth-child(4){flex:0 0 auto}}
+</style>
 </head>
 <body>
 
@@ -456,6 +518,7 @@ header.bb-hdr .bb-badge{flex-shrink:0;background:rgba(0,0,0,0.2);border:1px soli
     <div class="dz-line dz-s" id="dz-s"><span>Or click to browse · Multiple files supported</span></div>
     <div class="dz-line dz-v"><span>All Artis BBOX formats (8.09 / 8.33 / 8.60 / 9.05) · Files stay on this PC</span></div>
   </div>
+  <div class="dz-folder" id="dz-folder"><input type="file" id="dir-input" webkitdirectory multiple hidden><button type="button" onclick="document.getElementById('dir-input').click()">폴더째 불러오기</button></div>
   <div class="dz-file" id="dz-file" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
     <span id="dz-fn">bbox.dat</span>
@@ -472,9 +535,8 @@ header.bb-hdr .bb-badge{flex-shrink:0;background:rgba(0,0,0,0.2);border:1px soli
 
     <div class="tab-bar">
       <div class="tab active" onclick="showTab('alarms')">Alarm Log</div>
-      <div class="tab" onclick="showTab('files')">Files</div>
-      <div class="tab" onclick="showTab('macro')"><span style="letter-spacing:-1px;margin-right:3px;font-size:9px;">≫</span>Macro</div>
-      <div class="tab" onclick="showTab('triage')"><span style="letter-spacing:-1px;margin-right:3px;font-size:9px;">≫</span>Triage</div>
+      <div class="tab" onclick="showTab('macro')">Files</div>
+      <div class="tab" onclick="showTab('analyze')"><span style="letter-spacing:-1px;margin-right:3px;font-size:9px;">≫</span>Analyze</div>
     </div>
 
     <!-- Alarm tab -->
@@ -526,15 +588,11 @@ header.bb-hdr .bb-badge{flex-shrink:0;background:rgba(0,0,0,0.2);border:1px soli
     <!-- Macro tab -->
     <div id="tab-macro" style="display:none">
       <div class="action-bar">
-        <h2><span style="letter-spacing:-2px;margin-right:6px;">&gt;&gt;&gt;</span>ALARM SUMMARY · MACRO VIEW</h2>
+        <h2><span style="letter-spacing:-2px;margin-right:6px;">&gt;&gt;&gt;</span>FILES · ALARM LIST</h2>
+        <button class="btn btn-ghost" onclick="resetAll()">Reset</button>
       </div>
 
-      <div style="background:#f3e8f2;border:1px solid #c8a0c4;border-left:3px solid #72256B;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:12px;color:#5C1B56;display:flex;gap:10px;align-items:flex-start;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" style="flex-shrink:0;margin-top:1px;">
-          <rect x="3" y="3" width="18" height="18"/><line x1="12" y1="10" x2="12" y2="17"/><line x1="12" y1="7" x2="12" y2="7.5" stroke-width="2.5"/>
-        </svg>
-        <span>Excel 매크로의 <strong>알람 확인 + CSV 변환</strong> 기능을 재현합니다. 파일을 날짜순으로 정렬하고, 각 파일의 고유 알람 목록을 표시합니다. <strong>≫ 버튼</strong>으로 해당 파일의 전체 데이터를 CSV로 내보낼 수 있습니다.</span>
-      </div>
+      <p class="az-sub" style="margin:0 0 12px;display:block">매크로 Main 시트와 같습니다 — 파일별 알람 목록 · <b>CSV</b> 변환 · <b>Analyze</b>로 파라미터 분석.</p>
 
       <!-- Sort control -->
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
@@ -551,7 +609,7 @@ header.bb-hdr .bb-badge{flex-shrink:0;background:rgba(0,0,0,0.2);border:1px soli
               <th style="width:160px;">Start Time</th>
               <th style="width:auto;">File Name</th>
               <th style="min-width:260px;">Unique Alarms</th>
-              <th style="width:70px;text-align:center;">CSV</th>
+              <th style="width:96px;text-align:center;">Convert</th>
             </tr>
           </thead>
           <tbody id="macro-body"></tbody>
@@ -560,69 +618,38 @@ header.bb-hdr .bb-badge{flex-shrink:0;background:rgba(0,0,0,0.2);border:1px soli
       <div id="macro-empty" style="display:none;text-align:center;padding:40px;color:var(--text-muted);">No files loaded. Drop .dat files to begin.</div>
     </div>
 
-    <!-- Files tab -->
-    <div id="tab-files" style="display:none">
-      <div class="action-bar">
-        <h2><span style="letter-spacing:-2px;margin-right:6px;">&gt;&gt;&gt;</span>LOADED FILES</h2>
-        <button class="btn btn-danger" onclick="resetAll()">Clear All</button>
-      </div>
-      <div class="file-list" id="file-list"></div>
-    </div>
-
-    <!-- Triage tab -->
-    <div id="tab-triage" style="display:none">
-      <div class="action-bar">
-        <h2><span style="letter-spacing:-2px;margin-right:6px;">&gt;&gt;&gt;</span>DIAGNOSTIC TRIAGE</h2>
-        <button class="btn btn-ghost" id="triage-reset-btn" onclick="resetTriage()" style="display:none;font-size:11px;padding:5px 16px;">
-          <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
-          Show All
-        </button>
+    <!-- Analyze tab (2027-01-01 후속252 — Ver.8 macro analyzer) -->
+    <div id="tab-analyze" style="display:none">
+      <div class="az-top">
+        <select id="az-file" onchange="azSetFile(this.value)" aria-label="File"></select>
+        <span class="az-range" id="az-range"></span>
       </div>
 
-      <div style="background:#f3e8f2;border:1px solid #c8a0c4;border-left:3px solid #72256B;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:12px;color:#5C1B56;display:flex;gap:10px;align-items:flex-start;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" style="flex-shrink:0;margin-top:1px;">
-          <rect x="3" y="3" width="18" height="18"/><line x1="12" y1="10" x2="12" y2="17"/><line x1="12" y1="7" x2="12" y2="7.5" stroke-width="2.5"/>
-        </svg>
-        <span>알람 카테고리 버튼을 선택하면, 해당 카테고리의 알람 레코드가 <strong>우선 인덱싱</strong>되어 상단에 강조 표시됩니다. 임상/기술적 판단에 필요한 데이터를 빠르게 식별하고 진단에 활용하세요. 같은 버튼을 다시 누르거나 <strong>Show All</strong>로 초기화할 수 있습니다.</span>
+      <div class="az-sec">Technical Errors <span class="az-sub">#559 · #560 제외 · 누르면 그 행으로</span></div>
+      <div class="az-tech" id="az-tech"></div>
+
+      <div class="az-sec">Parameter <span class="az-sub">버튼을 누르면 매크로와 같이 관련 열을 앞으로 모아 색으로 표시</span></div>
+      <div class="az-cats" id="az-cats"></div>
+      <div class="az-tip" id="az-tip" hidden></div>
+
+      <div class="az-bar">
+        <label class="az-chk"><input type="checkbox" onchange="azToggleAlarms(this.checked)"> ALARM 행만</label>
+        <span class="az-count" id="az-count"></span>
+        <span class="az-export" id="az-export" hidden>
+          <button class="btn btn-ghost az-btn" onclick="azExportCsv()">CSV</button>
+          <button class="btn btn-primary az-btn" onclick="azExportXlsx(this)">Excel</button>
+        </span>
       </div>
-
-      <!-- Category button panel (populated by JS) -->
-      <div class="cat-panel" id="cat-panel"></div>
-
-      <!-- Result stat bar -->
-      <div id="triage-stat"></div>
-
-      <!-- Hint when no category selected -->
-      <div class="triage-hint" id="triage-hint">
-        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#72256B" stroke-width="1.5" stroke-linecap="square">
-          <rect x="4" y="8" width="32" height="24" rx="2"/>
-          <line x1="10" y1="16" x2="30" y2="16"/>
-          <line x1="10" y1="21" x2="24" y2="21"/>
-          <line x1="10" y1="26" x2="20" y2="26"/>
-          <circle cx="32" cy="30" r="6" fill="#f3e8f2" stroke="#72256B" stroke-width="1.5"/>
-          <line x1="30" y1="28" x2="34" y2="32"/>
-          <line x1="34" y1="28" x2="30" y2="32"/>
-        </svg>
-        <div style="font-weight:800;font-family:'Inter','Noto Sans KR',sans-serif;font-size:13px;color:#72256B;margin-bottom:4px;">카테고리를 선택하세요</div>
-        <div style="font-size:12px;color:#a07898;">위 버튼을 클릭하면 해당 알람 유형이 우선순위화됩니다.</div>
+      <div class="az-wrap" id="az-wrap">
+        <table class="az-table"><thead id="az-head"></thead><tbody id="az-body"></tbody></table>
       </div>
+      <div class="az-legend"><span><i style="background:#FFFF00"></i>선택한 항목의 주요 알람</span><span><i style="background:#FFFFBF"></i>그 밖의 알람</span><span>· 내보내기는 전체 열(매크로와 같은 열 순서)</span></div>
 
-      <!-- Triage results table -->
-      <div class="table-wrap" id="triage-table-wrap" style="display:none">
-        <table style="font-size:13px;">
-          <thead>
-            <tr>
-              <th style="width:32px;text-align:center;">#</th>
-              <th class="sortable" style="min-width:140px;">Date / Time</th>
-              <th class="sortable">File</th>
-              <th style="width:70px;">Code</th>
-              <th>Description</th>
-              <th style="width:60px;">CSV</th>
-            </tr>
-          </thead>
-          <tbody id="triage-body"></tbody>
-        </table>
-      </div>
+      <details class="az-keys">
+        <summary>Key commands <span class="az-sub">BBOX 버튼 이름 → 장비 버튼</span></summary>
+        <div id="az-keys"></div>
+      </details>
+      <div class="az-credit">Based on Artis BBOX Analysis Helper Ver.8 · Korea Busan TS (Park Seongmin · Kim Jinhyung · Kim Seyeong)</div>
     </div>
 
   </div>
@@ -634,209 +661,14 @@ header.bb-hdr .bb-badge{flex-shrink:0;background:rgba(0,0,0,0.2);border:1px soli
 // ─────────────────────────────────────────────────────────────────────────────
 // Error message table (derived from VBA GetErrorMessage + GetCsvErrorMessage)
 // ─────────────────────────────────────────────────────────────────────────────
-const ERROR_MESSAGES = {
-  1:"Acid/Acetate Concentrate Container Empty",2:"Incorrect Red Concentrate Connector Position",
-  3:"Incorrect SelectCart Holder Arms Position",4:"Air in Venous Line",6:"Arterial sensor error",
-  7:"Incorrect Arterial Clamp Position",8:"Blood pump cover open",10:"Pump speed too high",
-  11:"Arterial pressure out of range",12:"Blood pump speed error",13:"Blood pump rotor error",
-  18:"Incorrect Blue Concentrate Connector Position",21:"BiCart cartridge empty",
-  22:"Incorrect BiCart Holder Arms Position",23:"Incorrect bicart/blue concentrate tube concentration",
-  28:"Blood in dialysate",30:"BPM failure",31:"BPM Measurement failure or Out of Range",
-  33:"Air In Hydraulic Pathway (LD1)",34:"Hydraulic Sensor Dirty (LP)",35:"Air in Hydraulic Pathway (LD2)",
-  40:"Dialysate pH high (optional)",43:"Data Error",44:"Dialysis fluid flow high",
-  46:"BPM Diastolic pressure alarm",48:"EEPROM BLOOD ERROR",49:"EEPROM HYDRAULIC ERROR",
-  51:"Treatment Time Complete",53:"Fluid Removal Complete",55:"Heparin pump overload",
-  58:"Heparin infusion complete",59:"Heater protection error",60:"UF target will not be achieved",
-  62:"Incorrect conductivity measured",63:"ADR PROCESS NOT INITIATED",64:"Safe State Activated",
-  66:"BPM Heart rate alarm",67:"Disinfection timeout error",68:"TMP High",
-  69:"Heparin pump lower limit reached",71:"Heparinization Not Initiated",
-  79:"Infusion Settings Invalid Prescription",81:"Low Temperature",84:"Low Flow In Degasser",
-  87:"Dialyzer Inlet Pressure High",88:"Dialyzer Outlet Pressure High",90:"MAXIMUM TEMPERATURE LIMIT",
-  92:"Max Weight On The Scale",94:"Dialyzer Inlet Pressure Low",95:"Dialyzer Outlet Pressure Low",
-  99:"Infusion Flow Rate Error",100:"Insufficient water supply",
-  102:"Infusion Settings Outside Prescription",104:"P1 Pump failure",106:"P2 pump failure",
-  108:"Acid Pump Failure",110:"Bicarbonate pump failure",111:"PC Pump failure",
-  112:"Incorrect disinfectant",113:"Incorrect disinfectant",114:"Dialyzer Pressure Maximum",
-  115:"Dialyzer Pressure Minimum",120:"PROTECTION SYSTEM FAILURE",130:"BLOOD SLAVE ERROR",
-  131:"Hydraulic slave error",132:"BPM Systolic pressure alarm",134:"Dialysis fluid temp high",
-  138:"Ultrafilter TMP High",142:"TMP Low",145:"UF rate higher than expected",
-  146:"Dialysate Pressure High",148:"Incorrect Venous Clamp Position",149:"Venous pump cover is open",
-  153:"Venous pressure out of range",154:"Venous pressure too high",155:"Venous pressure high",
-  157:"Venous pump speed error",158:"Venous pump rotor error",159:"Venous sensor error",
-  161:"Scale Measurement Error",167:"Blood leak detector calibration error",170:"BLD Sensitivity Loss",
-  173:"EEPROM CRC ERROR",182:"Protection module software error",183:"Backup battery failure",
-  185:"Protection module data error",190:"ADR Process Timed Out",191:"HEMOSCAN: Minimum Blood Volume",
-  204:"Low blood pump speed",205:"Incorrect venous or arterial line position in clamp",
-  206:"Fluid path obstruction",223:"HEMOSCAN: DARK Out of Range",224:"HEMOSCAN: Communication Error",
-  225:"HEMOSCAN: TEST Out of Range",226:"HEMOSCAN: L/H Out of Range",
-  231:"Smartscan - Hemocontrol: High Na Concentration",232:"Smartscan - Hemocontrol: Low Na Concentration",
-  234:"Hemocontrol: BV% not available",291:"AFBK: ByPass too Frequent",293:"SelectBag empty",
-  295:"Blood slave communication error",296:"Bioslave Subsystem Communication Error",
-  297:"BIO SLAVE ERROR",300:"D1 FLOWMETER FAILURE",301:"D2 FLOWMETER FAILURE",302:"Still in bypass",
-  304:"Hydraulic slave communication error",305:"ARTERIAL PRESSURE HIGH",
-  306:"Arterial Pressure Below Treatment Min. Limit",319:"Wrong A/V or SN Pressure Offset",
-  320:"MALFUNCTION",327:"Control Data Error",329:"Reminder - Still In Pause Therapy",
-  330:"Blue Dialysis Fluid Tube Incorrect Position",331:"Red Dialysis Fluid Tube Incorrect Position",
-  353:"No power - Using battery backup",359:"Blood Sensed in Venous Line",362:"Pump speed too low",
-  363:"Blood Pump Rotor Error",364:"Venous line not in patient sensor",
-  366:"Incorrect bicart/blue concentrate tube concentration",368:"Dialysate pH low (optional)",
-  369:"A Concentrate Error (Acid/SelectCart/Safebag)",370:"B Concentrate Error (BiCart/Safebag K)",
-  373:"Dialysis fluid flow low",375:"Incorrect conductivity measured",377:"Dialysis fluid temp low",
-  379:"UF rate lower than expected",382:"Venous pressure low",384:"Arterial pressure low",
-  385:"Air In Blood T0 Failure",395:"Set value out of range",396:"Timeout on messages acknowledge",
-  401:"Na or Bic Settings result in conductivity out of range",402:"Ultrafilter Replacement Reminder",
-  404:"Incorrect Green Concentrate Connector Position",410:"Ps Out of Order",
-  411:"Incorrect SelectBag Holder Arm Position",412:"Venous Flow Minimum",413:"Venous Flow Maximum",
-  415:"No Power - Using Battery Backup",416:"Left Blue EvaClean door incorrect position",
-  417:"Right Red EvaClean door incorrect position",418:"T1 Test SN Pressure",
-  419:"T1 Test Arterial Pump/ABD",422:"T1 Test Flow Meters",423:"Ultra door incorrect position",
-  424:"Sensor Bar Door Open",425:"Dialysis fluid flow too low",426:"PWHO Out of Order",
-  434:"T1 Test BLD",438:"T1 Test Acoustical Buzzer Failed",440:"T1 Test Cut 24 Volts Failed",
-  441:"T1 Test Venous Clamp",442:"T1 Test Valves Command Failed",443:"Ultrafiltration suspended",
-  444:"T1 Test Temperature Failed",445:"T1 Test Conductivity Cells Failed",
-  446:"T1 Test Venous Pressure",447:"T1 Test Arterial Pressure",
-  449:"Comunication Protective Cond. Cell Stopped",450:"Comunication Select Cond. Cell Stopped",
-  451:"T1 Test Acoustic Speaker",452:"PDr Pressure High",453:"PDr Pressure Low",
-  454:"Insert the HEMOSCAN cuvette",457:"Arterial pressure high",
-  459:"Venous Pressure Below Treatment Min. Limit",460:"Dialysis fluid temp too high",
-  461:"Dialysis fluid temp too low",462:"Conductivity too low",463:"Conductivity too high",
-  464:"Conductivity from Bicart/blue concentrate tube too Low",
-  465:"Conductivity from Bicart/blue concentrate tube too High",466:"Air compressor failure",
-  467:"Leakages Test (A) Failure",468:"Leakages Test (B) Failure",469:"Leakages Test (C) Failure",
-  470:"Leakages Test (D) Failure",473:"HEMOSCAN Autocalibration Failure",
-  474:"Preparation not Completed - Incorrect Condition on D1 Flow Rate",
-  475:"Preparation not Completed - Incorrect Condition on TcA",
-  476:"Preparation not Completed - Incorrect Condition on Acid/AFB Distribution",
-  477:"Preparation not Completed - Incorrect Condition on Bicarbonate/AFB Distribution",
-  478:"Preparation not Completed - Incorrect Condition on Select Distribution",
-  479:"Reminder - Still In Isolated UF",480:"PRSS Start Up Message Missing",
-  484:"Flowmeters alignment timeout",485:"T1 test FPGA failed",486:"Select pump failure",
-  493:"Bubble Trap T1 Test",496:"Incorrect fluid conductivity detected",
-  497:"Control Flowmeters Test Failed",498:"Leakages Test (E) Failure",499:"Leakages Test (F) Failure",
-  500:"Leakages Test (G) Failure",502:"Reminder - Wrong Dip Switches",
-  503:"Wrong Arterial and Venous Treatment Limits",
-  504:"Low Disinfectant Level in last Clean Cart Process",505:"UF Deviation",
-  506:"Flowmeter Alignment Failed",507:"Blood Cassette presence required",
-  508:"Wrong disposable configuration on ULTRALINE HDF holder",509:"Blood Lines Clamped",
-  510:"Incorrect Rinsing or Disinfection",511:"Invalid Rinsing or Disinfection",
-  512:"Smartscan - Low QB",513:"Smartscan: Low QD",514:"Smartscan: High QD",
-  515:"Saline Bag Not Connected",516:"Venous Line Clamped or Saline Bag Empty",
-  517:"Arterial Line Clamped",
-  518:"Line Not Connected in EvaClean Port or Access Line Open",
-  519:"Arterial Infusion lines open or Patient lines not connected to EvaClean",
-  521:"Venous Pump Rotor Error",522:"SN Pressure out of range",523:"SN Pressure sensor error",
-  524:"Hemoconcentration risk or incorrect arterial connector connection",
-  525:"Pressure Alarm Limits Still Expanded",526:"Substitution suspended",527:"TMP Upper Limit",
-  528:"Diascan: Autocalibration Failure",529:"Diascan: Measurement Failure",
-  530:"Smartscan - Diascan: Low Clearance",531:"Smartscan - Diascan: Low KT/V",
-  532:"Time Out on Data Reception",
-  533:"Chemical process not properly performed: disinfectant tank empty",
-  534:"Disinfection not Properly Performed",535:"Flowmeter Alignment Failed",
-  536:"Diascan measurement error",537:"T1 Test Water Presence Sensor Failure",
-  538:"Temperature Mismatch between Tp and Tca",539:"Water Leakage",540:"Dialysate Pressure Low",
-  542:"Incorrect connections or clamp status",543:"Ultra Scan aborted",544:"Ultra Scan completed",
-  545:"New Ultra Scan is suggested",546:"On-Line Fluid Volume Exceeded Maximum Limit",
-  547:"Patient Venous Line Incorrect Position",548:"Leakages H",549:"Leakages I",
-  550:"Power Failure: Check Power Supply",552:"90% Maximum On-line Volume Reached",
-  553:"Maximum On-line Volume Reached",554:"Hemocontrol Error",555:"Scale Stability not Reached",
-  558:"Reminder:",559:"Preparation Completed",560:"Priming Completed",
-  562:"Autoscheduled Disinfection/Rinse Program not Performed",564:"Ultrafilter Cover Error",
-  565:"Hydraulic Centralise Acetate Connector Type One",
-  566:"Hydraulic Centralise Acetate Connector Type Two",567:"TMP Set too Low",
-  568:"Wrong Check Red Concentrate Connector",569:"Wrong Check Blue Concentrate Connector",
-  570:"Isolated UF Completed",
-  571:"Treatment can not begin until the ultrafilters have been replaced",
-  573:"Low Heparinization",574:"Wrong Single Needle Clamps Position",
-  575:"Zero Adjustment Procedure Failure",
-  576:"Preparation can not proceed until dressing is complete",577:"Smartscan - Low Real Qb",
-  578:"Wrong Disinfectant used in Chemical Disinf.",
-  579:"On-line blood restitution: wrong Cassette configuration",
-  580:"Incorrect configuration for Blood Set or ULTRALINE accessory",
-  581:"Isolated UF target loss will not be achieved",582:"Residual Check Reminder",
-  583:"Air detector cleaning required",584:"Air detector inspection required",
-  585:"Saline Bag Empty",586:"Arterial Pump Segment Not Correctly loaded",
-  587:"Venous Infusion Line Open",
-  588:"Chemical Disinfection not Properly Performed: wrong disinfectant used",
-  589:"SN Pressure High",590:"Select Concentrate Error",
-  591:"Protract Air in Hydraulic Pathway (LD2)",592:"SN: Pressure not increasing",
-  593:"SN: Pressure not decreasing",594:"SN Service Line(s) on SN Cassette open",
-  595:"Maximum Blood Volume Reached",596:"SelectCart cartridge Empty",597:"End of Hospasol Bag",
-  598:"Bicart Change Failed",599:"SelectCart Change Failed",600:"SelectBag Not Connected",
-  601:"SelectBag Conductivity Check Failure",
-  602:"Bicarbonate/Select Conductivity Set too Low",603:"Bicarbonate/Select Conductivity Set too High",
-  606:"Smartscan - High Sodium setting",609:"Scale Measurement Error",
-  610:"Safebag - K Compartment Empty",611:"Safebag - AFB Compartment Empty",
-  612:"Infusion Settings Still Outside Prescription",613:"Infusion Settings Out of Range",
-  614:"Infusion Cassette not Connected to Blood Cassette",615:"Hospasol Infusion Line Clamped",
-  616:"Degassing Line on Infusion Cassette Clamped",617:"EvaClean Doors Incorrect Position",
-  618:"Scale Acquisition Failure",619:"Scale Power Supply Failure",620:"End of Hospasol Bag",
-  621:"End of Hospasol Bag or Hospasol Infusion Line Clamped",
-  622:"Infusion Chamber Pressure too High",623:"K Profile Error",624:"No Hospasol Bag on Scale",
-  625:"Hospasol Low Weight Limit Reached",626:"Infusion Volume Error",
-  627:"Wrong Scheduled Preparation",628:"Saline solution has entered in the Hospasol bag",
-  629:"Unstable Conductivity Condition",
-  630:"Wrong Date/Time or wrong Date of Installation of U9000 ultrafilters",
-  631:"Unreliable SN Pressure",632:"Venous Flow Too High",633:"Venous Flow Over Allowed Range",
-  634:"Venous Flow too Low: SN Cassette Inspection Required",
-  635:"Hemocontrol: Refilling Rate Better than Expected",636:"Hemocontrol: Unusual Status",
-  637:"Hemocontrol: Refilling rate lower than expected",
-  638:"Hemocontrol: UF Volume may not be reached",
-  639:"Emptying cannot proceed: blue dialysis fluid connector not reconnected",
-  641:"All Calibration Coefficients Default",642:"Arterial Chamber: Level Adjustment Required",
-  643:"Low Arterial Chamber Level",644:"Pressure Transducer: Inspection and Greasing Required",
-  645:"Incorrect Ultra Clamp Position",646:"Smartscan: Low QDIFF",647:"Low QI/QB%",
-  648:"High QI/QB%",649:"On-line Bolus aborted: Incorrect clamp status",650:"On-line Bolus aborted",
-  651:"Ultra/Fluid line or Arterial/Venous connector Clamped",
-  652:"Incorrect Fluid line position or prescription",653:"T1 Test Ultra Port Sensor",
-  654:"Ultra Port Leakage",655:"On-line rinseback: Arterial patient line not properly connected",
-  656:"Ultra line required in Ultra Clamp",
-  657:"Ultra/Fluid line or Arterial/Venous connector Still Clamped",
-  659:"Reminder - Perform a Descaling Procedure",660:"Flowmeter not calibrated",
-  662:"Preparation can not start until a Descaling procedure has been performed",
-  663:"Wrong Flowmeters Configuration",664:"Flowmeters Stuck",
-  665:"Incorrect Conc. Connectors/Holders Arms /CleanCart Position",
-  668:"EVDS1 EVDS2 T1 test failed",669:"Hydraulic Circuit Failure",
-  670:"Art. Level Low Or Repositioning Required",671:"Cassette Repositioning Required",
-  672:"Hydraulic Pressure Alignment Failure",673:"Leakages J",
-  674:"Preparation cannot proceed until concentrates are installed",675:"T1 Test PFS-PO",
-  676:"T1 Test OWPRV1 and OWPRV2 failure",677:"HD-Ultra/HDF/HF treatments disabled",
-  678:"Disinfection Required Before Treatment",
-};
+// Error message table — Ver.8 macro GetErrorMessage (700 codes) + GetCsvErrorMessage overrides (2027-01-01)
+const ERROR_MESSAGES = {"1":"Acid/Acetate Concentrate Container Empty","2":"Incorrect Red Concentrate Connector Position","3":"Incorrect SelectCart Holder Arms Position","4":"Air in Venous Line","5":"Unknown Error","6":"Arterial sensor error","7":"Incorrect Arterial Clamp Position","8":"Blood pump cover open","9":"Unknown Error","10":"Pump speed too high","11":"Arterial pressure out of range","12":"Blood pump speed error","13":"Blood pump rotor error","14":"Unknown Error","15":"Unknown Error","16":"Unknown Error","17":"Unknown Error","18":"Incorrect Blue Concentrate Connector Position","19":"Unknown Error","20":"Unknown Error","21":"BiCart cartridge empty","22":"Incorrect BiCart Holder Arms Position","23":"Incorrect bicart/blue concentrate tube concentration","24":"Unknown Error","25":"Unknown Error","26":"Unknown Error","27":"Unknown Error","28":"Blood in dialysate","29":"Unknown Error","30":"BPM failure","31":"BPM Measurement failure or Out of Range","32":"Unknown Error","33":"Air In Hydraulic Pathway (LD1)","34":"Hydraulic Sensor Dirty (LP)","35":"Air in Hydraulic Pathway (LD2)","36":"Unknown Error","37":"Unknown Error","38":"Unknown Error","39":"Unknown Error","40":"Dialysate pH high (optional)","41":"Unknown Error","42":"Unknown Error","43":"Data Error","44":"Dialysis fluid flow high","45":"Unknown Error","46":"BPM Diastolic pressure alarm","47":"Unknown Error","48":"EEPROM BLOOD ERROR","49":"EEPROM HYDRAULIC ERROR","50":"Unknown Error","51":"Treatment Time Complete","52":"Unknown Error","53":"Fluid Removal Complete","54":"Unknown Error","55":"Heparin pump overload","56":"Unknown Error","57":"Unknown Error","58":"Heparin infusion complete","59":"Heater protection error","60":"UF target will not be achieved","61":"Unknown Error","62":"Incorrect conductivity measured","63":"ADR PROCESS NOT INITIATED","64":"Safe State Activated","65":"Unknown Error","66":"BPM Heart rate alarm","67":"Disinfection timeout error","68":"TMP High","69":"Heparin pump lower limit reached","70":"Unknown Error","71":"Heparinization Not Initiated","72":"Unknown Error","73":"Unknown Error","74":"Unknown Error","75":"Unknown Error","76":"Unknown Error","77":"Unknown Error","78":"Unknown Error","79":"Infusion Settings Invalid Prescription","80":"Unknown Error","81":"Low Temperature","82":"Unknown Error","83":"Unknown Error","84":"Low Flow In Degasser","85":"Unknown Error","86":"Unknown Error","87":"Dialyzer Inlet Pressure High","88":"Dialyzer Outlet Pressure High","89":"Unknown Error","90":"MAXIMUM TEMPERATURE LIMIT","91":"Unknown Error","92":"Max Weight On The Scale","93":"Unknown Error","94":"Dialyzer Inlet Pressure Low","95":"Dialyzer Outlet Pressure Low","96":"Unknown Error","97":"Unknown Error","98":"Unknown Error","99":"Infusion Flow Rate Error","100":"Insufficient water supply","101":"Unknown Error","102":"Infusion Settings Outside Prescription","103":"Unknown Error","104":"P1 Pump failure","105":"Unknown Error","106":"P2 pump failure","107":"Unknown Error","108":"Acid Pump Failure","109":"Unknown Error","110":"Bicarbonate pump failure","111":"PC Pump failure","112":"Incorrect disinfectant","113":"Incorrect disinfectant","114":"Dialyzer Pressure Maximum","115":"Dialyzer Pressure Minimum","116":"Unknown Error","117":"Unknown Error","118":"Unknown Error","119":"Unknown Error","120":"PROTECTION SYSTEM FAILURE","121":"Unknown Error","122":"Unknown Error","123":"Unknown Error","124":"Unknown Error","125":"Unknown Error","126":"Unknown Error","127":"Unknown Error","128":"Unknown Error","129":"Unknown Error","130":"BLOOD SLAVE ERROR","131":"Hydraulic slave error","132":"BPM Systolic pressure alarm","133":"Unknown Error","134":"Dialysis fluid temp high","135":"Unknown Error","136":"Unknown Error","137":"Unknown Error","138":"Ultrafilter TMP High","139":"Unknown Error","140":"Unknown Error","141":"Unknown Error","142":"TMP Low","143":"Unknown Error","144":"Unknown Error","145":"UF rate higher than expected","146":"Dialysate Pressure High","147":"Unknown Error","148":"Incorrect Venous Clamp Position","149":"Venous pump cover is open","150":"Unknown Error","151":"Unknown Error","152":"Unknown Error","153":"Venous pressure out of range","154":"Venous pressure too high","155":"Venous pressure high","156":"Unknown Error","157":"Venous pump speed error","158":"Venous pump rotor error","159":"Venous sensor error","160":"Unknown Error","161":"Scale Measurement Error","162":"Unknown Error","163":"Unknown Error","164":"Unknown Error","165":"Unknown Error","166":"Unknown Error","167":"Blood leak detector calibration error","168":"Unknown Error","169":"Unknown Error","170":"BLD Sensitivity Loss","171":"Unknown Error","172":"Unknown Error","173":"EEPROM CRC ERROR","174":"Unknown Error","175":"Unknown Error","176":"Unknown Error","177":"Unknown Error","178":"Unknown Error","179":"Unknown Error","180":"Unknown Error","181":"Unknown Error","182":"Protection module software error","183":"Backup battery failure","184":"Unknown Error","185":"Protection module data error","186":"Unknown Error","187":"Unknown Error","188":"Unknown Error","189":"Unknown Error","190":"ADR Process Timed Out","191":"HEMOSCAN: Minimum Blood Volume","192":"Unknown Error","193":"Unknown Error","194":"Unknown Error","195":"Unknown Error","196":"Unknown Error","197":"Unknown Error","198":"Unknown Error","199":"Unknown Error","200":"Unknown Error","201":"Unknown Error","202":"Unknown Error","203":"Unknown Error","204":"Low blood pump speed","205":"Incorrect venous or arterial line position in clamp","206":"Fluid path obstruction","207":"Unknown Error","208":"Unknown Error","209":"Unknown Error","210":"Unknown Error","211":"Unknown Error","212":"Unknown Error","213":"Unknown Error","214":"Unknown Error","215":"Unknown Error","216":"Unknown Error","217":"Unknown Error","218":"Unknown Error","219":"Unknown Error","220":"Unknown Error","221":"Unknown Error","222":"Unknown Error","223":"HEMOSCAN: DARK Out of Range","224":"HEMOSCAN: Communication Error","225":"HEMOSCAN: TEST Out of Range","226":"HEMOSCAN: L/H Out of Range","227":"Unknown Error","228":"Unknown Error","229":"Unknown Error","230":"Unknown Error","231":"Smartscan - Hemocontrol: High Na Concentration","232":"Smartscan - Hemocontrol: Low Na Concentration","233":"Unknown Error","234":"Hemocontrol: BV% not available","235":"Unknown Error","236":"Unknown Error","237":"Unknown Error","238":"Unknown Error","239":"Unknown Error","240":"Unknown Error","241":"Unknown Error","242":"Unknown Error","243":"Unknown Error","244":"Unknown Error","245":"Unknown Error","246":"Unknown Error","247":"Unknown Error","248":"Unknown Error","249":"Unknown Error","250":"Unknown Error","251":"Unknown Error","252":"Unknown Error","253":"Unknown Error","254":"Unknown Error","255":"Unknown Error","256":"Unknown Error","257":"Unknown Error","258":"Unknown Error","259":"Unknown Error","260":"Unknown Error","261":"Unknown Error","262":"Unknown Error","263":"Unknown Error","264":"Unknown Error","265":"Unknown Error","266":"Unknown Error","267":"Unknown Error","268":"Unknown Error","269":"Unknown Error","270":"Unknown Error","271":"Unknown Error","272":"Unknown Error","273":"Unknown Error","274":"Unknown Error","275":"Unknown Error","276":"Unknown Error","277":"Unknown Error","278":"Unknown Error","279":"Unknown Error","280":"Unknown Error","281":"Unknown Error","282":"Unknown Error","283":"Unknown Error","284":"Unknown Error","285":"Unknown Error","286":"Unknown Error","287":"Unknown Error","288":"Unknown Error","289":"Unknown Error","290":"Unknown Error","291":"AFBK: ByPass too Frequent","292":"Unknown Error","293":"SelectBag empty","294":"Unknown Error","295":"Blood slave communication error","296":"Bioslave Subsystem Communication Error","297":"BIO SLAVE ERROR","298":"Unknown Error","299":"Unknown Error","300":"D1 FLOWMETER FAILURE","301":"D2 FLOWMETER FAILURE","302":"Still in bypass","303":"Unknown Error","304":"Hydraulic slave communication error","305":"ARTERIAL PRESSURE HIGH","306":"Arterial Pressure Below Treatment Min. Limit","307":"Unknown Error","308":"Unknown Error","309":"Unknown Error","310":"Unknown Error","311":"Unknown Error","312":"Unknown Error","313":"Unknown Error","314":"Unknown Error","315":"Unknown Error","316":"Unknown Error","317":"Unknown Error","318":"Unknown Error","319":"Wrong A/V or SN Pressure Offset","320":"MALFUNCTION","321":"Unknown Error","322":"Unknown Error","323":"Unknown Error","324":"Unknown Error","325":"Unknown Error","326":"Unknown Error","327":"Control Data Error","328":"Unknown Error","329":"Reminder - Still In Pause Therapy","330":"Blue Dialysis Fluid Tube Incorrect Position","331":"Red Dialysis Fluid Tube Incorrect Position","332":"Unknown Error","333":"Unknown Error","334":"Unknown Error","335":"Unknown Error","336":"Unknown Error","337":"Unknown Error","338":"Unknown Error","339":"Unknown Error","340":"Unknown Error","341":"Unknown Error","342":"Unknown Error","343":"Unknown Error","344":"Unknown Error","345":"Unknown Error","346":"Unknown Error","347":"Unknown Error","348":"Unknown Error","349":"Unknown Error","350":"Unknown Error","351":"Unknown Error","352":"Unknown Error","353":"No power - Using battery backup","354":"Unknown Error","355":"Unknown Error","356":"Unknown Error","357":"Unknown Error","358":"Unknown Error","359":"Blood Sensed in Venous Line","360":"Unknown Error","361":"Unknown Error","362":"Pump speed too low","363":"Blood Pump Rotor Error","364":"Venous line not in patient sensor","365":"Unknown Error","366":"Incorrect bicart/blue concentrate tube concentration","367":"Unknown Error","368":"Dialysate pH low (optional)","369":"A Concentrate Error (Acid/SelectCart/Safebag)","370":"B Concentrate Error (BiCart/Safebag K)","371":"Unknown Error","372":"Unknown Error","373":"Dialysis fluid flow low","374":"Unknown Error","375":"Incorrect conductivity measured","376":"Unknown Error","377":"Dialysis fluid temp low","378":"Unknown Error","379":"UF rate lower than expected","380":"Unknown Error","381":"Unknown Error","382":"Venous pressure low","383":"Unknown Error","384":"Arterial pressure low","385":"Air In Blood T0 Failure","386":"Unknown Error","387":"Unknown Error","388":"Unknown Error","389":"Unknown Error","390":"Unknown Error","391":"Unknown Error","392":"Unknown Error","393":"Unknown Error","394":"Unknown Error","395":"Set value out of range","396":"Timeout on messages acknowledge","397":"Unknown Error","398":"Unknown Error","399":"Unknown Error","400":"Unknown Error","401":"Na or Bic Settings result in conductivity out of range","402":"Ultrafilter Replacement Reminder","403":"Unknown Error","404":"Incorrect Green Concentrate Connector Position","405":"Unknown Error","406":"Unknown Error","407":"Unknown Error","408":"Unknown Error","409":"Unknown Error","410":"Ps Out of Order","411":"Incorrect SelectBag Holder Arm Position","412":"Venous Flow Minimum","413":"Venous Flow Maximum","414":"Unknown Error","415":"No Power - Using Battery Backup","416":"Left Blue EvaClean door incorrect position","417":"Right Red EvaClean door incorrect position","418":"T1 Test SN Pressure","419":"T1 Test Arterial Pump/ABD","420":"Unknown Error","421":"Unknown Error","422":"T1 Test Flow Meters","423":"Ultra door incorrect position","424":"Sensor Bar Door Open","425":"Dialysis fluid flow too low","426":"PWHO Out of Order","427":"Unknown Error","428":"Unknown Error","429":"Unknown Error","430":"Unknown Error","431":"Unknown Error","432":"Unknown Error","433":"Unknown Error","434":"T1 Test BLD","435":"Unknown Error","436":"Unknown Error","437":"Unknown Error","438":"T1 Test Acoustical Buzzer Failed","439":"Unknown Error","440":"T1 Test Cut 24 Volts Failed","441":"T1 Test Venous Clamp","442":"T1 Test Valves Command Failed","443":"Ultrafiltration suspended","444":"T1 Test Temperature Failed","445":"T1 Test Conductivity Cells Failed","446":"T1 Test Venous Pressure","447":"T1 Test Arterial Pressure","448":"Unknown Error","449":"Comunication Protective Cond. Cell Stopped","450":"Comunication Select Cond. Cell Stopped","451":"T1 Test Acoustic Speaker","452":"PDr Pressure High","453":"PDr Pressure Low","454":"Insert the HEMOSCAN cuvette","455":"Unknown Error","456":"Unknown Error","457":"Arterial pressure high","458":"Unknown Error","459":"Venous Pressure Below Treatment Min. Limit","460":"Dialysis fluid temp too high","461":"Dialysis fluid temp too low","462":"Conductivity too low","463":"Conductivity too high","464":"Conductivity from Bicart/blue concentrate tube too Low","465":"Conductivity from Bicart/blue concentrate tube too High","466":"Air compressor failure","467":"Leakages Test (A) Failure","468":"Leakages Test (B) Failure","469":"Leakages Test (C) Failure","470":"Leakages Test (D) Failure","471":"Unknown Error","472":"Unknown Error","473":"HEMOSCAN Autocalibration Failure","474":"Preparation not Completed - Incorrect Condition on D1 Flow Rate","475":"Preparation not Completed - Incorrect Condition on TcA","476":"Preparation not Completed - Incorrect Condition on Acid/AFB Distribution","477":"Preparation not Completed - Incorrect Condition on Bicarbonate/AFB Distribution","478":"Preparation not Completed - Incorrect Condition on Select Distribution","479":"Reminder - Still In Isolated UF","480":"PRSS Start Up Message Missing","481":"Unknown Error","482":"Unknown Error","483":"Unknown Error","484":"Flowmeters alignment timeout","485":"T1 test FPGA failed","486":"Select pump failure","487":"Unknown Error","488":"Unknown Error","489":"Unknown Error","490":"Unknown Error","491":"Unknown Error","492":"Unknown Error","493":"Bubble Trap T1 Test","494":"Unknown Error","495":"Unknown Error","496":"Incorrect fluid conductivity detected","497":"Control Flowmeters Test Failed","498":"Leakages Test (E) Failure","499":"Leakages Test (F) Failure","500":"Leakages Test (G) Failure","501":"Unknown Error","502":"Reminder - Wrong Dip Switches","503":"Wrong Arterial and Venous Treatment Limits","504":"Low Disinfectant Level in last Clean Cart Process","505":"UF Deviation","506":"Flowmeter Alignment Failed","507":"Blood Cassette presence required","508":"Wrong disposable configuration on ULTRALINE HDF holder","509":"Blood Lines Clamped","510":"Incorrect Rinsing or Disinfection","511":"Invalid Rinsing or Disinfection","512":"Smartscan - Low QB","513":"Smartscan: Low QD","514":"Smartscan: High QD","515":"Saline Bag Not Connected","516":"Venous Line Clamped or Saline Bag Empty","517":"Arterial Line Clamped","518":"Line Not Connected in EvaClean Port or Access Line Open","519":"Arterial Infusion lines open or Patient lines not connected to EvaClean","520":"Unknown Error","521":"Venous Pump Rotor Error","522":"SN Pressure out of range","523":"SN Pressure sensor error","524":"Hemoconcentration risk or incorrect arterial connector connection","525":"Pressure Alarm Limits Still Expanded","526":"Substitution suspended","527":"TMP Upper Limit","528":"Diascan: Autocalibration Failure","529":"Diascan: Measurement Failure","530":"Smartscan - Diascan: Low Clearance","531":"Smartscan - Diascan: Low KT/V","532":"Time Out on Data Reception","533":"Chemical process not properly performed: disinfectant tank empty","534":"Disinfection not Properly Performed","535":"Flowmeter Alignment Failed","536":"Diascan measurement error","537":"T1 Test Water Presence Sensor Failure","538":"Temperature Mismatch between Tp and Tca","539":"Water Leakage","540":"Dialysate Pressure Low","541":"Unknown Error","542":"Incorrect connections or clamp status","543":"Ultra Scan aborted","544":"Ultra Scan completed","545":"New Ultra Scan is suggested","546":"On-Line Fluid Volume Exceeded Maximum Limit","547":"Patient Venous Line Incorrect Position","548":"Leakages H","549":"Leakages I","550":"Power Failure: Check Power Supply","551":"Unknown Error","552":"90% Maximum On-line Volume Reached","553":"Maximum On-line Volume Reached","554":"Hemocontrol Error","555":"Scale Stability not Reached","556":"Unknown Error","557":"Unknown Error","558":"Reminder:","559":"Preparation Completed","560":"Priming Completed","561":"Unknown Error","562":"Autoscheduled Disinfection/Rinse Program not Performed","563":"Unknown Error","564":"Ultrafilter Cover Error","565":"Hydraulic Centralise Acetate Connector Type One","566":"Hydraulic Centralise Acetate Connector Type Two","567":"TMP Set too Low","568":"Wrong Check Red Concentrate Connector","569":"Wrong Check Blue Concentrate Connector","570":"Isolated UF Completed","571":"Treatment can not begin until the ultrafilters have been replaced","572":"Unknown Error","573":"Low Heparinization","574":"Wrong Single Needle Clamps Position","575":"Zero Adjustment Procedure Failure","576":"Preparation can not proceed until dressing is complete","577":"Smartscan - Low Real Qb","578":"Wrong Disinfectant used in Chemical Disinf.","579":"On-line blood restitution: wrong Cassette configuration","580":"Incorrect configuration for Blood Set or ULTRALINE accessory","581":"Isolated UF target loss will not be achieved","582":"Residual Check Reminder","583":"Air detector cleaning required","584":"Air detector inspection required","585":"Saline Bag Empty","586":"Arterial Pump Segment Not Correctly loaded","587":"Venous Infusion Line Open","588":"Chemical Disinfection not Properly Performed: wrong disinfectant used","589":"SN Pressure High","590":"Select Concentrate Error","591":"Protract Air in Hydraulic Pathway (LD2)","592":"SN: Pressure not increasing","593":"SN: Pressure not decreasing","594":"SN Service Line(s) on SN Cassette open","595":"Maximum Blood Volume Reached","596":"SelectCart cartridge Empty","597":"End of Hospasol Bag","598":"Bicart Change Failed","599":"SelectCart Change Failed","600":"SelectBag Not Connected","601":"SelectBag Conductivity Check Failure","602":"Bicarbonate/Select Conductivity Set too Low","603":"Bicarbonate/Select Conductivity Set too High","604":"Unknown Error","605":"Unknown Error","606":"Smartscan - High Sodium setting","607":"Unknown Error","608":"Unknown Error","609":"Scale Measurement Error","610":"Safebag - K Compartment Empty","611":"Safebag - AFB Compartment Empty","612":"Infusion Settings Still Outside Prescription","613":"Infusion Settings Out of Range","614":"Infusion Cassette not Connected to Blood Cassette","615":"Hospasol Infusion Line Clamped","616":"Degassing Line on Infusion Cassette Clamped","617":"EvaClean Doors Incorrect Position","618":"Scale Acquisition Failure","619":"Scale Power Supply Failure","620":"End of Hospasol Bag","621":"End of Hospasol Bag or Hospasol Infusion Line Clamped","622":"Infusion Chamber Pressure too High","623":"K Profile Error","624":"No Hospasol Bag on Scale","625":"Hospasol Low Weight Limit Reached","626":"Infusion Volume Error","627":"Wrong Scheduled Preparation","628":"Saline solution has entered in the Hospasol bag","629":"Unstable Conductivity Condition","630":"Wrong Date/Time or wrong Date of Installation of U9000 ultrafilters","631":"Unreliable SN Pressure","632":"Venous Flow Too High","633":"Venous Flow Over Allowed Range","634":"Venous Flow too Low: SN Cassette Inspection Required","635":"Hemocontrol: Refilling Rate Better than Expected","636":"Hemocontrol: Unusual Status","637":"Hemocontrol: Refilling rate lower than expected","638":"Hemocontrol: UF Volume may not be reached","639":"Emptying cannot proceed: blue dialysis fluid connector not reconnected","640":"Unknown Error","641":"All Calibration Coefficients Default","642":"Arterial Chamber: Level Adjustment Required","643":"Low Arterial Chamber Level","644":"Pressure Transducer: Inspection and Greasing Required","645":"Incorrect Ultra Clamp Position","646":"Smartscan: Low QDIFF","647":"Low QI/QB%","648":"High QI/QB%","649":"On-line Bolus aborted: Incorrect clamp status","650":"On-line Bolus aborted","651":"Ultra/Fluid line or Arterial/Venous connector Clamped","652":"Incorrect Fluid line position or prescription","653":"T1 Test Ultra Port Sensor","654":"Ultra Port Leakage","655":"On-line rinseback: Arterial patient line not properly connected","656":"Ultra line required in Ultra Clamp","657":"Ultra/Fluid line or Arterial/Venous connector Still Clamped","658":"Unknown Error","659":"Reminder - Perform a Descaling Procedure","660":"Flowmeter not calibrated","661":"Unknown Error","662":"Preparation can not start until a Descaling procedure has been performed","663":"Wrong Flowmeters Configuration","664":"Flowmeters Stuck","665":"Incorrect Conc. Connectors/Holders Arms /CleanCart Position","666":"Unknown Error","667":"Unknown Error","668":"EVDS1 EVDS2 T1 test failed","669":"Hydraulic Circuit Failure","670":"Art. Level Low Or Repositioning Required","671":"Cassette Repositioning Required","672":"Hydraulic Pressure Alignment Failure","673":"Leakages J","674":"Preparation cannot proceed until concentrates are installed","675":"T1 Test PFS-PO","676":"T1 Test OWPRV1 and OWPRV2 failure","677":"HD-Ultra/HDF/HF treatments disabled","678":"Disinfection Required Before Treatment","679":"Unknown Error","680":"Unknown Error","681":"Unknown Error","682":"Unknown Error","683":"Unknown Error","684":"Unknown Error","685":"Unknown Error","686":"Unknown Error","687":"Unknown Error","688":"Unknown Error","689":"Unknown Error","690":"Unknown Error","691":"Unknown Error","692":"Unknown Error","693":"Unknown Error","694":"Unknown Error","695":"Unknown Error","696":"Unknown Error","697":"Unknown Error","698":"Unknown Error","699":"Unknown Error","700":"Unknown Error"};
+const CSV_ERROR_OVERRIDES = {"582":"Residual Check Reminder","105":"Heparin infusion complete","457":"Arterial pressure high"};
+function getErrorMsg(code) { return CSV_ERROR_OVERRIDES[code] || ERROR_MESSAGES[code] || 'Unknown Error'; }
+function getAlarmListMsg(code) { return ERROR_MESSAGES[code] || 'Unknown Error'; } // Main sheet 'Alarm List' uses GetErrorMessage only
 
-function getErrorMsg(code) {
-  // GetCsvErrorMessage overrides
-  if (code === 582) return 'Residual Check Reminder';
-  if (code === 105) return 'Heparin infusion complete';
-  if (code === 457) return 'Arterial pressure high';
-  return ERROR_MESSAGES[code] || 'Unknown Error';
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Schema definitions (headers / modes / numChars / masks) — 809 / 860 / 905 / 833
-// ─────────────────────────────────────────────────────────────────────────────
-const SCHEMAS = {
-  '809': {
-    headers: "Hyd Code HYD|Hyd Phase HYD|Hyd Num Mes HYD|Cond A HYD|PA Freq HYD|PA Activ HYD|Cond B HYD|PB Freq HYD|PB Activ HYD|TP HYD|Heater Command HYD|UF Value HYD|D1c flow HYD|P1 Freq HYD|P1 Activ HYD|P2 Freq HYD|P2 Activ HYD|Press In HYD|Press Out HYD|Press PFS HYD|Press PDG HYD|PC Freq HYD|PC Activ HYD|PS Freq HYD|PS Activ HYD|Valves 1 HYD|Valves 2 HYD|Sensor 1 HYD|Sensor 2 HYD|Sensor 3 HYD|Error W1 HYD|Error W2 HYD|Error W3 HYD|Error W4 HYD|Autom W1 HYD|Autom W2 HYD|Total WL HYD|D2c flow HYD|PWho Freq HYD|PWho Activ HYD|TcA HYD|TcB HYD|PSel Activ HYD|Blood Code BLO|Blood Phase BLO|Blood Msg Num BLO|Art. Pump Flow BLO|Art. Pump Set BLO|Art Pump Sts. BLO|SN Avg Flow BLO|SN Stroke Vol BLO|AC Mode BLO|AC Lin. Speed BLO|AC Status BLO|Systolic Press. BLO|Diastolic Press. BLO|Heart Rate BLO|BPM Pressure BLO|BPM Error BLO|BPM Status BLO|Ven. Pressure BLO|Art. Pressure BLO|Error 1 BLO|Error 2 BLO|Automatism 1 BLO|Sensor 1 BLO|Sensor 2 BLO|Art. Clamp Sts BLO|Ven. Clamp Sts BLO|AC Int. Speed BLO|AC Pump Pos. BLO|Blood Slave Info BLO|Art Pump Flag BLO|HardKey Count. BLO|Cond P PRO|Tp PRO|D1P flow PRO|D2P flow PRO|Inf Weight Err PRO|Press In PRO|pH Value PRO|BLD Value PRO|Pat Sensor PRO|Press Ven PRO|Press Art PRO|SSS Req PRO|SSS Unsat PRO|Sensors 1/2 PRO|VLine Pres PRO|Alarm 0 PRO|Alarm 1 PRO|Alarm 2 PRO|Warning 0 PRO|Warning 1 PRO|Warning 2 PRO|Ven Offset PRO|Art Offset PRO|Blood Pres PRO|Safety Act PRO|Debug W1 PRO|Debug W2 PRO|Debug W3 PRO|Debug W4 PRO|Debug W5 PRO|Debug W6 PRO|Debug W7 PRO|Debug W8 PRO|Debug W9 PRO|Debug W10 PRO|Hgb_VoltCH2 HDF|Hgb_ValCH2 HDF|Hgb_Volt HDF|Hgb_Val HDF|Hgb_Aut_Val HDF|Hgb_Gain HDF|Bvm_Status HDF|Bvm_Adc HDF|Bvm_Flags HDF|Bvm_Alarms HDF|Scale Weight HDF|Air Level Art PRO|Air Level Ven PRO|dP Arterial PRO|dP Venous PRO|QF Venous PRO|Phase DIA|Calib DIA|Gain DIA|Const DIA|Plasma Cond. DSC|Cond Y1 DIA|Cond Y2 DIA|Cond Y3 DIA|R HYDT DIA|KtV DSC|Num Meas DIA|Clearance DIA|Priming Vol AUX|HYD SSS AUX|SW TP 3 AUX|Cartr. subph AUX|Leak. Subph AUX|Prime subph AUX|Sterile Vol AUX|UC Aborted AUX|UC Timer AUX|RAM Free AUX|RAM Alloc AUX|CF Free AUX|Prof TWL Error AUX|Ven. Pump Flag BLO|Ven. Pump Flow BLO|Ven. Pump Set BLO|Ven. Pump Sts. BLO|Pinch Position BLO|Automatism 2 BLO|Error 3 BLO|Error 4 BLO|Dbg TMP HYD|PSel Freq HYD|Press PDrain HYD|Warning 3 PRO|Warning 4 PRO|Cond Sel. PRO|PSel Freq PRO|Alarm 3 PRO|Alarm 4 PRO|T1 AP/ABD PRO|PRSS status PRO|SN Pressure PRO|T1T group PRO|Sensors 2/2 PRO|GSS Attrib2 PRO|GSS Attrib PRO|Inf rate sp HYD|Inf ctrl bflag HYD|Total Inf Vol HYD|TMP filt val HYD|WLR actual HYD|Treat time set AUX|Tot inf vol set AUX|Tot WL set AUX|Cond D HYD|KP x 10000 PRO|Total WL PRO|Scale weight PRO|K x 10000 PRO|HD Cassette BLO|Ultra HDF Set BLO|Ctrl AV fork AUX|Prot AV fork AUX|Treat. time AUX|Norm. Tr. time AUX|Norm. Bv time AUX|Current Bv AUX|Desired Bv AUX|Current Twl AUX|Desired Twl AUX|Current Ne AUX|Desired Ne AUX|Bv/Twl error n AUX|Bv/Ne error n AUX|Start treat. Ufr AUX|Max Ufr AUX|Min Ufr AUX|Ufr step n AUX|Ufr stop AUX|Start treat. Na AUX|Max Na AUX|Min Na AUX|Na step n AUX|Na stop AUX|Flags 1 AUX|Flags 2 AUX|PA Error PRO|PB Error PRO|Auto Not FCHK HYD|Hyd SW Rel HYD|Caddy Bic HYD|Afbk Trt Time AUX|Afbk K Current AUX|T1Skip Status SER|T1Skip SFlags SER|T1Skip PFlags SER|Treatment Type SER|Conc. Type SER",
-    modes: "H|U|U|S|S|H|S|U|H|U|H|U|S|U|H|U|H|S|S|S|S|U|H|U|H|H|H|H|H|H|H|H|H|H|H|H|S|S|U|H|U|U|H|H|U|U|U|U|S|U|U|H|U|O|S|S|U|S|H|O|S|S|H|H|H|H|H|D|D|U|U|H|H|U|S|U|S|S|S|S|U|U|U|S|S|H|H|H|Y|H|H|H|H|H|H|S|S|R|R|S|S|S|S|S|S|S|S|S|H|S|U|S|U|S|S|H|H|H|H|U|S|S|S|S|S|H|H|U|U|U|U|U|U|U|U|H|U|U|H|S|S|S|S|U|H|U|L|L|L|S|H|U|U|O|H|H|H|H|U|U|S|H|H|S|U|H|H|H|U|S|U|H|H|S|U|H|U|S|S|U|U|U|S|U|S|U|U|U|U|U|U|U|U|U|S|S|U|U|U|U|S|S|U|U|U|U|U|U|U|U|U|U|H|H|S|S|O|H|S|S|S|H|H|H|T|C",
-    nums: "2|1|1|2|2|1|2|2|1|2|1|2|2|2|1|2|1|2|2|2|2|2|1|2|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|1|2|2|1|2|1|1|2|2|1|2|1|1|2|1|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|0|0|0|0|2|2|2|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|1|2|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|1|1|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|H|H|S|S|O|H|S|S|S|H|H|H|T|C".split('|').map((_,i)=>['2','1','1','2','2','1','2','2','1','2','1','2','2','2','1','2','1','2','2','2','2','2','1','2','1','2','2','2','2','2','2','2','2','2','2','2','2','2','2','1','2','2','1','2','1','1','2','2','1','2','1','1','2','1','2','2','2','2','2','1','2','2','2','2','2','2','2','2','2','2','2','2','1','1','2','2','2','2','2','2','2','1','2','2','2','2','2','2','2','2','2','2','2','2','2','1','1','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','1','1','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','0','0','0','0','2','2','2','1','1','2','2','2','2','2','2','2','2','2','2','2','2','2','1','2','2','2','2','2','2','1','2','2','2','2','2','2','2','2','2','2','2','1','1','1','1','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2','2'][i]),
-    masks: "0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x4000|0|0|0|0|0|0|0|0x0001|0x0010|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x0001|0|0|0|0|0|0|0|0|0xF000|0x0F00|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x03|0x03|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x0100|0|0|0|0|0|0|0xFFFF|0|0",
-  },
-  '860': {
-    headers: "Hyd Code HYD|Hyd Phase HYD|Hyd Num Mes HYD|Cond A HYD|PA Activ HYD|Cond B HYD|PB Freq HYD|PB Activ HYD|TP HYD|Heater Command HYD|UF Value HYD|D1c flow HYD|P1 Freq HYD|P1 Activ HYD|P2 Freq HYD|P2 Activ HYD|T1 POL leak HYD|Press In HYD|Press Out HYD|Press PFS HYD|Press PDG HYD|PC Freq HYD|PC Activ HYD|PS Freq HYD|PS Activ HYD|Valves 1 HYD|Valves 2 HYD|Sensor 1 HYD|Sensor 2 HYD|Sensor 3 HYD|Error W1 HYD|Error W2 HYD|Error W3 HYD|Error W4 HYD|Autom W1 HYD|Autom W2 HYD|WLRComp HYD|IsCompActive HYD|WLErrorHYD HYD|Total WL HYD|D2c flow HYD|PWho Freq HYD|PWho Activ HYD|TcA HYD|TcB HYD|PSel Activ HYD|Blood Code BLO|Blood Phase BLO|Blood Msg Num BLO|Art. Pump Flow BLO|Art. Pump Set BLO|Art Pump Sts. BLO|SN Avg Flow BLO|SN Stroke Vol BLO|AC Mode BLO|AC Lin. Speed BLO|AC Status BLO|Systolic Press. BLO|Diastolic Press. BLO|Heart Rate BLO|BPM Pressure BLO|BPM Error BLO|BPM Status BLO|Ven. Pressure BLO|Art. Pressure BLO|Error 1 BLO|Error 2 BLO|Automatism 1 BLO|Sensor 1 BLO|Sensor 2 BLO|Art. Clamp Sts BLO|Ven. Clamp Sts BLO|AC Int. Speed BLO|AC Pump Pos. BLO|Blood Slave Info BLO|Art Pump Flag BLO|HardKey Count. BLO|Cond P PRO|Tp PRO|D1P flow PRO|D2P flow PRO|Inf Weight Err PRO|Press In PRO|pH Value PRO|BLD Value PRO|Pat Sensor PRO|Press Ven PRO|Press Art PRO|SSS Req PRO|SSS Unsat PRO|Sensors 1/2 PRO|Alarm 0 PRO|Alarm 1 PRO|Alarm 2 PRO|Warning 0 PRO|Warning 1 PRO|Warning 2 PRO|Ven Offset PRO|Art Offset PRO|Blood Pres PRO|Safety Act PRO|Debug W1 PRO|Debug W2 PRO|Debug W3 PRO|Debug W4 PRO|Debug W5 PRO|Debug W6 PRO|Debug W7 PRO|Debug W8 PRO|Debug W9 PRO|Debug W10 PRO|Hgb_VoltCH2 HDF|Hgb_ValCH2 HDF|Hgb_Volt HDF|Hgb_Val HDF|Hgb_Aut_Val HDF|Hgb_Gain HDF|Bvm_Status HDF|Bvm_Adc HDF|Bvm_Flags HDF|Bvm_Alarms HDF|Scale Weight HDF|BloSideFillVol BLO|RUF Alarm SER|RAM Max Free Block AUX|Ultra Clamp Sts BLO|Ultra Line Pres. BLO|Air Level Art PRO|Air Level Ven PRO|dP Arterial PRO|dP Venous PRO|Phase DIA|Calib DIA|Gain DIA|Const DIA|Plasma Cond. DSC|Cond Y1 DIA|Cond Y2 DIA|Cond Y3 DIA|R HYDT DIA|KtV DSC|Num Meas DIA|Clearance DIA|Priming Vol AUX|HYD SSS AUX|Cartr. subph AUX|Leak. Subph AUX|Prime subph AUX|Sterile Vol AUX|IUF state AUX|UC Aborted AUX|UC Timer AUX|RAM Free AUX|RAM Alloc AUX|CF Free AUX|Prof TWL Error AUX|Ven. Pump Flag BLO|Ven. Pump Flow BLO|Ven. Pump Set BLO|Ven. Pump Sts. BLO|Automatism 2 BLO|Error 3 BLO|Error 4 BLO|Dbg TMP HYD|Press PDrain HYD|Warning 3 PRO|Cond Sel. PRO|PSel Freq PRO|Alarm 3 PRO|Alarm 4 PRO|T1 cut 24V PRO|T1 AP/ABD PRO|PRSS status PRO|SN Pressure PRO|T1T group PRO|Sensors 2/2 PRO|GSS Attrib PRO|Inf rate sp HYD|Inf ctrl bflag HYD|Total Inf Vol HYD|TMP filt val HYD|WLR actual HYD|Treat time set AUX|Tot inf vol set AUX|Tot WL set AUX|Cond D HYD|KP x 10000 PRO|Total WL PRO|Scale weight PRO|K x 10000 PRO|TcD HYD|HD Cassette BLO|Ultra HDF Set BLO|Prot AV fork AUX|Treat. time AUX|Current Bv AUX|Desired Bv AUX|Current Twl AUX|Desired Twl AUX|Current Ne AUX|Desired Ne AUX|Max Ufr AUX|Min Ufr AUX|Ufr step n AUX|Ufr stop AUX|Max Na AUX|Min Na AUX|Na step n AUX|Na stop AUX|PA Error PRO|PB Error PRO|Hyd SW Rel HYD|Caddy Bic HYD|T1Skip Status SER|T1Skip SFlags SER|T1Skip PFlags SER|Treatment Type SER|Conc. Type SER|Effective Time SER|Internal Parameters SER|D1CTempCo HY4|KD2CD1CtCo HY4|PA Freq HY4|PSel Freq HY4|stkD2CcmpFA HY4|stkD1CcmpFA HY4|deltaPFSexp HY4|P1OLSetPnt HY4|AptCoefP1500 HY4|AptCoefP1NeP HY4|AptCoefP2500 HY4|Debug 4EM 1 PR4|MB ErrComp PR4|WLErrorKBased PR4|MemWLErrK PR4|stkD1CcmpFA PR4|stkD2CcmpFA PR4|stkD1PcmpFA PR4|stkD2PcmpFA PR4|MaxLoad PR4|MeanLoad PR4|UF Dev Err PRO",
-    modes: "H|U|U|S|H|S|U|H|U|H|U|S|U|H|U|H|H|S|S|S|S|U|H|U|H|H|H|H|H|H|H|H|H|H|H|H|U|O|S|S|S|U|H|U|U|H|H|U|U|U|U|S|U|U|H|U|O|S|S|U|S|H|O|S|S|H|H|H|H|H|D|D|U|U|H|H|U|S|U|S|S|S|S|U|U|U|S|S|H|H|H|H|H|H|H|H|H|S|S|R|R|S|S|S|S|S|S|S|S|S|H|S|U|S|U|S|S|H|H|H|H|U|U|H|L|D|Y|S|S|S|S|H|H|U|U|U|U|U|U|U|U|H|U|U|H|S|S|S|U|U|H|U|L|L|L|S|H|U|U|O|H|H|H|U|S|H|S|U|H|H|H|H|U|S|U|H|S|U|H|U|S|S|U|U|U|S|U|S|U|U|U|U|U|U|U|S|S|H|S|H|H|H|T|C|U|H|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S",
-    nums: "2|1|1|2|1|2|2|1|2|1|2|2|2|1|2|1|1|2|2|2|2|2|1|2|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|1|2|2|1|2|1|1|2|2|1|2|1|1|2|1|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|0|0|0|0|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|1|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|1|1|1|2|2|2|2|2|2|1|1|2|2|0|0|1|1|1|2|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2",
-    masks: "0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x7FFF|0x8000|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x4000|0|0|0|0|0|0|0|0x0001|0x0010|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0xF000|0x0F00|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x0008|0x0100|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x03|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0xFFFF|0|0|0|0xFFFF|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0",
-  },
-};
-// 905 uses 860's structure with slight header differences — we include them here
-SCHEMAS['905'] = {
-  headers: "Hyd Code HYD|Hyd Phase HYD|Hyd Num Mes HYD|Cond A HYD|PA Activ HYD|Cond B HYD|PB Freq HYD|PB Activ HYD|TP HYD|Heater Command HYD|UF Value HYD|D1c flow HYD|P1 Freq HYD|P1 Activ HYD|P2 Freq HYD|P2 Activ HYD|T1 POL leak HYD|Press In HYD|Press Out HYD|Press PFS HYD|Press PDG HYD|PC Freq HYD|PC Activ HYD|PS Freq HYD|PS Activ HYD|Valves 1 HYD|Valves 2 HYD|Sensor 1 HYD|Sensor 2 HYD|Sensor 3 HYD|Error W1 HYD|Error W2 HYD|Error W3 HYD|Error W4 HYD|Autom W1 HYD|Autom W2 HYD|WLRComp HYD|IsCompActive HYD|WLErrorHYD HYD|Total WL HYD|D2c flow HYD|PWho Freq HYD|PWho Activ HYD|TcA HYD|TcB HYD|PSel Activ HYD|Blood Code BLO|Blood Phase BLO|Blood Msg Num BLO|Art. Pump Flow BLO|Art. Pump Set BLO|Art Pump Sts. BLO|SN Avg Flow BLO|SN Stroke Vol BLO|AC Mode BLO|AC Lin. Speed BLO|AC Status BLO|Systolic Press. BLO|Diastolic Press. BLO|Heart Rate BLO|BPM Pressure BLO|BPM Error BLO|BPM Status BLO|Ven. Pressure BLO|Art. Pressure BLO|Error 1 BLO|Error 2 BLO|Automatism 1 BLO|Sensor 1 BLO|Sensor 2 BLO|Art. Clamp Sts BLO|Ven. Clamp Sts BLO|AC Int. Speed BLO|AC Pump Pos. BLO|Blood Slave Info BLO|Art Pump Flag BLO|HardKey Count. BLO|Cond P PRO|Tp PRO|D1P flow PRO|D2P flow PRO|Inf Weight Err PRO|Press In PRO|pH Value PRO|BLD Value PRO|Pat Sensor PRO|Press Ven PRO|Press Art PRO|SSS Req PRO|SSS Unsat PRO|Sensors 1/2 PRO|Alarm 0 PRO|Alarm 1 PRO|Alarm 2 PRO|Warning 0 PRO|Warning 1 PRO|Warning 2 PRO|Ven Offset PRO|Art Offset PRO|Blood Pres PRO|Safety Act PRO|Debug W1 PRO|Debug W2 PRO|Debug W3 PRO|Debug W4 PRO|Debug W5 PRO|Debug W6 PRO|Debug W7 PRO|Debug W8 PRO|Debug W9 PRO|Debug W10 PRO|Hgb_VoltCH2 HDF|Hgb_ValCH2 HDF|Hgb_Volt HDF|Hgb_Val HDF|Hgb_Aut_Val HDF|Hgb_Gain HDF|Bvm_Status HDF|Bvm_Adc HDF|Bvm_Flags HDF|Bvm_Alarms HDF|Scale Weight HDF|BloSideFillVol BLO|Leak Fail Code HYD|Leak Fail Code2 HYD|Hyd Subphase AUX|Hyd Cfg ID HYD|RUF Alarm SER|RAM Max Free Block AUX|Ultra Clamp Sts BLO|Ultra Line Pres. BLO|Air Level Art PRO|Air Level Ven PRO|dP Arterial PRO|dP Venous PRO|Phase DIA|Calib DIA|Gain DIA|Const DIA|Plasma Cond. DSC|Cond Y1 DIA|Cond Y2 DIA|KtV DSC|Num Meas DIA|Clearance DIA|Priming Vol AUX|HYD SSS AUX|Sterile Vol AUX|IUF state AUX|UC Aborted AUX|UC Timer AUX|RAM Free AUX|CF Free AUX|Prof TWL Error AUX|Ven. Pump Flag BLO|Ven. Pump Flow BLO|Ven. Pump Set BLO|Ven. Pump Sts. BLO|Automatism 2 BLO|Error 3 BLO|Error 4 BLO|Dbg TMP HYD|Press PDrain HYD|Warning 3 PRO|Cond Sel. PRO|PSel Freq PRO|Alarm 3 PRO|Alarm 4 PRO|T1 cut 24V PRO|T1 AP/ABD PRO|PRSS status PRO|SN Pressure PRO|T1T group PRO|Sensors 2/2 PRO|GSS Attrib PRO|Inf rate sp HYD|Inf ctrl bflag HYD|Total Inf Vol HYD|TMP filt val HYD|WLR actual HYD|Treat time set AUX|Tot inf vol set AUX|Tot WL set AUX|Cond D HYD|KP x 10000 PRO|Total WL PRO|Scale weight PRO|K x 10000 PRO|TcD HYD|HD Cassette BLO|Ultra HDF Set BLO|Prot AV fork AUX|Treat. time AUX|Current Bv AUX|Desired Bv AUX|Current Twl AUX|Desired Twl AUX|Current Ne AUX|Desired Ne AUX|Max Ufr AUX|Min Ufr AUX|Ufr step n AUX|Ufr stop AUX|Max Na AUX|Min Na AUX|Na step n AUX|Na stop AUX|PA Error PRO|PB Error PRO|Hyd SW Rel HYD|Caddy Bic HYD|T1Skip Status SER|T1Skip SFlags SER|T1Skip PFlags SER|Treatment Type SER|Conc. Type SER|Effective Time SER|D1CTempCo HY4|KD2CD1CtCo HY4|PA Freq HY4|PSel Freq HY4|stkD2CcmpFA HY4|stkD1CcmpFA HY4|deltaPFSexp HY4|P1OLSetPnt HY4|AptCoefP1500 HY4|AptCoefP1NeP HY4|AptCoefP2500 HY4|Debug 4EM 1 PR4|MB ErrComp PR4|WLErrorKBased PR4|MemWLErrK PR4|stkD1CcmpFA PR4|stkD2CcmpFA PR4|stkD1PcmpFA PR4|stkD2PcmpFA PR4|MaxLoad PR4|MeanLoad PR4|UF Dev Err PRO|AC Theo Vol PRO|AC Real Vol PRO|UFR High IE PRO",
-  modes: "H|U|U|S|H|S|U|H|U|H|U|S|U|H|U|H|H|S|S|S|S|U|H|U|H|H|H|H|H|H|H|H|H|H|H|H|U|O|S|S|S|U|H|U|U|H|H|U|U|U|U|S|U|U|H|U|O|S|S|U|S|H|O|S|S|H|H|H|H|H|D|D|U|U|H|H|U|S|U|S|S|S|S|U|U|U|S|S|H|H|H|H|H|H|H|H|H|S|S|R|R|S|S|S|S|S|S|S|S|S|H|S|U|S|U|S|S|H|H|H|H|U|U|H|H|U|U|H|L|D|Y|S|S|S|S|H|H|U|U|U|U|U|U|H|U|U|H|U|U|H|U|L|L|S|H|U|U|O|H|H|H|U|S|H|S|U|H|H|H|H|U|S|U|H|S|U|H|U|S|S|U|U|U|S|U|S|U|U|U|U|U|U|U|S|S|U|U|U|U|U|U|U|U|U|U|U|U|S|S|H|S|H|H|H|T|C|U|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|U|U|U",
-  nums: "2|1|1|2|1|2|2|1|2|1|2|2|2|1|2|1|1|2|2|2|2|2|1|2|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|1|2|2|1|2|1|1|2|2|1|2|1|1|2|1|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|0|0|0|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|1|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|1|1|1|2|2|2|2|2|2|1|1|2|2|0|0|1|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2",
-  masks: "0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x7FFF|0x8000|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x4000|0|0|0|0|0|0|0|0x0001|0x0010|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0xF000|0x0F00|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x03|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0xFFFF|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0",
-};
-// 833 uses the same modes/masks from 860/809 by header name lookup — simplified here
-SCHEMAS['833'] = SCHEMAS['860']; // close enough for status columns
+// Schema definitions (headers / modes / numChars / masks) — copied from Ver.8 macro; 8.33 meta resolved by header name 860→809→905 like the macro
+const SCHEMAS = {"809":{"headers":"Hyd Code HYD|Hyd Phase HYD|Hyd Num Mes HYD|Cond A HYD|PA Freq HYD|PA Activ HYD|Cond B HYD|PB Freq HYD|PB Activ HYD|TP HYD|Heater Command HYD|UF Value HYD|D1c flow HYD|P1 Freq HYD|P1 Activ HYD|P2 Freq HYD|P2 Activ HYD|Press In HYD|Press Out HYD|Press PFS HYD|Press PDG HYD|PC Freq HYD|PC Activ HYD|PS Freq HYD|PS Activ HYD|Valves 1 HYD|Valves 2 HYD|Sensor 1 HYD|Sensor 2 HYD|Sensor 3 HYD|Error W1 HYD|Error W2 HYD|Error W3 HYD|Error W4 HYD|Autom W1 HYD|Autom W2 HYD|Total WL HYD|D2c flow HYD|PWho Freq HYD|PWho Activ HYD|TcA HYD|TcB HYD|PSel Activ HYD|Blood Code BLO|Blood Phase BLO|Blood Msg Num BLO|Art. Pump Flow BLO|Art. Pump Set BLO|Art Pump Sts. BLO|SN Avg Flow BLO|SN Stroke Vol BLO|AC Mode BLO|AC Lin. Speed BLO|AC Status BLO|Systolic Press. BLO|Diastolic Press. BLO|Heart Rate BLO|BPM Pressure BLO|BPM Error BLO|BPM Status BLO|Ven. Pressure BLO|Art. Pressure BLO|Error 1 BLO|Error 2 BLO|Automatism 1 BLO|Sensor 1 BLO|Sensor 2 BLO|Art. Clamp Sts BLO|Ven. Clamp Sts BLO|AC Int. Speed BLO|AC Pump Pos. BLO|Blood Slave Info BLO|Art Pump Flag BLO|HardKey Count. BLO|Cond P PRO|Tp PRO|D1P flow PRO|D2P flow PRO|Inf Weight Err PRO|Press In PRO|pH Value PRO|BLD Value PRO|Pat Sensor PRO|Press Ven PRO|Press Art PRO|SSS Req PRO|SSS Unsat PRO|Sensors 1/2 PRO|VLine Pres PRO|Alarm 0 PRO|Alarm 1 PRO|Alarm 2 PRO|Warning 0 PRO|Warning 1 PRO|Warning 2 PRO|Ven Offset PRO|Art Offset PRO|Blood Pres PRO|Safety Act PRO|Debug W1 PRO|Debug W2 PRO|Debug W3 PRO|Debug W4 PRO|Debug W5 PRO|Debug W6 PRO|Debug W7 PRO|Debug W8 PRO|Debug W9 PRO|Debug W10 PRO|Hgb_VoltCH2 HDF|Hgb_ValCH2 HDF|Hgb_Volt HDF|Hgb_Val HDF|Hgb_Aut_Val HDF|Hgb_Gain HDF|Bvm_Status HDF|Bvm_Adc HDF|Bvm_Flags HDF|Bvm_Alarms HDF|Scale Weight HDF|Air Level Art PRO|Air Level Ven PRO|dP Arterial PRO|dP Venous PRO|QF Venous PRO|Phase DIA|Calib DIA|Gain DIA|Const DIA|Plasma Cond. DSC|Cond Y1 DIA|Cond Y2 DIA|Cond Y3 DIA|R HYDT DIA|KtV DSC|Num Meas DIA|Clearance DIA|Priming Vol AUX|HYD SSS AUX|SW TP 3 AUX|Cartr. subph AUX|Leak. Subph AUX|Prime subph AUX|Sterile Vol AUX|UC Aborted AUX|UC Timer AUX|RAM Free AUX|RAM Alloc AUX|CF Free AUX|Prof TWL Error AUX|Ven. Pump Flag BLO|Ven. Pump Flow BLO|Ven. Pump Set BLO|Ven. Pump Sts. BLO|Pinch Position BLO|Automatism 2 BLO|Error 3 BLO|Error 4 BLO|Dbg TMP HYD|PSel Freq HYD|Press PDrain HYD|Warning 3 PRO|Warning 4 PRO|Cond Sel. PRO|PSel Freq PRO|Alarm 3 PRO|Alarm 4 PRO|T1 AP/ABD PRO|PRSS status PRO|SN Pressure PRO|T1T group PRO|Sensors 2/2 PRO|GSS Attrib2 PRO|GSS Attrib PRO|Inf rate sp HYD|Inf ctrl bflag HYD|Total Inf Vol HYD|TMP filt val HYD|WLR actual HYD|Treat time set AUX|Tot inf vol set AUX|Tot WL set AUX|Cond D HYD|KP x 10000 PRO|Total WL PRO|Scale weight PRO|K x 10000 PRO|HD Cassette BLO|Ultra HDF Set BLO|Ctrl AV fork AUX|Prot AV fork AUX|Treat. time AUX|Norm. Tr. time AUX|Norm. Bv time AUX|Current Bv AUX|Desired Bv AUX|Current Twl AUX|Desired Twl AUX|Current Ne AUX|Desired Ne AUX|Bv/Twl error n AUX|Bv/Ne error n AUX|Start treat. Ufr AUX|Max Ufr AUX|Min Ufr AUX|Ufr step n AUX|Ufr stop AUX|Start treat. Na AUX|Max Na AUX|Min Na AUX|Na step n AUX|Na stop AUX|Flags 1 AUX|Flags 2 AUX|PA Error PRO|PB Error PRO|Auto Not FCHK HYD|Hyd SW Rel HYD|Caddy Bic HYD|Afbk Trt Time AUX|Afbk K Current AUX|T1Skip Status SER|T1Skip SFlags SER|T1Skip PFlags SER|Treatment Type SER|Conc. Type SER","modes":"H|U|U|S|S|H|S|U|H|U|H|U|S|U|H|U|H|S|S|S|S|U|H|U|H|H|H|H|H|H|H|H|H|H|H|H|S|S|U|H|U|U|H|H|U|U|U|U|S|U|U|H|U|O|S|S|U|S|H|O|S|S|H|H|H|H|H|D|D|U|U|H|H|U|S|U|S|S|S|S|U|U|U|S|S|H|H|H|Y|H|H|H|H|H|H|S|S|R|R|S|S|S|S|S|S|S|S|S|H|S|U|S|U|S|S|H|H|H|H|U|S|S|S|S|S|H|H|U|U|U|U|U|U|U|U|H|U|U|H|S|S|S|S|U|H|U|L|L|L|S|H|U|U|O|H|H|H|H|U|U|S|H|H|S|U|H|H|H|U|S|U|H|H|S|U|H|U|S|S|U|U|U|S|U|S|U|U|U|U|U|U|U|U|U|S|S|U|U|U|U|S|S|U|U|U|U|U|U|U|U|U|U|H|H|S|S|O|H|S|S|S|H|H|H|T|C","nums":"2|1|1|2|2|1|2|2|1|2|1|2|2|2|1|2|1|2|2|2|2|2|1|2|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|1|2|2|1|2|1|1|2|2|1|2|1|1|2|1|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|0|0|0|0|2|2|2|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|1|2|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|1|1|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|0|0|0|0|1|1|1","masks":"0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x4000|0|0|0|0|0|0|0|0x0001|0x0010|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x0001|0|0|0|0|0|0|0|0|0xF000|0x0F00|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x03|0x03|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x0100|0|0|0|0|0|0|0xFFFF|0|0"},"860":{"headers":"Hyd Code HYD|Hyd Phase HYD|Hyd Num Mes HYD|Cond A HYD|PA Activ HYD|Cond B HYD|PB Freq HYD|PB Activ HYD|TP HYD|Heater Command HYD|UF Value HYD|D1c flow HYD|P1 Freq HYD|P1 Activ HYD|P2 Freq HYD|P2 Activ HYD|T1 POL leak HYD|Press In HYD|Press Out HYD|Press PFS HYD|Press PDG HYD|PC Freq HYD|PC Activ HYD|PS Freq HYD|PS Activ HYD|Valves 1 HYD|Valves 2 HYD|Sensor 1 HYD|Sensor 2 HYD|Sensor 3 HYD|Error W1 HYD|Error W2 HYD|Error W3 HYD|Error W4 HYD|Autom W1 HYD|Autom W2 HYD|WLRComp HYD|IsCompActive HYD|WLErrorHYD HYD|Total WL HYD|D2c flow HYD|PWho Freq HYD|PWho Activ HYD|TcA HYD|TcB HYD|PSel Activ HYD|Blood Code BLO|Blood Phase BLO|Blood Msg Num BLO|Art. Pump Flow BLO|Art. Pump Set BLO|Art Pump Sts. BLO|SN Avg Flow BLO|SN Stroke Vol BLO|AC Mode BLO|AC Lin. Speed BLO|AC Status BLO|Systolic Press. BLO|Diastolic Press. BLO|Heart Rate BLO|BPM Pressure BLO|BPM Error BLO|BPM Status BLO|Ven. Pressure BLO|Art. Pressure BLO|Error 1 BLO|Error 2 BLO|Automatism 1 BLO|Sensor 1 BLO|Sensor 2 BLO|Art. Clamp Sts BLO|Ven. Clamp Sts BLO|AC Int. Speed BLO|AC Pump Pos. BLO|Blood Slave Info BLO|Art Pump Flag BLO|HardKey Count. BLO|Cond P PRO|Tp PRO|D1P flow PRO|D2P flow PRO|Inf Weight Err PRO|Press In PRO|pH Value PRO|BLD Value PRO|Pat Sensor PRO|Press Ven PRO|Press Art PRO|SSS Req PRO|SSS Unsat PRO|Sensors 1/2 PRO|Alarm 0 PRO|Alarm 1 PRO|Alarm 2 PRO|Warning 0 PRO|Warning 1 PRO|Warning 2 PRO|Ven Offset PRO|Art Offset PRO|Blood Pres PRO|Safety Act PRO|Debug W1 PRO|Debug W2 PRO|Debug W3 PRO|Debug W4 PRO|Debug W5 PRO|Debug W6 PRO|Debug W7 PRO|Debug W8 PRO|Debug W9 PRO|Debug W10 PRO|Hgb_VoltCH2 HDF|Hgb_ValCH2 HDF|Hgb_Volt HDF|Hgb_Val HDF|Hgb_Aut_Val HDF|Hgb_Gain HDF|Bvm_Status HDF|Bvm_Adc HDF|Bvm_Flags HDF|Bvm_Alarms HDF|Scale Weight HDF|BloSideFillVol BLO|RUF Alarm SER|RAM Max Free Block AUX|Ultra Clamp Sts BLO|Ultra Line Pres. BLO|Air Level Art PRO|Air Level Ven PRO|dP Arterial PRO|dP Venous PRO|Phase DIA|Calib DIA|Gain DIA|Const DIA|Plasma Cond. DSC|Cond Y1 DIA|Cond Y2 DIA|Cond Y3 DIA|R HYDT DIA|KtV DSC|Num Meas DIA|Clearance DIA|Priming Vol AUX|HYD SSS AUX|Cartr. subph AUX|Leak. Subph AUX|Prime subph AUX|Sterile Vol AUX|IUF state AUX|UC Aborted AUX|UC Timer AUX|RAM Free AUX|RAM Alloc AUX|CF Free AUX|Prof TWL Error AUX|Ven. Pump Flag BLO|Ven. Pump Flow BLO|Ven. Pump Set BLO|Ven. Pump Sts. BLO|Automatism 2 BLO|Error 3 BLO|Error 4 BLO|Dbg TMP HYD|Press PDrain HYD|Warning 3 PRO|Cond Sel. PRO|PSel Freq PRO|Alarm 3 PRO|Alarm 4 PRO|T1 cut 24V PRO|T1 AP/ABD PRO|PRSS status PRO|SN Pressure PRO|T1T group PRO|Sensors 2/2 PRO|GSS Attrib PRO|Inf rate sp HYD|Inf ctrl bflag HYD|Total Inf Vol HYD|TMP filt val HYD|WLR actual HYD|Treat time set AUX|Tot inf vol set AUX|Tot WL set AUX|Cond D HYD|KP x 10000 PRO|Total WL PRO|Scale weight PRO|K x 10000 PRO|TcD HYD|HD Cassette BLO|Ultra HDF Set BLO|Prot AV fork AUX|Treat. time AUX|Current Bv AUX|Desired Bv AUX|Current Twl AUX|Desired Twl AUX|Current Ne AUX|Desired Ne AUX|Max Ufr AUX|Min Ufr AUX|Ufr step n AUX|Ufr stop AUX|Max Na AUX|Min Na AUX|Na step n AUX|Na stop AUX|PA Error PRO|PB Error PRO|Hyd SW Rel HYD|Caddy Bic HYD|T1Skip Status SER|T1Skip SFlags SER|T1Skip PFlags SER|Treatment Type SER|Conc. Type SER|Effective Time SER|Internal Parameters SER|D1CTempCo HY4|KD2CD1CtCo HY4|PA Freq HY4|PSel Freq HY4|stkD2CcmpFA HY4|stkD1CcmpFA HY4|deltaPFSexp HY4|P1OLSetPnt HY4|AptCoefP1500 HY4|AptCoefP1NeP HY4|AptCoefP2500 HY4|Debug 4EM 1 PR4|MB ErrComp PR4|WLErrorKBased PR4|MemWLErrK PR4|stkD1CcmpFA PR4|stkD2CcmpFA PR4|stkD1PcmpFA PR4|stkD2PcmpFA PR4|MaxLoad PR4|MeanLoad PR4|UF Dev Err PRO","modes":"H|U|U|S|H|S|U|H|U|H|U|S|U|H|U|H|H|S|S|S|S|U|H|U|H|H|H|H|H|H|H|H|H|H|H|H|U|O|S|S|S|U|H|U|U|H|H|U|U|U|U|S|U|U|H|U|O|S|S|U|S|H|O|S|S|H|H|H|H|H|D|D|U|U|H|H|U|S|U|S|S|S|S|U|U|U|S|S|H|H|H|H|H|H|H|H|H|S|S|R|R|S|S|S|S|S|S|S|S|S|H|S|U|S|U|S|S|H|H|H|H|U|U|H|L|D|Y|S|S|S|S|H|H|U|U|U|U|U|U|U|U|H|U|U|H|S|S|S|U|U|H|U|L|L|L|S|H|U|U|O|H|H|H|U|S|H|S|U|H|H|H|H|U|S|U|H|S|U|H|U|S|S|U|U|U|S|U|S|U|U|U|U|U|U|U|S|S|U|U|U|U|U|U|U|U|U|U|U|U|S|S|H|S|H|H|H|T|C|U|H|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S","nums":"2|1|1|2|1|2|2|1|2|1|2|2|2|1|2|1|1|2|2|2|2|2|1|2|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|1|2|2|1|2|1|1|2|2|1|2|1|1|2|1|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|0|0|0|0|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|1|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|1|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|0|0|1|1|1|2|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2","masks":"0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x7FFF|0x8000|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x4000|0|0|0|0|0|0|0|0x0001|0x0010|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0xF000|0x0F00|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x0008|0x0100|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x03|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0xFFFF|0|0|0|0xFFFF|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0"},"905":{"headers":"Hyd Code HYD|Hyd Phase HYD|Hyd Num Mes HYD|Cond A HYD|PA Activ HYD|Cond B HYD|PB Freq HYD|PB Activ HYD|TP HYD|Heater Command HYD|UF Value HYD|D1c flow HYD|P1 Freq HYD|P1 Activ HYD|P2 Freq HYD|P2 Activ HYD|T1 POL leak HYD|Press In HYD|Press Out HYD|Press PFS HYD|Press PDG HYD|PC Freq HYD|PC Activ HYD|PS Freq HYD|PS Activ HYD|Valves 1 HYD|Valves 2 HYD|Sensor 1 HYD|Sensor 2 HYD|Sensor 3 HYD|Error W1 HYD|Error W2 HYD|Error W3 HYD|Error W4 HYD|Autom W1 HYD|Autom W2 HYD|WLRComp HYD|IsCompActive HYD|WLErrorHYD HYD|Total WL HYD|D2c flow HYD|PWho Freq HYD|PWho Activ HYD|TcA HYD|TcB HYD|PSel Activ HYD|Blood Code BLO|Blood Phase BLO|Blood Msg Num BLO|Art. Pump Flow BLO|Art. Pump Set BLO|Art Pump Sts. BLO|SN Avg Flow BLO|SN Stroke Vol BLO|AC Mode BLO|AC Lin. Speed BLO|AC Status BLO|Systolic Press. BLO|Diastolic Press. BLO|Heart Rate BLO|BPM Pressure BLO|BPM Error BLO|BPM Status BLO|Ven. Pressure BLO|Art. Pressure BLO|Error 1 BLO|Error 2 BLO|Automatism 1 BLO|Sensor 1 BLO|Sensor 2 BLO|Art. Clamp Sts BLO|Ven. Clamp Sts BLO|AC Int. Speed BLO|AC Pump Pos. BLO|Blood Slave Info BLO|Art Pump Flag BLO|HardKey Count. BLO|Cond P PRO|Tp PRO|D1P flow PRO|D2P flow PRO|Inf Weight Err PRO|Press In PRO|pH Value PRO|BLD Value PRO|Pat Sensor PRO|Press Ven PRO|Press Art PRO|SSS Req PRO|SSS Unsat PRO|Sensors 1/2 PRO|Alarm 0 PRO|Alarm 1 PRO|Alarm 2 PRO|Warning 0 PRO|Warning 1 PRO|Warning 2 PRO|Ven Offset PRO|Art Offset PRO|Blood Pres PRO|Safety Act PRO|Debug W1 PRO|Debug W2 PRO|Debug W3 PRO|Debug W4 PRO|Debug W5 PRO|Debug W6 PRO|Debug W7 PRO|Debug W8 PRO|Debug W9 PRO|Debug W10 PRO|Hgb_VoltCH2 HDF|Hgb_ValCH2 HDF|Hgb_Volt HDF|Hgb_Val HDF|Hgb_Aut_Val HDF|Hgb_Gain HDF|Bvm_Status HDF|Bvm_Adc HDF|Bvm_Flags HDF|Bvm_Alarms HDF|Scale Weight HDF|BloSideFillVol BLO|Leak Fail Code HYD|Leak Fail Code2 HYD|Hyd Subphase AUX|Hyd Cfg ID HYD|RUF Alarm SER|RAM Max Free Block AUX|Ultra Clamp Sts BLO|Ultra Line Pres. BLO|Air Level Art PRO|Air Level Ven PRO|dP Arterial PRO|dP Venous PRO|Phase DIA|Calib DIA|Gain DIA|Const DIA|Plasma Cond. DSC|Cond Y1 DIA|Cond Y2 DIA|KtV DSC|Num Meas DIA|Clearance DIA|Priming Vol AUX|HYD SSS AUX|Sterile Vol AUX|IUF state AUX|UC Aborted AUX|UC Timer AUX|RAM Free AUX|CF Free AUX|Prof TWL Error AUX|Ven. Pump Flag BLO|Ven. Pump Flow BLO|Ven. Pump Set BLO|Ven. Pump Sts. BLO|Automatism 2 BLO|Error 3 BLO|Error 4 BLO|Dbg TMP HYD|Press PDrain HYD|Warning 3 PRO|Cond Sel. PRO|PSel Freq PRO|Alarm 3 PRO|Alarm 4 PRO|T1 cut 24V PRO|T1 AP/ABD PRO|PRSS status PRO|SN Pressure PRO|T1T group PRO|Sensors 2/2 PRO|GSS Attrib PRO|Inf rate sp HYD|Inf ctrl bflag HYD|Total Inf Vol HYD|TMP filt val HYD|WLR actual HYD|Treat time set AUX|Tot inf vol set AUX|Tot WL set AUX|Cond D HYD|KP x 10000 PRO|Total WL PRO|Scale weight PRO|K x 10000 PRO|TcD HYD|HD Cassette BLO|Ultra HDF Set BLO|Prot AV fork AUX|Treat. time AUX|Current Bv AUX|Desired Bv AUX|Current Twl AUX|Desired Twl AUX|Current Ne AUX|Desired Ne AUX|Max Ufr AUX|Min Ufr AUX|Ufr step n AUX|Ufr stop AUX|Max Na AUX|Min Na AUX|Na step n AUX|Na stop AUX|PA Error PRO|PB Error PRO|Hyd SW Rel HYD|Caddy Bic HYD|T1Skip Status SER|T1Skip SFlags SER|T1Skip PFlags SER|Treatment Type SER|Conc. Type SER|Effective Time SER|D1CTempCo HY4|KD2CD1CtCo HY4|PA Freq HY4|PSel Freq HY4|stkD2CcmpFA HY4|stkD1CcmpFA HY4|deltaPFSexp HY4|P1OLSetPnt HY4|AptCoefP1500 HY4|AptCoefP1NeP HY4|AptCoefP2500 HY4|Debug 4EM 1 PR4|MB ErrComp PR4|WLErrorKBased PR4|MemWLErrK PR4|stkD1CcmpFA PR4|stkD2CcmpFA PR4|stkD1PcmpFA PR4|stkD2PcmpFA PR4|MaxLoad PR4|MeanLoad PR4|UF Dev Err PRO|AC Theo Vol PRO|AC Real Vol PRO|UFR High IE PRO","modes":"H|U|U|S|H|S|U|H|U|H|U|S|U|H|U|H|H|S|S|S|S|U|H|U|H|H|H|H|H|H|H|H|H|H|H|H|U|O|S|S|S|U|H|U|U|H|H|U|U|U|U|S|U|U|H|U|O|S|S|U|S|H|O|S|S|H|H|H|H|H|D|D|U|U|H|H|U|S|U|S|S|S|S|U|U|U|S|S|H|H|H|H|H|H|H|H|H|S|S|R|R|S|S|S|S|S|S|S|S|S|H|S|U|S|U|S|S|H|H|H|H|U|U|H|H|U|U|H|L|D|Y|S|S|S|S|H|H|U|U|U|U|U|U|H|U|U|H|U|U|H|U|L|L|S|H|U|U|O|H|H|H|U|S|H|S|U|H|H|H|H|U|S|U|H|S|U|H|U|S|S|U|U|U|S|U|S|U|U|U|U|U|U|U|S|S|U|U|U|U|U|U|U|U|U|U|U|U|S|S|H|S|H|H|H|T|C|U|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|U|U|U","nums":"2|1|1|2|1|2|2|1|2|1|2|2|2|1|2|1|1|2|2|2|2|2|1|2|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|1|2|2|1|2|1|1|2|2|1|2|1|1|2|1|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|0|0|0|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|1|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|1|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|0|0|1|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2","masks":"0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x7FFF|0x8000|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x4000|0|0|0|0|0|0|0|0x0001|0x0010|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0xF000|0x0F00|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x0008|0x0100|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x03|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0xFFFF|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0"},"833":{"headers":"Hyd Code HYD|Hyd Phase HYD|Hyd Num Mes HYD|Cond A HYD|PA Activ HYD|Cond B HYD|PB Freq HYD|PB Activ HYD|TP HYD|Heater Command HYD|UF Value HYD|D1c flow HYD|P1 Freq HYD|P1 Activ HYD|P2 Freq HYD|P2 Activ HYD|T1 POL leak HYD|Press In HYD|Press Out HYD|Press PFS HYD|Press PDG HYD|PC Freq HYD|PC Activ HYD|PS Freq HYD|PS Activ HYD|Valves 1 HYD|Valves 2 HYD|Sensor 1 HYD|Sensor 2 HYD|Sensor 3 HYD|Error W1 HYD|Error W2 HYD|Error W3 HYD|Error W4 HYD|Autom W1 HYD|Autom W2 HYD|Total WL HYD|D2c flow HYD|PWho Freq HYD|PWho Activ HYD|TcA HYD|TcB HYD|PSel Activ HYD|Blood Code BLO|Blood Phase BLO|Blood Msg Num BLO|Art. Pump Flow BLO|Art. Pump Set BLO|Art Pump Sts. BLO|SN Avg Flow BLO|SN Stroke Vol BLO|AC Mode BLO|AC Lin. Speed BLO|AC Status BLO|Systolic Press. BLO|Diastolic Press. BLO|Heart Rate BLO|BPM Pressure BLO|BPM Error BLO|BPM Status BLO|Ven. Pressure BLO|Art. Pressure BLO|Error 1 BLO|Error 2 BLO|Automatism 1 BLO|Sensor 1 BLO|Sensor 2 BLO|Art. Clamp Sts BLO|Ven. Clamp Sts BLO|AC Int. Speed BLO|AC Pump Pos. BLO|Blood Slave Info BLO|Art Pump Flag BLO|HardKey Count. BLO|Cond P PRO|Tp PRO|D1P flow PRO|D2P flow PRO|Inf Weight Err PRO|Press In PRO|pH Value PRO|BLD Value PRO|Pat Sensor PRO|Press Ven PRO|Press Art PRO|SSS Req PRO|SSS Unsat PRO|Sensors 1/2 PRO|VLine Pres PRO|Alarm 0 PRO|Alarm 1 PRO|Alarm 2 PRO|Warning 0 PRO|Warning 1 PRO|Warning 2 PRO|Ven Offset PRO|Art Offset PRO|Blood Pres PRO|Safety Act PRO|Debug W1 PRO|Debug W2 PRO|Debug W3 PRO|Debug W4 PRO|Debug W5 PRO|Debug W6 PRO|Debug W7 PRO|Debug W8 PRO|Debug W9 PRO|Debug W10 PRO|Hgb_VoltCH2 HDF|Hgb_ValCH2 HDF|Hgb_Volt HDF|Hgb_Val HDF|Hgb_Aut_Val HDF|Hgb_Gain HDF|Bvm_Status HDF|Bvm_Adc HDF|Bvm_Flags HDF|Bvm_Alarms HDF|Scale Weight HDF|Ultra Clamp Sts BLO|Ultra Line Pres. BLO|Air Level Art PRO|Air Level Ven PRO|dP Arterial PRO|dP Venous PRO|Phase DIA|Calib DIA|Gain DIA|Const DIA|Plasma Cond. DSC|Cond Y1 DIA|Cond Y2 DIA|Cond Y3 DIA|R HYDT DIA|KtV DSC|Num Meas DIA|Clearance DIA|HYD SSS AUX|Cartr. subph AUX|Leak. Subph AUX|Prime subph AUX|Sterile Vol AUX|IUF state AUX|UC Aborted AUX|UC Timer AUX|RAM Free AUX|RAM Alloc AUX|CF Free AUX|Prof TWL Error AUX|Ven. Pump Flag BLO|Ven. Pump Flow BLO|Ven. Pump Set BLO|Ven. Pump Sts. BLO|Automatism 2 BLO|Error 3 BLO|Error 4 BLO|Dbg TMP HYD|Press PDrain HYD|Warning 3 PRO|Warning 4 PRO|Cond Sel. PRO|PSel Freq PRO|Alarm 3 PRO|Alarm 4 PRO|T1 cut 24V PRO|T1 AP/ABD PRO|PRSS status PRO|SN Pressure PRO|T1T group PRO|Sensors 2/2 PRO|GSS Attrib2 PRO|GSS Attrib PRO|Inf rate sp HYD|Inf ctrl bflag HYD|Total Inf Vol HYD|TMP filt val HYD|WLR actual HYD|Treat time set AUX|Tot inf vol set AUX|Tot WL set AUX|Cond D HYD|KP x 10000 PRO|Total WL PRO|Scale weight PRO|K x 10000 PRO|TcD HYD|HD Cassette BLO|Ultra HDF Set BLO|Prot AV fork AUX|Treat. time AUX|Norm. Tr. time AUX|Current Bv AUX|Desired Bv AUX|Current Twl AUX|Desired Twl AUX|Current Ne AUX|Desired Ne AUX|Start treat. Ufr AUX|Max Ufr AUX|Min Ufr AUX|Ufr step n AUX|Ufr stop AUX|Max Na AUX|Min Na AUX|Na step n AUX|Na stop AUX|PA Error PRO|PB Error PRO|Auto Not FCHK HYD|Hyd SW Rel HYD|Caddy Bic HYD|T1Skip Status SER|T1Skip SFlags SER|T1Skip PFlags SER|Treatment Type SER|Conc. Type SER|Effective Time SER|Internal Parameters SER|D1CTempCo HY4|KD2CD1CtCo HY4|PA Freq HY4|PSel Freq HY4|stkD2CcmpFA HY4|stkD1CcmpFA HY4|deltaPFSexp HY4|P1OLSetPnt HY4|AptCoefP1500 HY4|AptCoefP1NeP HY4|AptCoefP2500 HY4|Debug 4EM 1 PR4|MB ErrComp PR4|WLErrorKBased PR4|MemWLErrK PR4|stkD1CcmpFA PR4|stkD2CcmpFA PR4|stkD1PcmpFA PR4|stkD2PcmpFA PR4|MaxLoad PR4|MeanLoad PR4","modes":"H|U|U|S|H|S|U|H|U|H|U|S|U|H|U|H|H|S|S|S|S|U|H|U|H|H|H|H|H|H|H|H|H|H|H|H|S|S|U|H|U|U|H|H|U|U|U|U|S|U|U|H|U|O|S|S|U|S|H|O|S|S|H|H|H|H|H|D|D|U|U|H|H|U|S|U|S|S|S|S|U|U|U|S|S|H|H|H|Y|H|H|H|H|H|H|S|S|R|R|S|S|S|S|S|S|S|S|S|H|S|U|S|U|S|S|H|H|H|H|U|D|Y|S|S|S|S|H|H|U|U|U|U|U|U|U|U|H|U|H|S|S|S|U|U|H|U|L|L|L|S|H|U|U|O|H|H|H|U|S|H|H|S|U|H|H|H|H|U|S|U|H|H|S|U|H|U|S|S|U|U|U|S|U|S|U|U|U|U|U|U|U|U|S|S|U|U|U|U|U|U|U|U|U|U|U|U|U|S|S|O|H|S|H|H|H|T|C|U|H|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S|S","nums":"2|1|1|2|1|2|2|1|2|1|2|2|2|1|2|1|1|2|2|2|2|2|1|2|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|1|2|2|1|2|1|1|2|2|1|2|1|1|2|1|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|0|0|0|0|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|2|1|2|2|2|2|2|2|1|2|2|2|2|2|2|2|2|2|2|2|2|1|1|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|1|1|2|2|2|0|0|1|1|1|2|1|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2|2","masks":"0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x4000|0|0|0|0|0|0|0|0x0001|0x0010|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x0001|0|0|0|0|0|0|0|0|0xF000|0x0F00|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x0008|0x0100|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x03|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0x0100|0|0|0|0|0xFFFF|0|0|0|0xFFFF|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0|0"}};
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Binary parsing helpers
@@ -860,9 +692,9 @@ function resolveFormat(fileSize) {
 }
 
 function formatTs(ts) {
-  const d = new Date(ts * 1000);
+  const d = new Date(ts * 1000);   // BBOX time is machine local time — show as is (UTC getters), like the macro
   const pad = n => String(n).padStart(2,'0');
-  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`;
 }
 
 function getTypeName(code) {
@@ -904,7 +736,12 @@ function escapeCsv(s) {
 }
 
 // Automatic event names
-const AUTO_EVENTS = {2:'EVENT_START_SETUP',4:'EVENT_START_PROCDIA',5:'EVENT_STOP_PROCDIA',6:'EVENT_START_CHEMICAL',8:'EVENT_STOP_CHEMICAL',9:'EVENT_START_HEAT',10:'EVENT_STOP_HEAT',15:'EVENT_START_RINSE',16:'EVENT_STOP_RINSE',21:'EVENT_START_IDLE',22:'EVENT_START_PATCONNECTION',23:'EVENT_START_TREATMENT',24:'EVENT_START_RESTITUTION',26:'EVENT_START_EMPTING',27:'EVENT_START_FILTERCHANGE',28:'EVENT_START_PAUSE_THERAPY',29:'EVENT_STOP_PAUSE_THERAPY',30:'EVENT_BLOOD_DETECTION',31:'EVENT_START_BYPASS',32:'EVENT_STOP_BYPASS',35:'EVENT_START_UFMIN',36:'EVENT_STOP_UFMIN',37:'EVENT_START_TEMPOD',38:'EVENT_STOP_TEMPOD',39:'EVENT_BPM_NEWMEASURE',47:'EVENT_PATIENT_LOGIN',49:'EVENT_STARTUP',54:'EVENT_MACHINE_FOX',56:'EVENT_BBOX_SYNC',57:'EVENT_START_TXRECORD_4',60:'EVENT_POWERFAILURE_BEGIN',62:'EVENT_EMERGENCYRESTART_PROCDIA',63:'EVENT_HYDR_PHASE_CHANGE',64:'EVENT_POST_TX',65:'EVENT_POWER_FAILURE_ON',69:'EVENT_START_CART_C',70:'EVENT_STOP_CART_C',73:'EVENT_START_PROCDIA_PAR_OK',79:'EVENT_START_CHEM_ULTRA_PERACETIC',80:'EVENT_STOP_CHEM_ULTRA_PERACETIC'};
+const AUTO_EVENTS = {"2":"EVENT_START_SETUP","4":"EVENT_START_PROCDIA","5":"EVENT_STOP_PROCDIA","6":"EVENT_START_CHEMICAL","8":"EVENT_STOP_CHEMICAL","9":"EVENT_START_HEAT","10":"EVENT_STOP_HEAT","15":"EVENT_START_RINSE","16":"EVENT_STOP_RINSE","21":"EVENT_START_IDLE","22":"EVENT_START_PATCONNECTION","23":"EVENT_START_TREATMENT","24":"EVENT_START_RESTITUTION","26":"EVENT_START_EMPTING","27":"EVENT_START_FILTERCHANGE","28":"EVENT_START_PAUSE_THERAPY","29":"EVENT_STOP_PAUSE_THERAPY","30":"EVENT_BLOOD_DETECTION","31":"EVENT_START_BYPASS","32":"EVENT_STOP_BYPASS","35":"EVENT_START_UFMIN","36":"EVENT_STOP_UFMIN","37":"EVENT_START_TEMPOD","38":"EVENT_STOP_TEMPOD","39":"EVENT_BPM_NEWMEASURE","47":"EVENT_PATIENT_LOGIN","49":"EVENT_STARTUP","54":"EVENT_MACHINE_FOX","56":"EVENT_BBOX_SYNC","57":"EVENT_START_TXRECORD_4","60":"EVENT_POWERFAILURE_BEGIN","62":"EVENT_EMERGENCYRESTART_PROCDIA","63":"EVENT_HYDR_PHASE_CHANGE","64":"EVENT_POST_TX","65":"EVENT_POWER_FAILURE_ON","69":"EVENT_START_CART_C","70":"EVENT_STOP_CART_C","73":"EVENT_START_PROCDIA_PAR_OK","79":"EVENT_START_CHEM_ULTRA_PERACETIC","80":"EVENT_STOP_CHEM_ULTRA_PERACETIC"};
+const SET_CNF_NAMES = {"1":"TEMPO_D","2":"PERD_TOT","3":"PESO_H","4":"CONDA","5":"CONDB_84","6":"PRT_SANG","7":"SYSDB_VALUE_TEMPERATURE","8":"FLUSSO_D","9":"SYSDB_VALUE_ANTICOAG_RATE","10":"SYSDB_VALUE_RINSE_TIME","11":"SYSDB_VALUE_DISINF_TIME","18":"PRE_VEN","19":"PRE_ART","27":"SYSDB_TIME_ANTICOAG_PRE_STOP","33":"SYSDB_VALUE_PRIME_UFR","43":"SYSDB_ONOFF_PH_MONITOR","45":"SYSDB_VALUE_DWELL_TIME","49":"AUTOHEP","53":"SYSDB_VALUE_ANTICOAG_INIT_BOLUS","70":"SYSDB_VALUE_PRIME_1_VOL","77":"SAMP_INT","81":"SYSDB_VALUE_CHEM_RINSE_TIME","115":"BPMPERSO","132":"BVM_PATI","145":"BVM_THRES","146":"SYSDB_BVT_PATI","147":"SYSDB_BVT_BVRATIO","151":"SYSDB_BVT_UFRATIO","152":"SYSDB_BVT_UFMAX","156":"DIAS_PATI","192":"SYSDB_BVT_FINALBV","210":"PROCESS_1","213":"TIME_PROC1","216":"AUTO_START","260":"SYSDB_VALUE_PRIME_PSPEED","293":"PRIME_TIME","365":"SYSDB_VALUE_ART_TOPRANGE","366":"SYSDB_VALUE_ART_DWNRANGE","371":"SYSDB_DUMMY_STATUSBAR","406":"SYSDB_VALUE_CONC_SET_NA","431":"SYSDB_VALUE_CONC_SET_AB84","447":"SYSDB_VALUE_CONC_SET_BBC","448":"SYSDB_VALUE_CONC_SET_SBS","449":"SYSDB_VALUE_CONC_SET_SCS","482":"SYSDB_LIST_TREATMENT_CONTROL_MODE","493":"SYSDB_LIST_DISTRIB_FORMULA","494":"SYSDB_VALUE_DISTRIB_VOL","495":"SYSDB_VALUE_PATIENT_HEIGHT","496":"SYSDB_VALUE_PATIENT_DRY_WEIGHT","497":"SYSDB_LIST_PATIENT_GENDER","498":"SYSDB_VALUE_PATIENT_AGE","527":"SYSDB_ONOFF_TX_TYPE_UNCHANGEABLE","530":"SYSDB_ONOFF_ISOLATEDUF_PATI","531":"SYSDB_VALUE_ISOLATEDUF_VOLUME","532":"SYSDB_VALUE_ISOLATEDUF_TIME","533":"SYSDB_VALUE_ISOLATEDUF_WLR","536":"SYSDB_LIST_ADR_PROCESS","544":"SYSDB_VALUE_CHART_STATUS","598":"SYSDB_VALUE_CONDA_LOW_CONS","599":"SYSDB_VALUE_CONDB_LOW_CONS","607":"SYSDB_VALUE_CONC_SET_SFB","608":"SYSDB_VALUE_CONC_SET_SFBK","619":"SYSDB_AFBK_SCALE_STATUS","639":"SYSDB_VALUE_CONC_SET_HCS","644":"SYSDB_LIST_IUF_STATE","647":"SYSDB_VALUE_HEAT_DRAIN_SKIP","648":"SYSDB_VALUE_EOT_REMAINING_TIME","651":"SYSDB_PRIMING_TYPE_ULTRA","724":"SYSDB_VALUE_ART_LEVEL","728":"SYSDB_VALUE_ALARM_201_CONFIRMED","732":"SYSDB_VALUE_PWRICONMGR_RETURN_STATE","733":"SYSDB_VALUE_PWRICONMGR_FSM_STATE","734":"SYSDB_VALUE_PWRICONMGR_ICON","736":"SYSDB_LIST_ULTRA_ADR"};
+const HARD_KEYS = {"43":"Blood Pump key","45":"Mute key","109":"Blood Pump Speed Plus key","111":"Blood Pump Speed Minus key","119":"119"};
+const OP_SUBTYPES = {"98":"Button","107":"Keyboard hard key","114":"Radio button","6":"6"};
+// Ver.8 'Key commands' sheet: [screen, BBOX command, machine button]
+const KEY_COMMANDS = [["Set up","THomeBarBtn1","BPM"],["","TRxParamBtn0","Treatment time"],["","AlarmNotifWinBtnCon","Message confirm"],["Set up","THomeBarBtn2","Special procedures"],["","TRxParamBtn1","UF Volume"],["","TConfirmBookedHdPri","Primeingcomplete confirm"],["Set up","THomeBarBtn4","Auto Prime"],["","TRxParamBtn2","Temperature"],["","TKeypadLossBtn3","UF set - 3.1 Kg"],["Set up","THomeBarBtn5","Disinfect / Rinse"],["","TRxParamBtn3","DFR"],["Set up","THomeBarBtn6","Sampling"],["","TRxParamBtn4","Sodium"],["Priming complete","THomeBarBtn1","BPM"],["","TRxParamBtn5","Bicarbonate"],["","TKeypadLossBtnConfi","UF Volume confirm"],["Priming complete","THomeBarBtn2","Special procedures"],["","TRxFnBtn0","Auto BPM"],["","TConfirmExitLowCons","Exit Low consumption mode"],["Priming complete","THomeBarBtn3","Extra Prime"],["","TRxFnBtn1","Heparin Auto Start"],["","TKeypadTreatBtnConf","Treatment time confirm"],["Priming complete","THomeBarBtn4","Connect Patient"],["","TRxFnBtn2","Hemocontrol"],["","TAnticoagSetPanelLi","Heparin dose rate set"],["Priming complete","THomeBarBtn5","Disinfect / Rinse"],["","TRxFnBtn3","Hemoscan"],["","TAnticoagSetBtnActi","Heparin activation"],["Eco mode","THomeBarBtn1","BPM"],["","TRxFnBtn4","Ultra Control"],["","TConfirmAnticoagAct","Heparin activation confirm"],["Eco mode","THomeBarBtn2","Special procedures"],["","Tframe_patient_btn","Navipad_Prescription"],["Eco mode","THomeBarBtn4","End Low consumption"],["","Tframe_fluid_btn","Navipad_fluid"],["Eco mode","THomeBarBtn5","Disinfect / Rinse"],["","Tframe_blood_btn","Navipad_blood"],["Patient connect","THomeBarBtn1","BPM"],["","Tframe_report_btn","Navipad_report"],["Patient connect","THomeBarBtn2","Special procedures"],["","Tframe_home_btn","Navipad_center dialyzer"],["Patient connect","THomeBarBtn3","Close A/V limit"],["Patient connect","THomeBarBtn4","Start treatment"],["Treatment","THomeBarBtn1","BPM"],["Treatment","THomeBarBtn2","Special procedures"],["Treatment","THomeBarBtn3","Expand A/V limit"],["Treatment","THomeBarBtn4","Stop treatment"],["Treatment","THomeBarBtn5","Dialysys fluid"],["Treatment","THomeBarBtn6","UF"],["Treatment","THomeBarBtn7","Substitution Fluid"],["Stop treatment","THomeBarBtn1","BPM"],["Stop treatment","THomeBarBtn2","Special procedures"],["Stop treatment","THomeBarBtn3","Continue Treatment"],["Stop treatment","THomeBarBtn4","Rinseback"],["Stop treatment","THomeBarBtn5","Disconnect patient"],["After rinseback","THomeBarBtn1","BPM"],["After rinseback","THomeBarBtn2","Special procedures"],["After rinseback","THomeBarBtn3","Extra rinseback"],["After rinseback","THomeBarBtn4","Disconnect patient"],["Disconnect patient","THomeBarBtn1","BPM"],["Disconnect patient","THomeBarBtn2","Unload cassette"],["Disconnect patient","THomeBarBtn4","Disinfect / Rinse"]];
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Parse a single .dat file → { fileName, version, schema, startTime, records, alarms }
@@ -973,9 +810,21 @@ function parseDat(buffer, fileName) {
       description = AUTO_EVENTS[ec] || 'UNKNOWN_EVENT';
       row[3] = 'Event'; row[4] = description;
     } else if (typeCode === 2) { // PARAMETER
-      row[3] = 'Parameter'; row[4] = ''; row[5] = 'New value';
+      row[3] = 'Parameter'; row[4] = SET_CNF_NAMES[code12 & 0xFFFF] || 'UNKNOWN_PARAM'; row[5] = 'New value';
       row[6] = String(int32LE(view, pos + 16));
-      description = `Parameter change: ${row[6]}`;
+      description = `${row[4]} = ${row[6]}`;
+    } else if (typeCode === 1) { // OPERATOR_ACT
+      const sub = code12 & 0xFFFF;
+      row[3] = 'Code'; row[4] = OP_SUBTYPES[sub] || String(sub); row[5] = 'Key Pressed';
+      if (sub === 107) row[6] = HARD_KEYS[uint16LE(view, pos + 36)] || 'Unknown Key';
+      else { let t = ''; for (let k = 16; k < 96 && k < fmt.record; k++) { const c = view.getUint8(pos + k); if (c < 32 || c > 126) break; t += String.fromCharCode(c); } row[6] = t; }
+      row[7] = 'Status'; row[8] = 'IN';
+      description = `${row[4]}: ${row[6]}`;
+    } else if (typeCode === 6) { // DIAGNOSTIC_QUEUE
+      row[3] = 'QueueID'; row[4] = String(code12); row[5] = 'QueuedMsgs'; row[6] = String(code16);
+      row[7] = 'Context'; row[8] = String(uint32LE(view, pos + 20)); row[9] = 'ErrCode'; row[10] = String(uint32LE(view, pos + 36));
+    } else if (typeCode === 7) { // DIAGNOSTIC_TASK
+      row[3] = 'TaskID'; row[4] = String(code12); row[5] = 'Loop Average Time'; row[6] = String(uint32LE(view, pos + 28));
     }
 
     // Status columns (at byte offset 40, 2 bytes each)
@@ -991,7 +840,7 @@ function parseDat(buffer, fileName) {
     }
 
     records.push({
-      recNo, ts, timeStr, typeCode, typeName, techCode, description,
+      recNo, ts, timeStr, typeCode, typeName, techCode, description, recIdx: i,
       row: [...row, ...statusVals, ''],
     });
   }
@@ -1035,39 +884,32 @@ function downloadCsv(csvText, name) {
 // ─────────────────────────────────────────────────────────────────────────────
 let allFiles = [];   // array of parsed file objects
 let allRows = [];    // flat array of display rows
-let activeCat = null; // active triage category id
 
 function resetAll() {
   allFiles = [];
   allRows = [];
+  AZ.file = null; AZ.cat = null;
   document.getElementById('summary').style.display = 'none';
   document.getElementById('dropzone').style.display = 'block';
+  document.getElementById('dz-folder').style.display = '';
   DZ.reset();
   document.getElementById('progress-wrap').style.display = 'none';
   document.getElementById('filter-file').innerHTML = '<option value="">All files</option>';
   document.getElementById('table-body').innerHTML = '';
-  document.getElementById('file-list').innerHTML = '';
   document.getElementById('macro-body').innerHTML = '';
   document.getElementById('macro-empty').style.display = 'none';
-  document.getElementById('triage-body').innerHTML = '';
-  document.getElementById('triage-hint').style.display = 'flex';
-  document.getElementById('triage-table-wrap').style.display = 'none';
-  document.getElementById('triage-stat').style.display = 'none';
-  document.getElementById('triage-reset-btn').style.display = 'none';
-  activeCat = null;
+  document.getElementById('az-body').innerHTML = '';
   document.getElementById('search').value = '';
   document.getElementById('filter-type').value = '';
+  showTab('alarms');
 }
 
 function showTab(name) {
-  document.getElementById('tab-alarms').style.display  = name==='alarms'  ? 'block' : 'none';
-  document.getElementById('tab-files').style.display   = name==='files'   ? 'block' : 'none';
-  document.getElementById('tab-macro').style.display   = name==='macro'   ? 'block' : 'none';
-  document.getElementById('tab-triage').style.display  = name==='triage'  ? 'block' : 'none';
-  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active',
-    (i===0&&name==='alarms')||(i===1&&name==='files')||(i===2&&name==='macro')||(i===3&&name==='triage')));
-  if (name === 'macro')  renderMacro('desc');
-  if (name === 'triage') initCatPanel();
+  const names = ['alarms', 'macro', 'analyze'];
+  for (const n of names) document.getElementById('tab-' + n).style.display = n === name ? 'block' : 'none';
+  document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', names[i] === name));
+  if (name === 'macro')   renderMacro();
+  if (name === 'analyze') { renderAnalyze(); renderKeys(); }
 }
 
 function setProgress(pct, label) {
@@ -1108,6 +950,7 @@ async function processFiles(files) {
   const alarmCount = allRows.filter(r => r.typeCode === 0).length;
   await DZ.finish(alarmCount);
   document.getElementById('dropzone').style.display = 'none';
+  document.getElementById('dz-folder').style.display = 'none';
 
   renderAll();
 }
@@ -1115,11 +958,11 @@ async function processFiles(files) {
 function renderAll() {
   renderStats();
   renderFileFilter();
-  renderFileList();
   renderTable(allRows);
   document.getElementById('summary').style.display = 'block';
   // Refresh macro tab if it's the active tab
   if (document.getElementById('tab-macro').style.display === 'block') renderMacro();
+  if (document.getElementById('tab-analyze').style.display === 'block') renderAnalyze();
 }
 
 function renderStats() {
@@ -1144,39 +987,6 @@ function renderFileFilter() {
     opt.value = f.fileName;
     opt.textContent = f.fileName;
     sel.appendChild(opt);
-  }
-}
-
-function renderFileList() {
-  const el = document.getElementById('file-list');
-  el.innerHTML = '';
-  for (const f of allFiles) {
-    const alarmCount = (f.alarms || []).length;
-    const hasError = !!f.error;
-    const csvName = f.fileName.replace(/\.dat$/i, '_1.csv');
-    el.innerHTML += `
-      <div class="file-item">
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-          <rect x="2" y="2" width="22" height="28" rx="3" fill="#f3e8f2" stroke="#72256B" stroke-width="1.5"/>
-          <path d="M24 2v7h6" stroke="#72256B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M24 2l6 7" stroke="#72256B" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-        <div style="flex:1">
-          <div class="fi-name">${f.fileName}</div>
-          <div class="fi-meta">
-            ${f.error ? `<span style="color:var(--danger)">${f.error}</span>` :
-              `Ver. ${f.version} &nbsp;·&nbsp; ${(f.recordCount||0).toLocaleString()} records &nbsp;·&nbsp; Start: ${f.startTime}`}
-          </div>
-        </div>
-        ${!hasError ? `
-          <span class="${alarmCount ? 'fi-alarm' : 'fi-ok'}">${alarmCount} alarm${alarmCount!==1?'s':''}</span>
-          <span class="badge badge-ver">${f.version}</span>
-          <button class="csv-btn" onclick="downloadFileCsv('${f.fileName}')">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v7M3 6l3 3 3-3M1 10h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            CSV
-          </button>
-        ` : ''}
-      </div>`;
   }
 }
 
@@ -1335,7 +1145,7 @@ function renderMacro(dir) {
     for (const rec of (f.records || [])) {
       if (rec.typeCode === 0 && rec.techCode && !seen.has(rec.techCode)) {
         seen.add(rec.techCode);
-        uniqueAlarms.push({ code: rec.techCode, desc: rec.description || 'Unknown Error' });
+        uniqueAlarms.push({ code: rec.techCode, desc: getAlarmListMsg(rec.techCode) });
       }
     }
 
@@ -1366,232 +1176,318 @@ function renderMacro(dir) {
          </button>`
       : `<span style="color:#c0392b;font-size:11px;">ERR</span>`;
 
+    const azBtn = !hasError ? `<br><button class="mc-az" onclick="openAnalyze('${f.fileName.replace(/'/g, "\\'")}')">Analyze ›</button>` : '';
     const rowBg = hasError ? '#fff5f5' : (uniqueAlarms.length > 0 ? '#fdf5fc' : '');
 
     return `<tr style="background:${rowBg};border-bottom:1px solid #eef1f7;vertical-align:top;">
       <td style="padding:12px 14px;white-space:nowrap;font-size:12px;">${timeDisplay}${versionBadge}</td>
       <td style="padding:12px 14px;font-family:monospace;font-size:11px;color:#6b7a99;word-break:break-all;">${f.fileName}${hasError ? `<br><span style="color:#c0392b;font-size:10px;">${f.error}</span>` : ''}</td>
       <td style="padding:12px 14px;">${alarmHtml}</td>
-      <td style="padding:12px 14px;text-align:center;">${csvBtn}</td>
+      <td style="padding:12px 14px;text-align:center;">${csvBtn}${azBtn}</td>
     </tr>`;
   }).join('');
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// TRIAGE TAB: Alarm Category Diagnostic Prioritization
-// Mirrors the Excel macro's category-button → indexed-data triage view.
-// Select a category → matching alarm records surface to top with index badges.
+// ANALYZE TAB — Ver.8 macro "Artis/Evosys Black Box Analyzer" (2027-01-01 후속252)
+// Same rules as BBOX.frm: each button moves its parameter columns next to
+// Hyd Phase, colours them, marks ALARM rows (key codes strong yellow, other
+// alarms light yellow) and applies the macro's threshold rules.
 // ─────────────────────────────────────────────────────────────────────────────
-
-const ALARM_CATEGORIES = [
-  {
-    id: 'blood_circuit',
-    label: 'Blood Circuit',
-    labelKo: '혈액 회로',
-    color: '#72256B', text: '#fff',
-    codes: [4,6,7,8,10,11,12,13,148,149,153,154,155,157,158,159,
-            204,205,295,305,306,359,362,363,364,382,384,457,459,
-            509,521,524,595,642,643,670,671]
-  },
-  {
-    id: 'air_detection',
-    label: 'Air Detection',
-    labelKo: '공기 감지',
-    color: '#e67e22', text: '#fff',
-    codes: [4,33,35,385,466,493,583,584,591]
-  },
-  {
-    id: 'pressure',
-    label: 'Pressure Alarms',
-    labelKo: '압력 알람',
-    color: '#105742', text: '#fff',
-    codes: [11,68,87,88,94,95,114,115,138,142,146,153,154,155,
-            305,319,452,453,457,459,522,525,527,540,567,589,631]
-  },
-  {
-    id: 'uf',
-    label: 'UF / Fluid Removal',
-    labelKo: '한외여과 / 수분 제거',
-    color: '#6CA07A', text: '#fff',
-    codes: [53,60,92,138,145,379,402,443,479,505,526,527,545,546,
-            552,553,570,571,581,630,638]
-  },
-  {
-    id: 'temperature',
-    label: 'Temperature',
-    labelKo: '온도',
-    color: '#c0392b', text: '#fff',
-    codes: [59,81,90,134,377,444,460,461,538]
-  },
-  {
-    id: 'conductivity',
-    label: 'Conductivity / Conc.',
-    labelKo: '전도도 / 농축액',
-    color: '#2471A3', text: '#fff',
-    codes: [1,2,18,21,22,23,40,62,368,369,370,375,401,462,463,
-            464,465,496,590,596,600,601,602,603,610,611,629]
-  },
-  {
-    id: 'pumps',
-    label: 'Pumps & Flow',
-    labelKo: '펌프 및 유량',
-    color: '#1a5276', text: '#fff',
-    codes: [30,31,44,84,100,104,106,108,110,111,131,300,301,373,
-            412,413,484,486,506,535,632,633,634,660,663,664]
-  },
-  {
-    id: 'heparin',
-    label: 'Heparin',
-    labelKo: '헤파린',
-    color: '#7D3C98', text: '#fff',
-    codes: [55,58,69,71,573]
-  },
-  {
-    id: 'blood_leak',
-    label: 'Blood Leak',
-    labelKo: '혈액 누출',
-    color: '#922B21', text: '#fff',
-    codes: [28,167,170,434]
-  },
-  {
-    id: 'bpm',
-    label: 'BPM',
-    labelKo: '혈압 모니터링',
-    color: '#1A5276', text: '#fff',
-    codes: [30,31,46,66,132]
-  },
-  {
-    id: 'system',
-    label: 'System / Hardware',
-    labelKo: '시스템 / 하드웨어',
-    color: '#566573', text: '#fff',
-    codes: [43,48,49,64,120,173,182,183,185,296,297,304,320,327,
-            353,415,532,550]
-  }
+const XL = (n, tint) => {            // Excel colour Long (BGR) + TintAndShade → css
+  let r = n & 255, g = (n >> 8) & 255, b = (n >> 16) & 255;
+  if (tint) { r += (255 - r) * tint; g += (255 - g) * tint; b += (255 - b) * tint; }
+  return `rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})`;
+};
+const FLOW4 = ['D1C flow HYD', 'D1P flow PRO', 'D2C flow HYD', 'D2P flow PRO'];
+const BB_CATS = [
+  { id: 'cond', label: 'Conductivity',
+    codes: [62, 375, 445, 462, 463, 498, 21, 23], show: [21, 23, 62, 375, 445, 462, 463],
+    groups: [[['Cond B HYD', 'Cond Sel. PRO'], 15128749, .5], [['Cond A HYD', 'Cond P PRO', 'Cond D HYD'], 8036607, .5],
+             [['PA Freq HY', 'PA Activ HYD', 'PA Error PRO'], 12180223, .7], [['PB Freq HYD', 'PB Activ HYD', 'PB Error PRO'], 15130800, .7],
+             [['PSel Freq HY', 'PS Freq HY'], 13882323, .6]],
+    tip: 'Check Cond Cell and Feeding pump frequency', ko: '전도도 셀 값과 농축액 펌프(PA·PB·PSel·PS) 주파수를 확인하세요.' },
+  { id: 'flow', label: 'Flowmeter',
+    codes: [64, 84, 104, 422, 300, 301, 505, 506], show: [64, 84, 104, 300, 301, 422, 505, 506],
+    groups: [[FLOW4.slice(0, 2), 9419919, .78], [FLOW4.slice(2), 9498256, .85], [['K x 10000 PRO', 'KP x 10000 PRO'], 13882323, .45]],
+    rules: [{ cols: FLOW4, test: v => v <= 490, bg: 'rgb(247,231,253)', over: false }],
+    tip: 'Check abnormal flow', ko: '유량(D1·D2) 이상값을 확인하세요. 490 이하는 연보라로 표시됩니다.' },
+  { id: 'pump', label: 'Pump',
+    codes: [44, 84, 87, 88, 94, 95, 104, 106, 111, 114, 115, 145, 206, 373, 379, 426, 453, 474, 510, 511, 518, 665],
+    groups: [[FLOW4.slice(0, 2), 9419919, .78], [FLOW4.slice(2), 9498256, .85],
+             [['PC Freq HYD', 'P1 Freq HYD', 'P2 Freq HYD', 'PWho Freq HYD'], 9470064, .75], [['deltaPFSexp HY4'], 16443110, .5]],
+    tip: 'Check abnormal Flow & Pump values', ko: '유량과 펌프(PC·P1·P2·PWho) 주파수 이상값을 확인하세요.' },
+  { id: 'pc', label: 'PC Pump Failure',
+    codes: [111],
+    groups: [[FLOW4.slice(0, 2), 9419919, .78], [FLOW4.slice(2), 9498256, .85], [['PC Freq HYD', 'Press PDG HYD'], 13499135, .3]],
+    rules: [{ cols: ['PC Freq HYD'], test: v => v < 11500 || v > 17500, bg: XL(36095, .7), fg: 'rgb(0,97,0)', over: true },
+            { cols: ['Press PDG HYD'], test: (v, r) => v >= 105 && (r.phase === 23 || r.phase === 31), bg: 'rgb(243,243,148)', over: false },
+            { cols: FLOW4, test: v => v < 490, bg: XL(13551615), fg: XL(12611584), over: true }],
+    tip: 'Check   11500 > PC freq   or   PC freq = 20000', ko: 'PC 주파수가 11500 미만이거나 20000인지 확인하세요. 범위(11500–17500) 밖은 주황, Hyd Phase 23·31에서 PDG 105 이상은 노랑.' },
+  { id: 'press', label: 'Pressure',
+    codes: [467, 468, 469, 470, 498, 499, 500, 548, 549],
+    groups: [[['Press IN HYD', 'Press IN PRO', 'Press Out HYD', 'Press PFS HYD', 'Press PDrain HYD', 'Press PDG HYD'], 14599344, .6],
+             [['Valves 1 HYD', 'Valves 2 HYD'], 13499135, .3]],
+    tip: 'Check Pressure Sensor Values.', ko: '압력 센서(PI·PO·PFS·PDrain·PDG) 값과 밸브 상태를 확인하세요.' },
+  { id: 'temp', label: 'Temperature',
+    codes: [59, 67, 81, 90, 134, 377, 444, 460, 461, 475, 538],
+    groups: [[['TP HYD', 'TcB HYD', 'TcA HYD', 'Tp Pro', 'TcD HYD'], 9221330, .7], [['Cond B HYD', 'Cond Sel. PRO'], 14599344, .799981688894314],
+             [['Cond A HYD', 'Cond P PRO', 'Cond D HYD'], 5275647, .799981688894314]],
+    tip: 'Check Temperature values.', ko: '온도(TP·TcA·TcB·Tp·TcD) 값을 전도도와 함께 확인하세요.' },
+  { id: 'uf', label: 'UF',
+    codes: [60, 64, 145, 379, 506], show: [60, 64, 145, 379, 505, 506],
+    groups: [[FLOW4.slice(0, 2), 9419919, .78], [FLOW4.slice(2), 9498256, .85], [['Total WL HYD', 'Total WL PRO'], 13499135, .45],
+             [['UF Dev Err PRO'], 13882323, .45, 'ufdev'], [['WLErrorKBased PR4'], 13882323, .45, 'ufdev']],
+    rules: [{ cols: FLOW4, test: v => v <= 490, bg: 'rgb(247,231,253)', over: false },
+            { cols: ['UF Dev Err PRO'], test: v => v > 540, bg: 'rgb(248,215,218)', fg: 'rgb(156,0,6)', over: true },
+            { cols: ['WLErrorKBased PR4'], test: v => v > 200, bg: 'rgb(248,215,218)', fg: 'rgb(156,0,6)', over: true }],
+    tip: 'Check flow & UF values\nIF UF Dev Err Pro > 540  or  WLErrorkBased PR4 > 200 then #505',
+    ko: '유량과 제수량(Total WL) 값을 확인하세요. UF Dev Err PRO > 540 또는 WLErrorKBased PR4 > 200이면 #505 (빨강 표시).' },
 ];
+const TECH_EXCLUDE = new Set([559, 560]);
+const KEY_UNIQUE = (() => {             // command → machine button, only when the meaning is the same on every screen
+  const m = {};
+  for (const [, cmd, btn] of KEY_COMMANDS) (m[cmd] = m[cmd] || new Set()).add(btn);
+  const u = {};
+  for (const k in m) if (m[k].size === 1) u[k] = [...m[k]][0];
+  return u;
+})();
 
-function initCatPanel() {
-  const panel = document.getElementById('cat-panel');
-  panel.innerHTML = ALARM_CATEGORIES.map(cat => {
-    // Count matching alarms in loaded data
-    const codeSet = new Set(cat.codes);
-    const matchCount = allRows.filter(r => r.typeCode === 0 && codeSet.has(r.techCode)).length;
-    const countBadge = matchCount > 0
-      ? `<span style="background:rgba(255,255,255,.25);border-radius:6px;padding:0 5px;font-size:10px;margin-left:4px;">${matchCount}</span>`
-      : '';
-    return `<button class="cat-btn${activeCat===cat.id?' active':''}" id="cat-${cat.id}"
-      style="background:${cat.color};color:${cat.text};border-color:${cat.color};"
-      onclick="selectCategory('${cat.id}')" title="${cat.labelKo}">
-      ${cat.label}${countBadge}
-    </button>`;
-  }).join('');
+const AZ = { file: null, cat: null, alarmsOnly: false, jump: -1 };
+
+function azFindCol(headers, needle, used) {          // Excel Find(LookAt:=xlPart), case-insensitive
+  const n = needle.toLowerCase();
+  for (let i = 0; i < headers.length; i++) if (!used.has(i) && headers[i].toLowerCase().includes(n)) return i;
+  return -1;
 }
 
-function selectCategory(catId) {
-  if (activeCat === catId) {
-    resetTriage();
-    return;
-  }
-  activeCat = catId;
-  document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
-  const activeBtn = document.getElementById('cat-' + catId);
-  if (activeBtn) activeBtn.classList.add('active');
-  document.getElementById('triage-reset-btn').style.display = 'inline-flex';
-  renderTriageTable();
-}
-
-function resetTriage() {
-  activeCat = null;
-  document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
-  document.getElementById('triage-reset-btn').style.display = 'none';
-  document.getElementById('triage-stat').style.display = 'none';
-  document.getElementById('triage-hint').style.display = 'flex';
-  document.getElementById('triage-table-wrap').style.display = 'none';
-}
-
-function renderTriageTable() {
-  const cat = ALARM_CATEGORIES.find(c => c.id === activeCat);
-  if (!cat) return;
-
-  const codeSet = new Set(cat.codes);
-  // Only show ALARM type records
-  const alarmRows = allRows.filter(r => r.typeCode === 0);
-
-  const priority = [...alarmRows.filter(r => codeSet.has(r.techCode))].sort((a,b) => a.ts - b.ts);
-  const other    = [...alarmRows.filter(r => !codeSet.has(r.techCode))].sort((a,b) => a.ts - b.ts);
-
-  // Update stat bar
-  const stat = document.getElementById('triage-stat');
-  stat.style.display = 'block';
-  stat.innerHTML = `<span style="font-weight:900;font-family:'Inter','Noto Sans KR',sans-serif;">
-      <span style="background:${cat.color};color:#fff;border-radius:20px;padding:1px 9px;margin-right:8px;">${cat.label}</span>
-      <strong style="font-size:15px;color:${priority.length>0?cat.color:'#a07898'}">${priority.length}</strong>
-      건 매칭
-    </span>
-    <span style="margin:0 10px;color:#c8a0c4;">|</span>
-    기타 알람 ${other.length}건
-    <span style="margin:0 10px;color:#c8a0c4;">|</span>
-    전체 알람 ${alarmRows.length}건`;
-
-  document.getElementById('triage-hint').style.display = 'none';
-  document.getElementById('triage-table-wrap').style.display = 'block';
-
-  const tbody = document.getElementById('triage-body');
-  let html = '';
-
-  // ── Prioritized section ───────────────────────
-  html += `<tr class="tr-separator"><td colspan="6">
-    <span style="background:${cat.color};color:#fff;border-radius:20px;padding:1px 8px;margin-right:8px;font-size:10px;">${cat.label}</span>
-    ${priority.length > 0
-      ? `<span style="color:${cat.color};font-size:11px;">▶ ${priority.length}건 우선 표시</span>`
-      : `<span style="color:#a07898;font-size:11px;font-style:italic;">해당 알람 없음</span>`}
-  </td></tr>`;
-
-  if (priority.length) {
-    html += priority.map((r, i) => {
-      const csvBtn = `<button class="csv-btn" onclick="downloadFileCsv('${r.fileName.replace(/'/g,"\\'")}')">
-        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M6 1v7M3 6l3 3 3-3M1 10h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>CSV</button>`;
-      return `<tr class="tr-priority">
-        <td style="text-align:center;"><span class="triage-idx" style="background:${cat.color}">${i+1}</span></td>
-        <td style="white-space:nowrap;">${r.timeStr}</td>
-        <td class="file-col">${r.fileName}</td>
-        <td class="code-col" style="font-weight:700;color:${cat.color};">#${r.techCode}</td>
-        <td class="alarm-col">${r.description || ''}</td>
-        <td>${csvBtn}</td>
-      </tr>`;
-    }).join('');
-  } else {
-    html += `<tr><td colspan="6" style="text-align:center;padding:16px;color:#a07898;font-size:12px;font-style:italic;">
-      현재 로드된 파일에 ${cat.label} 관련 알람이 없습니다.
-    </td></tr>`;
-  }
-
-  // ── Other records section ─────────────────────
-  if (other.length) {
-    const showOther = other.slice(0, 3000);
-    html += `<tr class="tr-separator-other"><td colspan="6">기타 알람 — ${other.length}건 (우선순위 외)</td></tr>`;
-    html += showOther.map(r => {
-      const csvBtn = `<button class="csv-btn" onclick="downloadFileCsv('${r.fileName.replace(/'/g,"\\'")}')">
-        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M6 1v7M3 6l3 3 3-3M1 10h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>CSV</button>`;
-      return `<tr class="tr-other">
-        <td></td>
-        <td style="white-space:nowrap;">${r.timeStr}</td>
-        <td class="file-col">${r.fileName}</td>
-        <td class="code-col">#${r.techCode}</td>
-        <td class="alarm-col">${r.description || ''}</td>
-        <td>${csvBtn}</td>
-      </tr>`;
-    }).join('');
-    if (other.length > 3000) {
-      html += `<tr><td colspan="6" style="text-align:center;padding:10px;color:var(--text-muted);font-style:italic;font-size:11px;">
-        … 외 ${(other.length-3000).toLocaleString()}건 더 있음 (CSV 내보내기로 전체 확인)
-      </td></tr>`;
+// Column plan for a category: [{si (status index), bg, rules[]}] in the macro's order
+function azPlan(f, cat) {
+  const H = f.headers, used = new Set(), cols = [];
+  const hasUfDev = azFindCol(H, 'UF Dev Err PRO', new Set()) >= 0;
+  for (const [needles, color, tint, cond] of cat.groups) {
+    if (cond === 'ufdev' && !hasUfDev) continue;
+    for (const nd of needles) {
+      const si = azFindCol(H, nd, used);
+      if (si < 0) continue;
+      used.add(si);
+      cols.push({ si, name: H[si], bg: XL(color, tint), rules: (cat.rules || []).filter(r => r.cols.some(c => H[si].toLowerCase().includes(c.toLowerCase()))) });
     }
   }
-
-  tbody.innerHTML = html;
+  return cols;
 }
 
+function azTechErrors(f) {
+  return f.records.filter(r => r.typeCode === 0 && !TECH_EXCLUDE.has(r.techCode));
+}
+
+function azNum(s) { const v = parseFloat(s); return isNaN(v) ? null : v; }
+
+function openAnalyze(fileName) {
+  AZ.file = fileName;
+  AZ.cat = null;
+  const f = allFiles.find(x => x.fileName === fileName);
+  if (f && !f.error) {                           // pre-select the category of the first technical error
+    for (const r of azTechErrors(f)) {
+      const c = BB_CATS.find(c => c.codes.includes(r.techCode));
+      if (c) { AZ.cat = c.id; break; }
+    }
+  }
+  showTab('analyze');
+}
+
+function renderAnalyze() {
+  const ok = allFiles.filter(f => !f.error);
+  const sel = document.getElementById('az-file');
+  if (!ok.length) { document.getElementById('az-body').innerHTML = ''; return; }
+  if (!AZ.file || !ok.some(f => f.fileName === AZ.file)) {
+    const withAlarm = [...ok].sort((a, b) => (b.startTs || 0) - (a.startTs || 0)).find(f => azTechErrors(f).length);
+    AZ.file = (withAlarm || ok[0]).fileName;
+  }
+  sel.innerHTML = [...ok].sort((a, b) => (b.startTs || 0) - (a.startTs || 0))
+    .map(f => `<option value="${esc(f.fileName)}"${f.fileName === AZ.file ? ' selected' : ''}>${esc(f.startTime)} · ${esc(f.fileName)}</option>`).join('');
+  const f = ok.find(x => x.fileName === AZ.file);
+  const recs = f.records;
+  document.getElementById('az-range').textContent = recs.length ? `${recs[0].timeStr} → ${recs[recs.length - 1].timeStr}` : '';
+
+  // category chips with matching-alarm counts
+  const counts = {};
+  for (const c of BB_CATS) counts[c.id] = recs.filter(r => r.typeCode === 0 && c.codes.includes(r.techCode)).length;
+  document.getElementById('az-cats').innerHTML = BB_CATS.map(c =>
+    `<button class="az-chip${AZ.cat === c.id ? ' on' : ''}${counts[c.id] ? ' hit' : ''}" onclick="azSetCat('${c.id}')" title="${(c.show || c.codes).join(', ')}">${c.label}${counts[c.id] ? `<b>${counts[c.id]}</b>` : ''}</button>`).join('');
+
+  // technical errors (macro "Search Technical Errors": ALARM + Tech Code, except #559/#560)
+  const te = azTechErrors(f);
+  document.getElementById('az-tech').innerHTML = te.length
+    ? te.map(r => `<button class="az-te" onclick="azJump(${r.recIdx})"><span class="az-te-t">${esc(r.timeStr.slice(11))}</span><span class="az-te-c">#${r.techCode}</span><span class="az-te-m">${esc(r.description)}</span></button>`).join('')
+    : '<div class="az-none">No Technical Errors history ^^ — 다른 파일을 선택해 보세요.</div>';
+
+  const cat = BB_CATS.find(c => c.id === AZ.cat);
+  const tip = document.getElementById('az-tip');
+  if (cat) {
+    tip.hidden = false;
+    tip.innerHTML = `<b>${cat.label}</b> · ${esc(cat.ko)}<span class="az-tip-en">${esc(cat.tip).replace(/\n/g, ' · ')}</span>`;
+  } else tip.hidden = true;
+  document.getElementById('az-export').hidden = !cat;
+  azRenderTable(f, cat);
+}
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+matchMedia('(max-width:760px)').addEventListener('change', () => { if (document.getElementById('tab-analyze').style.display === 'block') renderAnalyze(); });
+function azSetCat(id) { AZ.cat = AZ.cat === id ? null : id; renderAnalyze(); }
+function azSetFile(name) { AZ.file = name; AZ.cat = null; renderAnalyze(); }
+function azToggleAlarms(on) { AZ.alarmsOnly = on; renderAnalyze(); }
+
+function azRowInfo(r) {   // visible detail text for the fixed columns (macro columns E and G)
+  const row = r.row;
+  let detail = row[4] || '', value = row[6] || '';
+  if (r.typeCode === 1 && KEY_UNIQUE[value]) value += ` · ${KEY_UNIQUE[value]}`;
+  return { detail, value };
+}
+
+function azRenderTable(f, cat) {
+  const plan = cat ? azPlan(f, cat) : [];
+  const phaseIdx = f.headers.indexOf('Hyd Phase HYD');
+  const major = new Set(cat ? cat.codes : []);
+  // phone + parameter selected: Time · Phase · parameters first, then the event text (no sideways scrolling needed)
+  const compact = !!cat && matchMedia('(max-width:760px)').matches;
+  const pHead = plan.map(c => `<th style="background:${c.bg}">${esc(c.name)}</th>`).join('');
+  const head = compact
+    ? `<tr><th class="az-s0">Time</th><th class="az-ph">Ph</th>${pHead}<th>Detail</th><th>Value</th></tr>`
+    : `<tr><th class="az-s0">Time</th><th class="az-tyh">Type</th><th>Detail</th><th>Value</th><th class="az-ph">Hyd Phase</th>${pHead}</tr>`;
+  const rows = AZ.alarmsOnly ? f.records.filter(r => r.typeCode === 0) : f.records;
+  const LIMIT = 6000;
+  let html = '';
+  for (const r of rows.slice(0, LIMIT)) {
+    const isAlarm = r.typeCode === 0;
+    const rowBg = isAlarm ? (major.has(r.techCode) ? '#FFFF00' : '#FFFFBF') : '';
+    const phase = phaseIdx >= 0 ? r.row[13 + phaseIdx] : '';
+    const ctx = { phase: azNum(phase) };
+    const info = azRowInfo(r);
+    let cells = '';
+    for (const c of plan) {
+      const raw = r.row[13 + c.si];
+      let bg = rowBg || c.bg, fg = '';
+      const v = azNum(raw);
+      for (const rule of c.rules) {
+        if (v === null || !rule.test(v, ctx)) continue;
+        if (rule.over || !rowBg) { bg = rule.bg; if (rule.fg) fg = rule.fg; }
+      }
+      cells += `<td style="background:${bg}${fg ? ';color:' + fg + ';font-weight:700' : ''}">${esc(raw)}</td>`;
+    }
+    const tdTime = `<td class="az-s0" title="${esc(r.timeStr)}">${esc(r.timeStr.slice(11))}</td>`;
+    const tdText = `<td><span class="az-de" title="${esc(info.detail)}">${esc(info.detail)}</span></td><td><span class="az-va" title="${esc(info.value)}">${esc(info.value)}</span></td>`;
+    html += `<tr id="azr-${r.recIdx}"${rowBg ? ` class="az-al" style="background:${rowBg}"` : ''}>`
+      + (compact ? `${tdTime}<td class="az-ph">${esc(phase)}</td>${cells}${tdText}`
+                 : `${tdTime}<td class="az-ty">${esc(r.typeName)}</td>${tdText}<td class="az-ph">${esc(phase)}</td>${cells}`) + `</tr>`;
+  }
+  if (rows.length > LIMIT) html += `<tr><td colspan="${5 + plan.length}" class="az-more">처음 ${LIMIT.toLocaleString()}행만 표시 — 전체는 CSV·Excel로 확인하세요.</td></tr>`;
+  document.getElementById('az-head').innerHTML = head;
+  document.getElementById('az-head').parentNode.classList.toggle('cat', !!cat);
+  document.getElementById('az-body').innerHTML = html;
+  document.getElementById('az-count').textContent = `${rows.length.toLocaleString()} rows`;
+}
+
+function azJump(idx) {
+  const tr = document.getElementById('azr-' + idx);
+  if (!tr) return;
+  const wrap = document.getElementById('az-wrap');
+  wrap.scrollTop = tr.offsetTop - wrap.querySelector('thead').offsetHeight - 8;
+  wrap.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  tr.classList.remove('az-flash'); void tr.offsetWidth; tr.classList.add('az-flash');
+}
+
+// Column order the macro leaves in the sheet: A–P as they were, moved columns from Q, then the rest
+function azOrder(f, cat) {
+  const plan = cat ? azPlan(f, cat) : [];
+  const moved = plan.map(c => 13 + c.si);
+  const total = 14 + f.headers.length;
+  const mset = new Set(moved), order = [];
+  for (let i = 0; i < 16; i++) if (!mset.has(i)) order.push(i);
+  order.push(...moved);
+  for (let i = 16; i < total; i++) if (!mset.has(i)) order.push(i);
+  return { order, plan, moved: mset };
+}
+
+function azExportName(f, cat, ext) { return f.fileName.replace(/\.dat$/i, '') + (cat ? '_' + cat.label.replace(/\s+/g, '') : '') + ext; }
+
+function azExportCsv() {
+  const f = allFiles.find(x => x.fileName === AZ.file), cat = BB_CATS.find(c => c.id === AZ.cat);
+  if (!f) return;
+  const { order } = azOrder(f, cat);
+  const hdr = ['Rec. N.', 'Time', 'Type', '', '', '', '', '', '', '', '', '', '', ...f.headers, ''];
+  const lines = [order.map(i => escapeCsv(hdr[i])).join(',')];
+  for (const r of f.records) lines.push(order.map(i => escapeCsv(r.row[i])).join(','));
+  downloadCsv(lines.join('\r\n'), azExportName(f, cat, '.csv'));
+}
+
+let azXlsxLoading = null;
+function azLoadXlsx() {
+  if (window.XLSX && XLSX.utils) return Promise.resolve();
+  if (azXlsxLoading) return azXlsxLoading;
+  azXlsxLoading = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js';
+    s.onload = () => res(); s.onerror = () => { azXlsxLoading = null; rej(new Error('load')); };
+    document.head.appendChild(s);
+  });
+  return azXlsxLoading;
+}
+const rgbHex = css => { const m = css.match(/\d+/g); return m ? m.slice(0, 3).map(n => (+n).toString(16).padStart(2, '0')).join('').toUpperCase() : 'FFFFFF'; };
+
+async function azExportXlsx(btn) {
+  const f = allFiles.find(x => x.fileName === AZ.file), cat = BB_CATS.find(c => c.id === AZ.cat);
+  if (!f) return;
+  const label = btn.textContent;
+  btn.disabled = true; btn.textContent = '…';
+  try { await azLoadXlsx(); }
+  catch (e) { btn.disabled = false; btn.textContent = label; alert('Excel 도구를 불러오지 못했습니다(오프라인?). CSV로 저장합니다.'); azExportCsv(); return; }
+  const { order, plan } = azOrder(f, cat);
+  const bySrc = {}; for (const c of plan) bySrc[13 + c.si] = c;
+  const phaseIdx = f.headers.indexOf('Hyd Phase HYD');
+  const major = new Set(cat ? cat.codes : []);
+  const hdr = ['Rec. N.', 'Time', 'Type', '', '', '', '', '', '', '', '', '', '', ...f.headers, ''];
+  const ws = {}, enc = XLSX.utils.encode_cell;
+  const fill = hex => ({ fill: { patternType: 'solid', fgColor: { rgb: hex } } });
+  const put = (R, C, v, st) => {
+    const n = typeof v === 'string' && v !== '' && /^[+-]?\d+(\.\d+)?$/.test(v) ? Number(v) : null;
+    ws[enc({ r: R, c: C })] = n !== null && C > 2 ? { t: 'n', v: n, s: st } : { t: 's', v: v == null ? '' : String(v), s: st };
+  };
+  order.forEach((src, C) => put(0, C, hdr[src], Object.assign({ font: { bold: true } }, bySrc[src] ? fill(rgbHex(bySrc[src].bg)) : {})));
+  f.records.forEach((r, i) => {
+    const R = i + 1, isAlarm = r.typeCode === 0;
+    const rowHex = isAlarm ? (major.has(r.techCode) ? 'FFFF00' : 'FFFFBF') : null;
+    const ctx = { phase: phaseIdx >= 0 ? azNum(r.row[13 + phaseIdx]) : null };
+    order.forEach((src, C) => {
+      const c = bySrc[src];
+      let st = rowHex ? fill(rowHex) : (c ? fill(rgbHex(c.bg)) : undefined);
+      if (c) {
+        const v = azNum(r.row[src]);
+        for (const rule of c.rules) {
+          if (v === null || !rule.test(v, ctx)) continue;
+          if (rule.over || !rowHex) st = Object.assign(fill(rgbHex(rule.bg)), rule.fg ? { font: { color: { rgb: rgbHex(rule.fg) }, bold: true } } : {});
+        }
+      }
+      put(R, C, r.row[src], st);
+    });
+  });
+  ws['!ref'] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: f.records.length, c: order.length - 1 } });
+  // macro hides H:N and P (Excel columns 8–14 and 16) — they are still in the file
+  ws['!cols'] = order.map((src, C) => ({ hidden: (C >= 7 && C <= 13) || C === 15, wch: C === 1 ? 19 : (C === 4 ? 26 : (bySrc[src] ? 11 : 9)) }));
+  ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: f.records.length, c: order.length - 1 } }) };
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, (cat ? cat.label : 'BBOX').slice(0, 31));
+  XLSX.writeFile(wb, azExportName(f, cat, '.xlsx'));
+  btn.disabled = false; btn.textContent = label;
+}
+
+function renderKeys() {
+  const el = document.getElementById('az-keys');
+  if (el.dataset.done) return;
+  el.dataset.done = '1';
+  el.innerHTML = '<table>' + KEY_COMMANDS.map(([scr, cmd, btn]) => `<tr><td>${esc(scr)}</td><td>${esc(cmd)}</td><td>${esc(btn)}</td></tr>`).join('') + '</table>';
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Drag & drop / file input
@@ -1764,6 +1660,12 @@ dz.addEventListener('drop', e => {
 dz.addEventListener('pointerdown', () => { if (!DZ.busy) DZ.press(); });
 dz.addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && !DZ.busy) { e.preventDefault(); fi.click(); }
+});
+document.getElementById('dir-input').addEventListener('change', e => {
+  const files = [...e.target.files].filter(f => f.name.toLowerCase().endsWith('.dat'));
+  e.target.value = '';
+  if (!files.length) { alert('이 폴더에 .dat 파일이 없습니다.'); return; }
+  if (!DZ.busy) processFiles(files);
 });
 fi.addEventListener('change', () => {
   const files = [...fi.files];
