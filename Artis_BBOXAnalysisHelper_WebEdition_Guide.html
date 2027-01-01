@@ -485,7 +485,7 @@ footer { border-top: 1px solid var(--rule); max-width: 900px; margin: 0 auto; pa
   <p class="section-desc">파일은 <strong>외부로 전송되지 않고</strong> 내 기기 브라우저 안에서만 처리됩니다.</p>
 
   <div class="feat-grid">
-    <div class="feat"><div class="feat-k">LOAD</div><div class="feat-t">파일 · 폴더 불러오기</div><div class="feat-s">끌어다 놓기·선택, PC는 <strong>폴더째</strong>. 버전 자동 감지.</div></div>
+    <div class="feat"><div class="feat-k">LOAD</div><div class="feat-t">파일 · 폴더 불러오기</div><div class="feat-s">끌어다 놓기·선택, PC는 <strong>폴더</strong> 단위. 버전 자동 감지.</div></div>
     <div class="feat"><div class="feat-k">ALARM LOG</div><div class="feat-t">전체 레코드 조회</div><div class="feat-s">시각·타입·코드·설명 표, 검색·필터·정렬.</div></div>
     <div class="feat"><div class="feat-k">FILES</div><div class="feat-t">파일별 알람 목록</div><div class="feat-s">매크로 <strong>Main 시트</strong>. 파일별 시작 시각·알람·CSV.</div></div>
     <div class="feat"><div class="feat-k">ANALYZE</div><div class="feat-t">파라미터별 분석</div><div class="feat-s">매크로 <strong>분석 창</strong>. 기술 알람·파라미터 7개·색 표시.</div></div>
@@ -513,7 +513,7 @@ footer { border-top: 1px solid var(--rule); max-width: 900px; margin: 0 auto; pa
 <section id="s-load">
   <div class="section-label"><span class="label-bar"></span>02 · Load Files</div>
   <h2>파일 불러오기</h2>
-  <p class="section-desc">끌어다 놓기 · 클릭해서 고르기 · <strong>폴더째 불러오기</strong>(PC) 세 가지입니다.</p>
+  <p class="section-desc">끌어다 놓기 · 클릭해서 고르기 · <strong>폴더 불러오기</strong>(PC) 세 가지입니다.</p>
 
   <div class="mock-cap">첫 화면 · 드롭존</div>
   <div class="mock">
@@ -526,12 +526,12 @@ footer { border-top: 1px solid var(--rule); max-width: 900px; margin: 0 auto; pa
           <p>Or click to browse · Multiple files supported · All Artis BBOX formats (8.09 / 8.33 / 8.60 / 9.05)</p>
         </div>
       </div>
-      <div class="pin g-folder"><span class="mk">B</span><span class="g-link">폴더째 불러오기</span></div>
+      <div class="pin g-folder"><span class="mk">B</span><span class="g-link">폴더 불러오기</span></div>
     </div>
   </div>
   <div class="mk-list">
     <div class="mk-row"><span class="mk">A</span><b>드롭존</b><span class="d">끌어다 놓거나 클릭해 고릅니다. Ctrl(⌘)+클릭으로 여러 파일 선택.</span></div>
-    <div class="mk-row"><span class="mk">B</span><b>폴더째 불러오기</b><span class="d">PC 전용. 폴더 안 <strong>.dat 파일만</strong> 모두 불러옵니다(매크로 Select folder + Check Alarms).</span></div>
+    <div class="mk-row"><span class="mk">B</span><b>폴더 불러오기</b><span class="d">PC 전용. 폴더 안 <strong>.dat 파일만</strong> 모두 불러옵니다(매크로 Select folder + Check Alarms).</span></div>
   </div>
 
   <p class="body">파일명은 <code>BB03_291226_0635_…dat</code>(BB번호_일월연_시분) 형태이며, 버전(8.09 / 8.33 / 8.60 / 9.05)은 파일 크기로 자동 판별합니다.</p>
@@ -690,7 +690,7 @@ footer { border-top: 1px solid var(--rule); max-width: 900px; margin: 0 auto; pa
     <div class="mk-row"><span class="mk">E</span><b>Reset</b><span class="d">모두 지우기 (파일 하나만 빼기는 없음)</span></div>
   </div>
 
-  <div class="callout pine"><span class="ct">이렇게 쓰세요</span>며칠 치 파일을 폴더째 불러와 <strong>반복되는 알람</strong>을 찾고, 의심 파일은 <strong>Analyze ›</strong>로 전후 값을 봅니다.</div>
+  <div class="callout pine"><span class="ct">이렇게 쓰세요</span>며칠 치 파일을 폴더 불러오기로 넣어 <strong>반복되는 알람</strong>을 찾고, 의심 파일은 <strong>Analyze ›</strong>로 전후 값을 봅니다.</div>
 </section>
 
 <!-- 06 -->
@@ -868,13 +868,13 @@ footer { border-top: 1px solid var(--rule); max-width: 900px; margin: 0 auto; pa
     <details><summary><span class="q">Q</span>Triage 탭이 없어졌어요.</summary><div class="a">매크로와 달라 헷갈린다는 의견으로 <strong>파라미터 기준 Analyze</strong>로 바꿨습니다. 번호는 Analyze의 알람 번호 표에서 찾으세요.</div></details>
     <details><summary><span class="q">Q</span>이 파일 알람이 모두 점선으로 나옵니다.</summary><div class="a">7개 파라미터 목록에 없는 알람입니다(예: #132 혈압계, #2 농축액 연결). 누르면 그 행으로 갑니다.</div></details>
     <details><summary><span class="q">Q</span>휴대폰에서 파일을 어떻게 넣나요?</summary><div class="a">드롭존 탭 → <strong>파일 선택</strong> → USB의 .dat 선택 → <strong>열기</strong>. <a href="#s-mobile">02 · 휴대폰에서 열기</a> 참고.</div></details>
-    <details><summary><span class="q">Q</span>"폴더째 불러오기"가 보이지 않아요.</summary><div class="a">휴대폰·태블릿에서는 숨겨집니다. 파일을 여러 개 선택하세요.</div></details>
+    <details><summary><span class="q">Q</span>"폴더 불러오기"가 보이지 않아요.</summary><div class="a">휴대폰·태블릿에서는 숨겨집니다. 파일을 여러 개 선택하세요.</div></details>
     <details><summary><span class="q">Q</span>"Unsupported format / file size"가 나옵니다.</summary><div class="a">복사 중 잘렸거나 다른 파일입니다. 다시 받아도 같으면 기술지원 담당자에게 전달하세요.</div></details>
     <details><summary><span class="q">Q</span>파일을 더 추가하고 싶은데 드롭존이 없어요.</summary><div class="a">Reset 후 나타납니다. 파일은 처음에 한 번에 넣으세요.</div></details>
     <details><summary><span class="q">Q</span>Excel 버튼을 눌렀는데 CSV가 받아졌어요.</summary><div class="a">오프라인이었습니다. 인터넷 연결 후 다시 누르세요.</div></details>
     <details><summary><span class="q">Q</span>Export All CSV를 눌렀는데 파일이 하나만 받아졌어요.</summary><div class="a">주소창의 다운로드 차단 아이콘에서 허용하거나, Files에서 하나씩 받으세요.</div></details>
     <details><summary><span class="q">Q</span>환자 데이터가 외부로 나가지 않나요?</summary><div class="a">브라우저 안에서만 처리되고 닫으면 사라집니다. 받은 파일은 사내 보안 규정대로 보관하세요.</div></details>
-    <details><summary><span class="q">Q</span>표에 일부 행만 보여요.</summary><div class="a">Alarm Log 5,000행·Analyze 6,000행까지 그립니다. 필터로 좁히거나 CSV·Excel로 보세요.</div></details>
+    <details><summary><span class="q">Q</span>표에 일부 행만 보여요.</summary><div class="a">Alarm Log 5,000행·Analyze 6,000행까지 그립니다. 그 뒤의 알람 번호를 누르면 'ALARM 행만'으로 바뀌어 이동합니다. 전체는 CSV·Excel로 보세요.</div></details>
   </div>
 </section>
 

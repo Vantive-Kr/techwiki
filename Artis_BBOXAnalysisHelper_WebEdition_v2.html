@@ -420,6 +420,9 @@
 header.bb-hdr{position:relative;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:linear-gradient(90deg,#58184F 0%,#72256B 26%,#105742 62%,#6CA07A 100%);border-bottom:1px solid rgba(255,255,255,0.15);box-shadow:0 2px 16px rgba(88,24,79,0.25);}
 header.bb-hdr h1.bb-title{margin:0;min-width:0;font-size:24px;font-weight:700;color:rgba(255,250,235,0.55);letter-spacing:.13em;line-height:1.2;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 header.bb-hdr span{margin:0;opacity:1;font-size:inherit;}
+header.bb-hdr .bb-right{flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+header.bb-hdr .upd{font-size:10.5px;font-weight:600;color:rgba(255,250,235,0.72);letter-spacing:.3px;white-space:nowrap;padding-right:2px;line-height:1;}
+header.bb-hdr .upd b{font-weight:700;}
 header.bb-hdr .bb-badge{flex-shrink:0;background:rgba(0,0,0,0.2);border:1px solid rgba(255,255,255,0.32);color:#fff;font-size:11px;font-weight:700;padding:5px 13px;border-radius:20px;line-height:1;letter-spacing:.04em;white-space:nowrap;}
 .t-short{display:none;}
 @media (max-width:760px){header.bb-hdr{position:sticky;top:0;padding:13px 14px;}header.bb-hdr h1.bb-title{font-size:14px;letter-spacing:.09em;}.t-long{display:none;}.t-short{display:inline;}}
@@ -520,7 +523,7 @@ button.az-btn{padding:6px 14px;font-size:12px}
 
 <header class="bb-hdr">
   <h1 class="bb-title"><span class="t-long">Mediartis Tech &amp; Analysis Helper</span><span class="t-short">Mediartis Helper</span></h1>
-  <span class="bb-badge">Web Edition · with Macro</span>
+  <div class="bb-right"><span class="bb-badge">Web Edition · with Macro</span><div class="upd">Updated <b>2027 Jan 01</b></div></div>
 </header>
 
 <main>
@@ -538,7 +541,7 @@ button.az-btn{padding:6px 14px;font-size:12px}
     <div class="dz-line dz-s" id="dz-s"><span>Or click to browse · Multiple files supported</span></div>
     <div class="dz-line dz-v"><span>All Artis BBOX formats (8.09 / 8.33 / 8.60 / 9.05) · Files stay on this PC</span></div>
   </div>
-  <div class="dz-folder" id="dz-folder"><input type="file" id="dir-input" webkitdirectory multiple hidden><button type="button" onclick="document.getElementById('dir-input').click()">폴더째 불러오기</button></div>
+  <div class="dz-folder" id="dz-folder"><input type="file" id="dir-input" webkitdirectory multiple hidden><button type="button" onclick="document.getElementById('dir-input').click()">폴더 불러오기</button></div>
   <div class="dz-file" id="dz-file" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
     <span id="dz-fn">bbox.dat</span>
@@ -704,12 +707,17 @@ function int32LE(view, offset) {
   return view.getInt32(offset, true);
 }
 
-function resolveFormat(fileSize) {
-  if ((fileSize - 255) % 492 === 0) return { header: 255, record: 492, count: (fileSize-255)/492, ver: '8.09', schema: '809' };
-  if ((fileSize - 259) % 520 === 0) return { header: 259, record: 520, count: (fileSize-259)/520, ver: '8.33', schema: '833' };
-  if ((fileSize - 262) % 540 === 0) return { header: 262, record: 540, count: (fileSize-262)/540, ver: '8.60', schema: '860' };
-  if ((fileSize - 263) % 540 === 0) return { header: 263, record: 540, count: (fileSize-263)/540, ver: '9.05', schema: '905' };
-  return null;
+function resolveFormat(fileSize, buffer) {
+  const all = [[255, 492, '8.09', '809'], [259, 520, '8.33', '833'], [262, 540, '8.60', '860'], [263, 540, '9.05', '905']]
+    .filter(([h, r]) => fileSize >= h && (fileSize - h) % r === 0)
+    .map(([h, r, ver, schema]) => ({ header: h, record: r, count: (fileSize - h) / r, ver, schema }));
+  if (all.length < 2 || !buffer) return all[0] || null;
+  // Some sizes fit both 8.09 and 8.33 (e.g. 18,459 bytes) — the macro takes 8.09; use the header's "Ver:x.yy" text to choose
+  const txt = String.fromCharCode(...new Uint8Array(buffer, 0, Math.min(96, buffer.byteLength)));
+  const m = txt.match(/Ver:(\d+)\.(\d+)/);
+  if (!m) return all[0];
+  const v = Number(m[1] + '.' + m[2]);
+  return all.reduce((a, b) => Math.abs(Number(b.ver) - v) < Math.abs(Number(a.ver) - v) ? b : a);
 }
 
 function formatTs(ts) {
@@ -762,13 +770,13 @@ const SET_CNF_NAMES = {"1":"TEMPO_D","2":"PERD_TOT","3":"PESO_H","4":"CONDA","5"
 const HARD_KEYS = {"43":"Blood Pump key","45":"Mute key","109":"Blood Pump Speed Plus key","111":"Blood Pump Speed Minus key","119":"119"};
 const OP_SUBTYPES = {"98":"Button","107":"Keyboard hard key","114":"Radio button","6":"6"};
 // Ver.8 'Key commands' sheet: [screen, BBOX command, machine button]
-const KEY_COMMANDS = [["Set up","THomeBarBtn1","BPM"],["","TRxParamBtn0","Treatment time"],["","AlarmNotifWinBtnCon","Message confirm"],["Set up","THomeBarBtn2","Special procedures"],["","TRxParamBtn1","UF Volume"],["","TConfirmBookedHdPri","Primeingcomplete confirm"],["Set up","THomeBarBtn4","Auto Prime"],["","TRxParamBtn2","Temperature"],["","TKeypadLossBtn3","UF set - 3.1 Kg"],["Set up","THomeBarBtn5","Disinfect / Rinse"],["","TRxParamBtn3","DFR"],["Set up","THomeBarBtn6","Sampling"],["","TRxParamBtn4","Sodium"],["Priming complete","THomeBarBtn1","BPM"],["","TRxParamBtn5","Bicarbonate"],["","TKeypadLossBtnConfi","UF Volume confirm"],["Priming complete","THomeBarBtn2","Special procedures"],["","TRxFnBtn0","Auto BPM"],["","TConfirmExitLowCons","Exit Low consumption mode"],["Priming complete","THomeBarBtn3","Extra Prime"],["","TRxFnBtn1","Heparin Auto Start"],["","TKeypadTreatBtnConf","Treatment time confirm"],["Priming complete","THomeBarBtn4","Connect Patient"],["","TRxFnBtn2","Hemocontrol"],["","TAnticoagSetPanelLi","Heparin dose rate set"],["Priming complete","THomeBarBtn5","Disinfect / Rinse"],["","TRxFnBtn3","Hemoscan"],["","TAnticoagSetBtnActi","Heparin activation"],["Eco mode","THomeBarBtn1","BPM"],["","TRxFnBtn4","Ultra Control"],["","TConfirmAnticoagAct","Heparin activation confirm"],["Eco mode","THomeBarBtn2","Special procedures"],["","Tframe_patient_btn","Navipad_Prescription"],["Eco mode","THomeBarBtn4","End Low consumption"],["","Tframe_fluid_btn","Navipad_fluid"],["Eco mode","THomeBarBtn5","Disinfect / Rinse"],["","Tframe_blood_btn","Navipad_blood"],["Patient connect","THomeBarBtn1","BPM"],["","Tframe_report_btn","Navipad_report"],["Patient connect","THomeBarBtn2","Special procedures"],["","Tframe_home_btn","Navipad_center dialyzer"],["Patient connect","THomeBarBtn3","Close A/V limit"],["Patient connect","THomeBarBtn4","Start treatment"],["Treatment","THomeBarBtn1","BPM"],["Treatment","THomeBarBtn2","Special procedures"],["Treatment","THomeBarBtn3","Expand A/V limit"],["Treatment","THomeBarBtn4","Stop treatment"],["Treatment","THomeBarBtn5","Dialysys fluid"],["Treatment","THomeBarBtn6","UF"],["Treatment","THomeBarBtn7","Substitution Fluid"],["Stop treatment","THomeBarBtn1","BPM"],["Stop treatment","THomeBarBtn2","Special procedures"],["Stop treatment","THomeBarBtn3","Continue Treatment"],["Stop treatment","THomeBarBtn4","Rinseback"],["Stop treatment","THomeBarBtn5","Disconnect patient"],["After rinseback","THomeBarBtn1","BPM"],["After rinseback","THomeBarBtn2","Special procedures"],["After rinseback","THomeBarBtn3","Extra rinseback"],["After rinseback","THomeBarBtn4","Disconnect patient"],["Disconnect patient","THomeBarBtn1","BPM"],["Disconnect patient","THomeBarBtn2","Unload cassette"],["Disconnect patient","THomeBarBtn4","Disinfect / Rinse"]];
+const KEY_COMMANDS = [["Set up","THomeBarBtn1","BPM"],["","TRxParamBtn0","Treatment time"],["","AlarmNotifWinBtnCon","Message confirm"],["Set up","THomeBarBtn2","Special procedures"],["","TRxParamBtn1","UF Volume"],["","TConfirmBookedHdPri","Priming complete confirm"],["Set up","THomeBarBtn4","Auto Prime"],["","TRxParamBtn2","Temperature"],["","TKeypadLossBtn3","UF set - 3.1 Kg"],["Set up","THomeBarBtn5","Disinfect / Rinse"],["","TRxParamBtn3","DFR"],["Set up","THomeBarBtn6","Sampling"],["","TRxParamBtn4","Sodium"],["Priming complete","THomeBarBtn1","BPM"],["","TRxParamBtn5","Bicarbonate"],["","TKeypadLossBtnConfi","UF Volume confirm"],["Priming complete","THomeBarBtn2","Special procedures"],["","TRxFnBtn0","Auto BPM"],["","TConfirmExitLowCons","Exit Low consumption mode"],["Priming complete","THomeBarBtn3","Extra Prime"],["","TRxFnBtn1","Heparin Auto Start"],["","TKeypadTreatBtnConf","Treatment time confirm"],["Priming complete","THomeBarBtn4","Connect Patient"],["","TRxFnBtn2","Hemocontrol"],["","TAnticoagSetPanelLi","Heparin dose rate set"],["Priming complete","THomeBarBtn5","Disinfect / Rinse"],["","TRxFnBtn3","Hemoscan"],["","TAnticoagSetBtnActi","Heparin activation"],["Eco mode","THomeBarBtn1","BPM"],["","TRxFnBtn4","Ultra Control"],["","TConfirmAnticoagAct","Heparin activation confirm"],["Eco mode","THomeBarBtn2","Special procedures"],["","Tframe_patient_btn","Navipad_Prescription"],["Eco mode","THomeBarBtn4","End Low consumption"],["","Tframe_fluid_btn","Navipad_fluid"],["Eco mode","THomeBarBtn5","Disinfect / Rinse"],["","Tframe_blood_btn","Navipad_blood"],["Patient connect","THomeBarBtn1","BPM"],["","Tframe_report_btn","Navipad_report"],["Patient connect","THomeBarBtn2","Special procedures"],["","Tframe_home_btn","Navipad_center dialyzer"],["Patient connect","THomeBarBtn3","Close A/V limit"],["Patient connect","THomeBarBtn4","Start treatment"],["Treatment","THomeBarBtn1","BPM"],["Treatment","THomeBarBtn2","Special procedures"],["Treatment","THomeBarBtn3","Expand A/V limit"],["Treatment","THomeBarBtn4","Stop treatment"],["Treatment","THomeBarBtn5","Dialysys fluid"],["Treatment","THomeBarBtn6","UF"],["Treatment","THomeBarBtn7","Substitution Fluid"],["Stop treatment","THomeBarBtn1","BPM"],["Stop treatment","THomeBarBtn2","Special procedures"],["Stop treatment","THomeBarBtn3","Continue Treatment"],["Stop treatment","THomeBarBtn4","Rinseback"],["Stop treatment","THomeBarBtn5","Disconnect patient"],["After rinseback","THomeBarBtn1","BPM"],["After rinseback","THomeBarBtn2","Special procedures"],["After rinseback","THomeBarBtn3","Extra rinseback"],["After rinseback","THomeBarBtn4","Disconnect patient"],["Disconnect patient","THomeBarBtn1","BPM"],["Disconnect patient","THomeBarBtn2","Unload cassette"],["Disconnect patient","THomeBarBtn4","Disinfect / Rinse"]];
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Parse a single .dat file → { fileName, version, schema, startTime, records, alarms }
 // ─────────────────────────────────────────────────────────────────────────────
 function parseDat(buffer, fileName) {
-  const fmt = resolveFormat(buffer.byteLength);
+  const fmt = resolveFormat(buffer.byteLength, buffer);
   if (!fmt) return { fileName, error: 'Unsupported format / file size' };
 
   const view = new DataView(buffer);
@@ -909,7 +917,8 @@ let allRows = [];    // flat array of display rows
 function resetAll() {
   allFiles = [];
   allRows = [];
-  AZ.file = null; AZ.cat = null;
+  AZ.file = null; AZ.cat = null; AZ.alarmsOnly = false;
+  document.querySelectorAll('#tab-analyze .az-chk input').forEach(i => { i.checked = false; });
   document.getElementById('summary').style.display = 'none';
   document.getElementById('dropzone').style.display = 'block';
   document.getElementById('dz-folder').style.display = '';
@@ -955,8 +964,9 @@ async function processFiles(files) {
     DZ.progress(i, file.name);
     await new Promise(resolve => setTimeout(resolve, 0)); // yield to UI
 
-    const buf = await file.arrayBuffer();
-    const parsed = parseDat(buf, file.name);
+    let parsed;
+    try { parsed = parseDat(await file.arrayBuffer(), file.name); }
+    catch (e) { parsed = { fileName: file.name, error: 'Read error — ' + (e && e.message || e) }; }
     parsed.fileSize = file.size;
     parsed.startTs = (parsed.records && parsed.records.length) ? (parsed.records[0].ts || 0) : 0;
     allFiles.push(parsed);
@@ -1431,7 +1441,7 @@ function azRenderTable(f, cat) {
       + (compact ? `${tdTime}<td class="az-ph">${esc(phase)}</td>${cells}${tdText}`
                  : `${tdTime}<td class="az-ty">${esc(r.typeName)}</td>${tdText}<td class="az-ph">${esc(phase)}</td>${cells}`) + `</tr>`;
   }
-  if (rows.length > LIMIT) html += `<tr><td colspan="${5 + plan.length}" class="az-more">처음 ${LIMIT.toLocaleString()}행만 표시 — 전체는 CSV·Excel로 확인하세요.</td></tr>`;
+  if (rows.length > LIMIT) html += `<tr><td colspan="${(compact ? 4 : 5) + plan.length}" class="az-more">처음 ${LIMIT.toLocaleString()}행만 표시 — 전체는 CSV·Excel로 확인하세요.</td></tr>`;
   document.getElementById('az-head').innerHTML = head;
   document.getElementById('az-head').parentNode.classList.toggle('cat', !!cat);
   document.getElementById('az-body').innerHTML = html;
@@ -1439,7 +1449,13 @@ function azRenderTable(f, cat) {
 }
 
 function azJump(idx) {
-  const tr = document.getElementById('azr-' + idx);
+  let tr = document.getElementById('azr-' + idx);
+  if (!tr && !AZ.alarmsOnly) {            // beyond the 6,000 rows drawn — switch to 'ALARM 행만' so the alarm row is on screen
+    AZ.alarmsOnly = true;
+    document.querySelectorAll('#tab-analyze .az-chk input').forEach(i => { i.checked = true; });
+    renderAnalyze();
+    tr = document.getElementById('azr-' + idx);
+  }
   if (!tr) return;
   const wrap = document.getElementById('az-wrap');
   wrap.scrollTop = tr.offsetTop - wrap.querySelector('thead').offsetHeight - 8;
@@ -1492,6 +1508,8 @@ async function azExportXlsx(btn) {
   btn.disabled = true; btn.textContent = '…';
   try { await azLoadXlsx(); }
   catch (e) { btn.disabled = false; btn.textContent = label; alert('Excel 도구를 불러오지 못했습니다(오프라인?). CSV로 저장합니다.'); azExportCsv(); return; }
+  await new Promise(r => setTimeout(r, 30));   // let the '…' show before the heavy work
+  try {
   const { order, plan } = azOrder(f, cat);
   const bySrc = {}; for (const c of plan) bySrc[13 + c.si] = c;
   const phaseIdx = f.headers.indexOf('Hyd Phase HYD');
@@ -1527,8 +1545,10 @@ async function azExportXlsx(btn) {
   ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: f.records.length, c: order.length - 1 } }) };
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, (cat ? cat.label : 'BBOX').slice(0, 31));
-  XLSX.writeFile(wb, azExportName(f, cat, '.xlsx'));
-  btn.disabled = false; btn.textContent = label;
+  XLSX.writeFile(wb, azExportName(f, cat, '.xlsx'), { compression: true });   // ~⅓ the size (e.g. 20 MB → 6 MB)
+  } catch (e) {
+    alert('Excel 파일을 만들지 못했습니다(' + (e && e.message || e) + '). CSV로 저장합니다.'); azExportCsv();
+  } finally { btn.disabled = false; btn.textContent = label; }
 }
 
 function renderKeys() {
