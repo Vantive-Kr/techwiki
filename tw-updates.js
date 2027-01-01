@@ -18,6 +18,22 @@
  */
 var TW_UPDATES = [
   {
+    id: 'u-2027-01-01-bbox-macro8',
+    date: '2027-01-01',
+    kind: 'new',
+    title: 'Tools: BBOX 매크로 Ver.8 기능',
+    body: 'Analyze 탭에서 파라미터 7개(전도도·유량·펌프 등)별로 열을 모아 색 표시, 파일 알람 색인, 정렬된 CSV·Excel 저장. 매크로 없이 휴대폰에서도 됩니다.',
+    menu: 'Mediartis Tech & Analysis Helper (Web Edition)',
+  },
+  {
+    id: 'u-2027-01-01-bbox-guide',
+    date: '2027-01-01',
+    kind: 'improve',
+    title: 'Tools: BBOX 사용 가이드 개정',
+    body: 'Files·Analyze·CSV·Excel 사용법, 파라미터별 주요 알람·확인 포인트 표, 자주 묻는 질문을 새 기능에 맞췄습니다.',
+    menu: '사용 가이드 · Mediartis Helper',
+  },
+  {
     id: 'u-2026-12-25-case-report',
     date: '2026-12-25',
     kind: 'new',
