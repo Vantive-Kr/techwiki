@@ -465,6 +465,14 @@ header.bb-hdr .bb-badge{flex-shrink:0;background:rgba(0,0,0,0.2);border:1px soli
 .az-code:hover{border-color:var(--brand);color:var(--brand)}
 .az-code.in{background:#FFF3B0;border-color:#E3C94A;color:#5C4214;font-weight:800}
 @media (max-width:760px){.az-cr{flex-direction:column;gap:4px}.az-cl{flex:none}}
+.az-fr{background:#FFFBEA;margin:0 -12px;padding:8px 12px;border-radius:11px 11px 0 0;border-bottom:1px solid #EFE3B8!important}
+.az-fl{cursor:default;color:#5C4214!important;display:flex;flex-direction:column;gap:1px}
+.az-fl small,.az-cl b{font-weight:600;font-size:10px;color:var(--text-muted)}
+.az-cl b{font-weight:800;margin-left:6px;background:#FFF3B0;color:#5C4214;border-radius:999px;padding:0 6px}
+.az-cr.hit .az-cl{color:var(--text)}
+.az-code small{font-weight:700;font-size:9.5px;margin-left:3px;opacity:.7}
+.az-code em{font-style:normal;font-weight:700;font-size:9.5px;margin-left:5px;padding-left:5px;border-left:1px solid #E3C94A;color:#8A6418}
+.az-code.out{background:#fff;border-style:dashed;border-color:#C9B8C6;color:var(--text-secondary)}
 .az-tip{margin-top:10px;padding:10px 14px;border-radius:12px;background:#FFFAEB;border:1px solid rgba(176,125,46,.28);font-size:12.5px;color:#5C4214;line-height:1.55}
 .az-tip-en{display:block;font:500 11px 'Inter',sans-serif;color:#9A7A3C;margin-top:2px}
 .az-bar{display:flex;align-items:center;gap:12px;margin:16px 0 8px;flex-wrap:wrap}
@@ -640,7 +648,7 @@ button.az-btn{padding:6px 14px;font-size:12px}
       <div class="az-sec">Technical Errors <span class="az-sub">#559 · #560 제외 · 누르면 그 행으로</span></div>
       <div class="az-tech" id="az-tech"></div>
 
-      <div class="az-sec">Parameter <span class="az-sub">버튼을 누르면 매크로와 같이 관련 열을 앞으로 모아 색으로 표시 · 노란 번호 = 이 파일에 있는 알람</span></div>
+      <div class="az-sec">Parameter <span class="az-sub">버튼을 누르면 매크로와 같이 관련 열을 앞으로 모아 색으로 표시 · 노란 번호 = 이 파일에 있는 알람 · 점선 = 파라미터 목록에 없는 알람</span></div>
       <div class="az-cats" id="az-cats"></div>
       <div class="az-codes" id="az-codes"></div>
       <div class="az-tip" id="az-tip" hidden></div>
@@ -1329,15 +1337,28 @@ function renderAnalyze() {
   document.getElementById('az-cats').innerHTML = BB_CATS.map(c =>
     `<button class="az-chip${AZ.cat === c.id ? ' on' : ''}${counts[c.id] ? ' hit' : ''}" onclick="azSetCat('${c.id}')" title="${[...c.codes].sort((a, b) => a - b).map(n => '#' + n).join(' ')}">${c.label}${counts[c.id] ? `<b>${counts[c.id]}</b>` : ''}</button>`).join('');
 
-  // alarm numbers per parameter (the macro's key-alarm list for each button)
-  const inFile = new Map();
-  for (const r of recs) if (r.typeCode === 0 && !inFile.has(r.techCode)) inFile.set(r.techCode, r.recIdx);
-  document.getElementById('az-codes').innerHTML = BB_CATS.map(c => {
+  // alarm numbers per parameter (the macro's key-alarm list for each button), indexed with this file's alarms
+  const inFile = new Map();                       // code → {n, at}
+  for (const r of recs) if (r.typeCode === 0) {
+    const x = inFile.get(r.techCode);
+    if (x) x.n++; else inFile.set(r.techCode, { n: 1, at: r.recIdx });
+  }
+  const catsOf = code => BB_CATS.filter(c => c.codes.includes(code));
+  const fileCodes = [...inFile.keys()].filter(n => !TECH_EXCLUDE.has(n));
+  const mapped = fileCodes.filter(n => catsOf(n).length), unmapped = fileCodes.filter(n => !catsOf(n).length);
+  const times = n => inFile.get(n).n > 1 ? `<small>×${inFile.get(n).n}</small>` : '';
+  const fileRow = fileCodes.length ? `<div class="az-cr az-fr"><div class="az-cl az-fl">이 파일 알람<small>${mapped.length ? `파라미터 ${mapped.length}종` : '파라미터 해당 없음'}</small></div><div class="az-cp">`
+    + mapped.map(n => catsOf(n).map(c => `<button class="az-code in" title="#${n} ${esc(getErrorMsg(n))} → ${c.label}" onclick="azCode('${c.id}',${inFile.get(n).at})">${n}${times(n)}<em>${c.label}</em></button>`).join('')).join('')
+    + unmapped.map(n => `<button class="az-code out" title="#${n} ${esc(getErrorMsg(n))} — 매크로 파라미터 목록에 없는 알람 (누르면 그 행으로)" onclick="azCode(null,${inFile.get(n).at})">${n}${times(n)}</button>`).join('')
+    + `</div></div>` : '';
+  document.getElementById('az-codes').innerHTML = fileRow + BB_CATS.map(c => {
+    let hit = 0;
     const pills = [...c.codes].sort((a, b) => a - b).map(n => {
-      const at = inFile.get(n);
-      return `<button class="az-code${at !== undefined ? ' in' : ''}" title="#${n} ${esc(getErrorMsg(n))}${at !== undefined ? ' — 이 파일에 있음' : ''}" onclick="azCode('${c.id}',${at === undefined ? -1 : at})">${n}</button>`;
+      const x = inFile.get(n);
+      if (x) hit++;
+      return `<button class="az-code${x ? ' in' : ''}" title="#${n} ${esc(getErrorMsg(n))}${x ? ` — 이 파일에 ${x.n}회` : ''}" onclick="azCode('${c.id}',${x ? x.at : -1})">${n}${x ? times(n) : ''}</button>`;
     }).join('');
-    return `<div class="az-cr${AZ.cat === c.id ? ' on' : ''}"><button class="az-cl" onclick="azSetCat('${c.id}')">${c.label}</button><div class="az-cp">${pills}</div></div>`;
+    return `<div class="az-cr${AZ.cat === c.id ? ' on' : ''}${hit ? ' hit' : ''}"><button class="az-cl" onclick="azSetCat('${c.id}')">${c.label}${hit ? `<b>${hit}</b>` : ''}</button><div class="az-cp">${pills}</div></div>`;
   }).join('');
 
   // technical errors (macro "Search Technical Errors": ALARM + Tech Code, except #559/#560)
@@ -1360,8 +1381,8 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '
 
 matchMedia('(max-width:760px)').addEventListener('change', () => { if (document.getElementById('tab-analyze').style.display === 'block') renderAnalyze(); });
 function azCode(id, at) {              // alarm-number pill: select its parameter, jump to the alarm if it is in the file
-  if (AZ.cat !== id) { AZ.cat = id; renderAnalyze(); }
-  if (at >= 0) { if (AZ.alarmsOnly || document.getElementById('azr-' + at)) azJump(at); }
+  if (id && AZ.cat !== id) { AZ.cat = id; renderAnalyze(); }
+  if (at >= 0) azJump(at);
 }
 function azSetCat(id) { AZ.cat = AZ.cat === id ? null : id; renderAnalyze(); }
 function azSetFile(name) { AZ.file = name; AZ.cat = null; renderAnalyze(); }
