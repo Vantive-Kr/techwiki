@@ -377,6 +377,55 @@ footer { border-top: 1px solid var(--rule); max-width: 900px; margin: 0 auto; pa
 @media(prefers-reduced-motion:reduce){.site-header.ah-snap{transition:opacity .25s ease;}}
 @media print{.site-header{transform:none!important;opacity:1!important;}}
 </style>
+<style id="guide-v3">
+/* 2027-01-01 후속255 — 매크로 Ver.8 기능(Files·Analyze·CSV/Excel) 가이드 */
+.g-folder{display:flex;justify-content:flex-end;margin-top:.5rem}
+.g-link{font-size:.72rem;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.g-az{display:inline-block;padding:.15rem .55rem;border:1px solid var(--accent);border-radius:6px;color:var(--accent);font-size:.62rem;font-weight:800;background:var(--surface)}
+.g-top{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.5rem}
+.g-sel{flex:1 1 260px;min-width:0;padding:.35rem .6rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-size:.66rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-range{font-size:.6rem;color:var(--text-muted);font-weight:600}
+.g-sec{font-size:.58rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:.7rem 0 .35rem}
+.g-sec span{font-weight:500;letter-spacing:0;text-transform:none;color:var(--text-muted);margin-left:.4rem}
+.g-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.3rem .6rem}
+.g-te{display:flex;gap:.6rem;font-size:.66rem;padding:.2rem 0}
+.g-te .t{color:var(--text-muted)} .g-te .c{color:var(--accent);font-weight:800;min-width:2.2rem}
+.g-chips{display:flex;flex-wrap:wrap;gap:.3rem}
+.g-chip{padding:.22rem .6rem;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:.62rem;font-weight:700;color:var(--text-secondary)}
+.g-chip b,.g-ir .l b{font-size:.55rem;margin-left:.3rem;padding:0 .35rem;border-radius:999px;background:#FFF3B0;color:#5C4214}
+.g-chip.hit{color:var(--accent);border-color:var(--accent)}
+.g-chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.g-idx{margin-top:.45rem;padding:0 .6rem}
+.g-ir{display:flex;gap:.6rem;align-items:flex-start;padding:.3rem 0;border-bottom:1px solid var(--rule-soft);font-size:.62rem}
+.g-ir:last-child{border-bottom:0}
+.g-ir .l{flex:0 0 6.6rem;font-weight:700;color:var(--text-secondary)}
+.g-ir .l small{display:block;font-size:.52rem;font-weight:600;color:var(--text-muted)}
+.g-ir.on{box-shadow:inset 3px 0 0 var(--accent);margin-left:-.6rem;padding-left:.6rem}
+.g-ir.on .l{color:var(--accent)}
+.g-fr{background:#FFFBEA;margin:0 -.6rem;padding:.4rem .6rem;border-radius:9px 9px 0 0}
+.g-fr .l{color:#5C4214}
+.g-ir .p{display:flex;flex-wrap:wrap;gap:.22rem}
+.g-p{border:1px solid #E6DCE4;background:#FAF7F9;color:#6B5468;border-radius:5px;padding:.02rem .35rem;font-size:.58rem;font-weight:600}
+.g-p.in{background:#FFF3B0;border-color:#E3C94A;color:#5C4214;font-weight:800}
+.g-p.in em{font-style:normal;font-size:.5rem;margin-left:.3rem;padding-left:.3rem;border-left:1px solid #E3C94A;color:#8A6418}
+.g-p.out{background:#fff;border-style:dashed;border-color:#C9B8C6}
+.g-tip{margin-top:.5rem;padding:.45rem .7rem;border-radius:9px;background:#FFFAEB;border:1px solid rgba(176,125,46,.28);font-size:.64rem;color:#5C4214}
+.g-tip small{display:block;color:#9A7A3C;font-size:.56rem}
+.g-tbl{min-width:720px}
+.g-tbl th{background:#F7F2F6;color:#1B1219;letter-spacing:0;text-transform:none;font-size:.58rem}
+.g-tbl td{color:#1B1219;white-space:nowrap;font-variant-numeric:tabular-nums;padding:.35rem .6rem}
+.g-tbl tr{background:#fff}
+.g-tbl .ty{color:#8A7589;font-size:.56rem}
+.g-tbl .ph{border-right:2px solid #E3D6E1}
+.g-note{font-size:.58rem;color:var(--text-muted);margin-top:.35rem;text-align:right}
+.sw{display:inline-block;width:.7rem;height:.7rem;border-radius:3px;border:1px solid rgba(0,0,0,.12);vertical-align:-.08rem;margin:0 .2rem 0 .45rem}
+.sw:first-child{margin-left:0}
+.sw.big{width:.85rem;height:.85rem;margin-left:0}
+.g-ptbl td{vertical-align:top}
+.g-ptbl td.mono{font-size:.78rem;line-height:1.6;min-width:9rem}
+.theme-dark .g-box,.theme-dark .g-sel,.theme-dark .g-chip{background:var(--surface)}
+@media (max-width:700px){.g-ir{flex-direction:column;gap:.2rem}.g-ir .l{flex:none}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">본문 바로가기</a>
@@ -393,22 +442,22 @@ footer { border-top: 1px solid var(--rule); max-width: 900px; margin: 0 auto; pa
 
 <header class="site-header" role="banner">
   <div class="hx-title">Mediartis <span class="t-long">Tech &amp; Analysis </span>Helper Guide</div>
-  <span class="header-badge">Web Edition · v2.0</span>
+  <span class="header-badge">Web Edition · v3.0</span>
 </header>
 
 <section class="hero">
   <div class="hero-eyebrow">Technical Support · Field Tool Guide</div>
   <h1>Mediartis Tech<br><span>&amp; Analysis Helper guide </span></h1>
-  <p class="hero-sub">Artis 투석기 블랙박스 <strong>.dat 파일</strong>을 브라우저에서 바로 열어 알람 이력을 확인하고, 카테고리별로 우선 정렬하고, <strong>CSV로 내보내는</strong> 웹 도구의 사용 가이드입니다. 알람 확인·분류·CSV 변환 같은 <strong>1차 점검</strong>은 Excel 매크로 없이 처리할 수 있으며, 센서 값까지 파고드는 <strong>자세한 분석은 Excel Analysis Helper(Macro)</strong>를 사용하세요.</p>
+  <p class="hero-sub">Artis 투석기 블랙박스 <strong>.dat 파일</strong>을 브라우저에서 바로 열어 알람 이력을 보고, <strong>Excel 매크로(Artis BBOX Analysis Helper Ver.8)와 같은 방식</strong>으로 파라미터별 열을 모아 색으로 표시하고, <strong>CSV·Excel로 내보내는</strong> 웹 도구의 사용 가이드입니다. 휴대폰에서도, 노트북에서도 매크로를 따로 돌리지 않고 한 번에 분석할 수 있습니다.</p>
   <div class="s-kpi">
-    <div><div class="s-lab">분석 탭</div><div class="s-val p">4<small>개</small></div><div class="s-sub">Alarm Log · Files · Macro · Triage</div></div>
+    <div><div class="s-lab">분석 탭</div><div class="s-val p">3<small>개</small></div><div class="s-sub">Alarm Log · Files · Analyze</div></div>
     <div><div class="s-lab">지원 포맷</div><div class="s-val">4<small>종</small></div><div class="s-sub">8.09 · 8.33 · 8.60 · 9.05</div></div>
-    <div><div class="s-lab">알람 설명 내장</div><div class="s-val">356<small>개</small></div><div class="s-sub">코드 #1 – #678</div></div>
-    <div><div class="s-lab">Triage 카테고리</div><div class="s-val g">11<small>개</small></div><div class="s-sub">혈액회로 · 압력 · 전도도 등</div></div>
+    <div><div class="s-lab">알람 설명 내장</div><div class="s-val">700<small>개</small></div><div class="s-sub">코드 #1 – #700 (매크로 Ver.8)</div></div>
+    <div><div class="s-lab">파라미터 버튼</div><div class="s-val g">7<small>개</small></div><div class="s-sub">전도도 · 유량 · 펌프 · 압력 · 온도 · UF 등</div></div>
   </div>
   <div class="hero-meta">
     <span class="hero-meta-item">Vantive Korea Technical Support</span>
-    <span class="hero-meta-item">2026.10 개정</span>
+    <span class="hero-meta-item">2027.01 개정 · 매크로 Ver.8 기준</span>
     <span class="hero-meta-item">설치 불필요 · 오프라인 동작</span>
   </div>
 </section>
@@ -419,12 +468,11 @@ footer { border-top: 1px solid var(--rule); max-width: 900px; margin: 0 auto; pa
     <a class="s-tab" href="#s-load"><span class="n">02</span>파일 불러오기</a>
     <a class="s-tab" href="#s-summary"><span class="n">03</span>요약 카드</a>
     <a class="s-tab" href="#s-log"><span class="n">04</span>Alarm Log</a>
-    <a class="s-tab new" href="#s-macro"><span class="n">05</span>Macro</a>
-    <a class="s-tab new" href="#s-triage"><span class="n">06</span>Triage</a>
-    <a class="s-tab" href="#s-files"><span class="n">07</span>Files · 초기화</a>
-    <a class="s-tab" href="#s-csv"><span class="n">08</span>CSV</a>
-    <a class="s-tab" href="#s-format"><span class="n">09</span>지원 포맷</a>
-    <a class="s-tab" href="#s-faq"><span class="n">10</span>문제 해결</a>
+    <a class="s-tab" href="#s-files"><span class="n">05</span>Files</a>
+    <a class="s-tab new" href="#s-analyze"><span class="n">06</span>Analyze</a>
+    <a class="s-tab new" href="#s-export"><span class="n">07</span>CSV · Excel</a>
+    <a class="s-tab" href="#s-format"><span class="n">08</span>지원 포맷</a>
+    <a class="s-tab" href="#s-faq"><span class="n">09</span>문제 해결</a>
   </div>
 </nav>
 
@@ -434,69 +482,66 @@ footer { border-top: 1px solid var(--rule); max-width: 900px; margin: 0 auto; pa
 <section id="s-overview">
   <div class="section-label"><span class="label-bar"></span>01 · Overview</div>
   <h2>이 도구로 할 수 있는 일</h2>
-  <p class="section-desc">HTML 파일 하나를 브라우저로 열면 바로 쓸 수 있습니다. 파일은 <strong>외부 서버로 전송되지 않고</strong> 내 PC의 브라우저 안에서만 처리됩니다.</p>
+  <p class="section-desc">Techwiki 메뉴에서 열면 바로 쓸 수 있습니다. 파일은 <strong>외부 서버로 전송되지 않고</strong> 내 기기의 브라우저 안에서만 처리됩니다.</p>
 
   <div class="feat-grid">
-    <div class="feat"><div class="feat-k">LOAD</div><div class="feat-t">드래그 &amp; 드롭 분석</div><div class="feat-s">.dat 파일을 화면에 끌어다 놓으면 버전을 자동으로 감지해 바로 분석합니다. 여러 파일을 한 번에 넣을 수 있습니다.</div></div>
+    <div class="feat"><div class="feat-k">LOAD</div><div class="feat-t">파일 · 폴더 불러오기</div><div class="feat-s">.dat 파일을 끌어다 놓거나, PC에서는 <strong>폴더째</strong> 불러옵니다. 버전은 자동으로 감지합니다.</div></div>
     <div class="feat"><div class="feat-k">ALARM LOG</div><div class="feat-t">전체 레코드 조회</div><div class="feat-s">발생 시각·타입·코드·설명을 표로 보고, 키워드·파일·타입으로 걸러내고, 컬럼 클릭으로 정렬합니다.</div></div>
-    <div class="feat"><div class="feat-k">MACRO</div><div class="feat-t">파일별 고유 알람 요약</div><div class="feat-s">Excel 매크로의 "알람 확인 + CSV 변환"을 재현합니다. 파일마다 중복을 뺀 알람 목록을 날짜순으로 보여줍니다.</div></div>
-    <div class="feat"><div class="feat-k">TRIAGE</div><div class="feat-t">카테고리별 우선 정렬</div><div class="feat-s">혈액회로·압력·전도도 등 11개 카테고리 중 하나를 고르면 해당 알람이 번호와 함께 맨 위로 올라옵니다.</div></div>
-    <div class="feat"><div class="feat-k">EXPORT</div><div class="feat-t">CSV 내보내기</div><div class="feat-s">파일 단위 또는 전체를 CSV로 저장해 <strong>Excel Analysis Helper(Macro)</strong>에서 센서 값까지 이어서 분석할 수 있습니다.</div></div>
-    <div class="feat"><div class="feat-k">OFFLINE</div><div class="feat-t">설치·인터넷 불필요</div><div class="feat-s">한 번 열린 뒤에는 인터넷 연결 없이도 동작합니다. 데이터는 브라우저 메모리에만 머뭅니다.</div></div>
+    <div class="feat"><div class="feat-k">FILES</div><div class="feat-t">파일별 알람 목록</div><div class="feat-s">매크로 <strong>Main 시트</strong>와 같습니다. 파일마다 시작 시각·버전·알람 목록을 보고 CSV로 변환합니다.</div></div>
+    <div class="feat"><div class="feat-k">ANALYZE</div><div class="feat-t">파라미터별 분석</div><div class="feat-s">매크로 <strong>분석 창</strong>과 같습니다. Technical Errors, 파라미터 버튼 7개, 파일 알람 색인, 색 표시까지.</div></div>
+    <div class="feat"><div class="feat-k">EXPORT</div><div class="feat-t">정렬된 CSV · Excel</div><div class="feat-s">고른 파라미터 순서대로 열을 정리해 CSV 또는 <strong>색칠된 Excel</strong>로 저장합니다. 매크로를 다시 돌릴 필요가 없습니다.</div></div>
+    <div class="feat"><div class="feat-k">OFFLINE</div><div class="feat-t">설치·인터넷 불필요</div><div class="feat-s">한 번 열린 뒤에는 인터넷 없이도 동작합니다(Excel 저장만 처음 1회 인터넷 필요). 데이터는 브라우저 메모리에만 머뭅니다.</div></div>
   </div>
 
   <h3>작업 흐름 한눈에</h3>
   <div class="flow">
-    <div class="flow-node"><div class="flow-k">STEP 1</div><div class="flow-t">.dat 복사</div><div class="flow-s">장비에서 USB로 블랙박스 파일을 PC로 옮깁니다.</div></div>
+    <div class="flow-node"><div class="flow-k">STEP 1</div><div class="flow-t">불러오기</div><div class="flow-s">USB의 .dat 파일(또는 폴더)을 드롭존에 넣습니다.</div></div>
     <div class="flow-arrow">→</div>
-    <div class="flow-node"><div class="flow-k">STEP 2</div><div class="flow-t">드롭</div><div class="flow-s">도구 화면의 점선 영역에 파일을 놓습니다.</div></div>
+    <div class="flow-node"><div class="flow-k">STEP 2</div><div class="flow-t">Files</div><div class="flow-s">어느 파일에 어떤 알람이 났는지 훑고 <strong>Analyze ›</strong>를 누릅니다.</div></div>
     <div class="flow-arrow">→</div>
-    <div class="flow-node"><div class="flow-k">STEP 3</div><div class="flow-t">탭에서 분석</div><div class="flow-s">Macro로 훑고 Triage로 좁히고 Alarm Log로 확인합니다.</div></div>
+    <div class="flow-node"><div class="flow-k">STEP 3</div><div class="flow-t">Analyze</div><div class="flow-s">알람이 해당하는 파라미터 버튼을 눌러 관련 값을 확인합니다.</div></div>
     <div class="flow-arrow">→</div>
-    <div class="flow-node"><div class="flow-k">STEP 4</div><div class="flow-t">CSV 저장</div><div class="flow-s">필요한 파일을 CSV로 받아 보고서나 추가 분석에 씁니다.</div></div>
+    <div class="flow-node"><div class="flow-k">STEP 4</div><div class="flow-t">저장</div><div class="flow-s">정렬된 CSV·Excel로 받아 보고서·공유에 씁니다.</div></div>
   </div>
 
-  <div class="callout warn"><span class="ct">자세한 분석은 Excel Analysis Helper(Macro)로</span>이 웹 도구는 알람 이력 확인·카테고리 분류·CSV 변환 등 <strong>현장에서의 빠른 1차 점검</strong>용입니다. 센서 값 추이 분석처럼 <strong>자세한 분석이 필요하면 Excel Analysis Helper(Macro)(.xlsm)를 사용하세요.</strong> 웹에서 내보낸 CSV(<code>_1.csv</code>)를 그대로 이어서 분석할 수 있습니다.</div>
+  <div class="callout pine"><span class="ct">Excel 매크로 Ver.8과 같은 결과</span>부산 TS에서 만든 <strong>Artis BBOX Analysis Helper Ver.8</strong>(.xlsm)의 변환 규칙과 분석 버튼을 그대로 옮겼습니다. 같은 .dat 파일이면 웹에서 받은 CSV와 매크로 CSV가 <strong>칸 하나까지 같습니다</strong>. PC에서 매크로로 작업하던 분도 이 도구에서 바로 분석하고 Excel로 받을 수 있습니다.</div>
 
-  <div class="callout pine"><span class="ct">지원 브라우저</span>Chrome, Edge, Safari, Firefox 최신 버전에서 동작합니다. Internet Explorer는 지원하지 않습니다.</div>
+  <div class="callout"><span class="ct">지원 브라우저</span>Chrome, Edge, Safari, Firefox 최신 버전에서 동작합니다. Internet Explorer는 지원하지 않습니다.</div>
 </section>
 
 <!-- 02 -->
 <section id="s-load">
   <div class="section-label"><span class="label-bar"></span>02 · Load Files</div>
   <h2>파일 불러오기</h2>
-  <p class="section-desc">처음 화면에 보이는 점선 영역(드롭존)으로 .dat 파일을 넣습니다. 끌어다 놓거나 클릭해서 고르는 두 가지 방법이 있습니다.</p>
+  <p class="section-desc">처음 화면의 드롭존으로 .dat 파일을 넣습니다. 끌어다 놓기, 클릭해서 고르기, PC에서는 <strong>폴더째 불러오기</strong>까지 세 가지 방법이 있습니다.</p>
 
   <div class="mock-cap">첫 화면 · 드롭존</div>
   <div class="mock">
-    <div class="mock-bar"><i></i><i></i><i></i><span class="ttl">&gt;&gt;&gt; Mediartis Tech &amp; Analysis Helper · Web Edition</span></div>
+    <div class="mock-bar"><i></i><i></i><i></i><span class="ttl">Mediartis Tech &amp; Analysis Helper · Web Edition</span></div>
     <div class="mock-body">
       <div class="pin"><span class="mk">A</span>
         <div class="m-drop">
-          <svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="4" y="8" width="30" height="36" rx="4" fill="#f3e8f2" stroke="#72256B" stroke-width="2"/><path d="M34 8v8h8M34 8l8 8" stroke="#72256B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 20v14M18 28l6 6 6-6" stroke="#72256B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h4>Drop .dat files here</h4>
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#F3E8F2"/><path d="M20 27V13M14 19l6-6 6 6" stroke="#72256B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h4>Drop BBOX .dat files here</h4>
           <p>Or click to browse · Multiple files supported · All Artis BBOX formats (8.09 / 8.33 / 8.60 / 9.05)</p>
         </div>
       </div>
-      <div class="pin" style="margin-top:0.4rem"><span class="mk">B</span>
-        <div class="m-prog"><i></i></div>
-        <div style="font-size:0.68rem;color:var(--text-secondary);margin-top:0.35rem">Parsing BB12_200326_0703_C400AD3B7AF2_33434.dat (2/3)…</div>
-      </div>
+      <div class="pin g-folder"><span class="mk">B</span><span class="g-link">폴더째 불러오기</span></div>
     </div>
   </div>
   <div class="mk-list">
-    <div class="mk-row"><span class="mk">A</span><b>드롭존</b><span class="d">파일을 끌어다 놓거나, 영역을 클릭해 파일 선택 창을 엽니다. 선택 창에서는 Ctrl(⌘)+클릭으로 여러 파일을 고를 수 있습니다.</span></div>
-    <div class="mk-row"><span class="mk">B</span><b>진행 표시줄</b><span class="d">여러 파일을 넣으면 어떤 파일을 몇 번째로 처리 중인지 보여줍니다. 끝나면 결과 화면으로 바뀝니다.</span></div>
+    <div class="mk-row"><span class="mk">A</span><b>드롭존</b><span class="d">파일을 끌어다 놓거나, 영역을 클릭해 파일 선택 창을 엽니다. 선택 창에서는 Ctrl(⌘)+클릭으로 여러 파일을 고를 수 있습니다. 놓으면 파일이 원 안으로 빨려 들어가며 분석 진행률이 표시됩니다.</span></div>
+    <div class="mk-row"><span class="mk">B</span><b>폴더째 불러오기</b><span class="d">PC 전용. USB의 블랙박스 폴더를 고르면 안에 있는 <strong>.dat 파일만</strong> 모두 불러옵니다(매크로의 Select folder + Check Alarms와 같음). 휴대폰에서는 보이지 않습니다.</span></div>
   </div>
 
   <h3>단계별 순서</h3>
   <div class="steps">
-    <div class="step"><span class="step-n">01</span><div><div class="step-t">장비에서 .dat 파일 복사</div><div class="step-s">Artis 투석기에서 USB 등으로 블랙박스 파일을 PC에 옮깁니다. 파일명은 <code>BB12_YYMMDD_HHMM_…dat</code> 또는 <code>TalkFile_BB11_…dat</code> 형태입니다.</div></div></div>
-    <div class="step"><span class="step-n">02</span><div><div class="step-t">드롭존에 파일 놓기</div><div class="step-s">파일을 점선 영역 위로 끌고 오면 테두리 색이 바뀌고, 놓는 순간 분석이 시작됩니다.</div></div></div>
+    <div class="step"><span class="step-n">01</span><div><div class="step-t">장비에서 .dat 파일 복사</div><div class="step-s">Artis 투석기에서 USB로 블랙박스 파일을 받습니다. 파일명은 <code>BB03_291226_0635_…dat</code>처럼 <code>BB번호_일월연_시분_…</code> 형태입니다.</div></div></div>
+    <div class="step"><span class="step-n">02</span><div><div class="step-t">드롭존에 넣기</div><div class="step-s">파일을 끌어다 놓거나, 클릭해 고르거나, <strong>폴더째 불러오기</strong>로 폴더를 선택합니다.</div></div></div>
     <div class="step"><span class="step-n">03</span><div><div class="step-t">버전 자동 감지 후 결과 표시</div><div class="step-s">파일 크기로 8.09 / 8.33 / 8.60 / 9.05 중 하나를 판별해 모든 레코드를 읽습니다. 별도 설정은 필요 없습니다.</div></div></div>
   </div>
 
-  <div class="callout warn"><span class="ct">파일 추가는 초기화 후</span>분석이 끝나면 드롭존이 사라집니다. 파일을 더 넣으려면 <strong>Reset</strong>(또는 Files 탭의 <strong>Clear All</strong>)을 누른 뒤, 분석할 파일을 <strong>모두 한 번에</strong> 다시 넣으세요.</div>
+  <div class="callout warn"><span class="ct">파일 추가는 초기화 후</span>분석이 끝나면 드롭존이 사라집니다. 파일을 더 넣으려면 <strong>Reset</strong>을 누른 뒤, 분석할 파일을 <strong>모두 한 번에</strong> 다시 넣으세요.</div>
   <div class="callout neg"><span class="ct">Unsupported format / file size</span>파일 크기가 지원 포맷 계산식과 맞지 않으면 이 오류가 표시됩니다. 복사 중 파일이 잘렸는지 확인하고, 다시 받은 뒤에도 같다면 기술지원 담당자에게 문의하세요.</div>
   <h3 id="s-mobile">휴대폰에서 USB로 바로 열기 (iPhone · iPad · 안드로이드)</h3>
   <p class="body">USB-C 단자가 있는 iPhone·iPad·안드로이드 휴대폰에는 장비의 USB 메모리를 <strong>PC 없이 바로 연결</strong>해 .dat 파일을 열 수 있습니다. 현장에서 파일을 옮기는 단계 없이 곧바로 분석할 수 있습니다. (아래 화면은 iPhone 기준이며, 안드로이드 순서는 화면 아래에 정리했습니다.)</p>
@@ -511,7 +556,7 @@ footer { border-top: 1px solid var(--rule); max-width: 900px; margin: 0 auto; pa
     <figure class="shot"><img src="data:image/jpeg;base64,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" alt="분석할 .dat 파일 2개를 선택한 화면" loading="lazy">
       <figcaption><span class="no">04</span><span><b>.dat 파일을 모두 선택합니다</b><br>파일을 하나씩 눌러 체크하거나 아래 <b>전체 선택</b>을 누른 뒤, 오른쪽 위 <b>열기</b>를 누릅니다.</span></figcaption></figure>
     <figure class="shot"><img src="data:image/jpeg;base64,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f2xdf881/wC+qOePcPZyOkorm/7Yuv8Anmv/AH1R/bF1/wA81/76o549w9nI6SmswUZPGK53+2bn/nmv/fVUbi6ubr5ZmAX+6vT8fWpdSKBU2LdXH2q5aZfuj5V+g71BRRXPJ3dzdKyHxSGCZLgDOw8j2PWuxikSVBJGcqeQa4upYZ57YnyGwD1U8itadRJWZE4X1OzormhrF13jX/vr/wCtS/2xdf8APNf++q1549zP2cjpKK5v+2Lr/nmv/fVH9sXX/PNf++qOePcPZyOkorm/7Yuv+ea/99Uf2xdf881/76o549w9nI6Siub/ALYuv+ea/wDfVH9sXX/PNf8Avqjnj3D2cjpKK5v+2Lr/AJ5r/wB9Uf2xdf8APNf++qOePcPZyOkorm/7Yuv+ea/99Uf2xdf881/76o549w9nI6Siub/ti6/55r/31R/bF1/zzX/vqjnj3D2cjpKK5v8Ati6/55r/AN9Uf2xdf881/wC+qOePcPZyOkorm/7Yuv8Anmv/AH1R/bF1/wA81/76o549w9nI6Siub/ti6/55r/31R/bF1/zzX/vqjnj3D2cjpKr3NxHbRGWXgD9fasFtXuyMCNQfrmqM001wwedtxHQdhUyqRQ1TfUiyzEyP95iWP40tFFczd9TYKKKKBn//1/3EoooriOsKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//9D9xKKKK4jrCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKQBRRRTAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//R/cSiiiuI6wooooAK8Q/aL+Iknwx+EWq+I7OURXsiLZ2TE4xcTnYrZ/2QS34V7fXmPxG+FHhz4o3Gjt4oeZ7fR7z7atopXyZ5AMKJgQdwXqAMc1rQlCNRSnsjSjKEailPZHzZ8E/if4g1D4deOvCesaz/AGtq/haO5kh1JJA5lglt2khcOOpQgj2NfQnwE1vVPEfwZ8N69rk73N3dadHLPNIcs7HqSfWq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" alt="분석이 끝난 결과 화면" loading="lazy">
-      <figcaption><span class="no">05</span><span><b>결과가 바로 표시됩니다</b><br>요약 카드와 Alarm Log·Files·Macro·Triage 탭이 PC와 같게 나옵니다.</span></figcaption></figure>
+      <figcaption><span class="no">05</span><span><b>결과가 바로 표시됩니다</b><br>요약 카드와 Alarm Log·Files·Analyze 탭이 PC와 같게 나옵니다.</span></figcaption></figure>
   </div>
 
   <h3 id="s-android">안드로이드에서 열기</h3>
@@ -523,9 +568,8 @@ footer { border-top: 1px solid var(--rule); max-width: 900px; margin: 0 auto; pa
     <div class="step"><span class="step-n">04</span><div><div class="step-t">.dat 파일을 모두 선택</div><div class="step-s">첫 파일을 <strong>길게 눌러</strong> 선택한 뒤 나머지 파일을 차례로 탭하고, 오른쪽 위 <strong>선택</strong>(또는 <strong>열기</strong>)을 누릅니다. 결과 화면은 iPhone과 같습니다.</div></div></div>
   </div>
 
-  <div class="callout pine"><span class="ct">여러 파일은 한 번에</span>PC와 마찬가지로 분석이 끝나면 드롭존이 사라집니다. 파일을 더 넣으려면 <strong>Reset</strong>을 누르고, 분석할 파일을 <strong>모두 한 번에</strong> 다시 선택하세요.</div>
-  <div class="callout"><span class="ct">표는 옆으로 밀어서 보기</span>휴대폰 화면에서는 표가 화면보다 넓어 일부가 가려집니다. <strong>표 위를 좌우로 밀면</strong> 나머지 열(Type · Code · Description · CSV)이 보입니다. 상단 탭(Alarm Log · Files · Macro · Triage)도 좌우로 밀 수 있습니다.</div>
-  <div class="callout warn"><span class="ct">USB가 보이지 않을 때</span>iPhone·iPad는 파일 앱의 <strong>둘러보기 → 위치</strong>, 안드로이드는 파일 선택 화면의 <strong>≡ 메뉴</strong>에 USB 이름이 나타나야 합니다. 안드로이드는 설정에서 <strong>OTG 연결</strong>이 꺼져 있으면 켜 주세요. 그래도 나타나지 않으면 케이블·USB 메모리를 다시 연결하고, 그래도 안 되면 PC로 파일을 옮긴 뒤 위 방법으로 불러오세요.</div>
+  <div class="callout pine"><span class="ct">휴대폰에서는 보기 쉽게 바뀝니다</span>Files 탭은 파일마다 세로 카드로 쌓이고, Analyze 탭에서 파라미터를 고르면 <strong>시간 → Hyd Phase → 해당 파라미터 값</strong>이 먼저 나와 옆으로 밀지 않고 볼 수 있습니다. 나머지 열은 표를 좌우로 밀면 보입니다.</div>
+  <div class="callout warn"><span class="ct">USB가 보이지 않을 때</span>iPhone·iPad는 파일 앱의 <strong>둘러보기 → 위치</strong>, 안드로이드는 파일 선택 화면의 <strong>≡ 메뉴</strong>에 USB 이름이 나타나야 합니다. 안드로이드는 설정에서 <strong>OTG 연결</strong>이 꺼져 있으면 켜 주세요. 그래도 나타나지 않으면 케이블·젠더를 바꿔 다시 연결해 보세요.</div>
 </section>
 
 <!-- 03 -->
@@ -538,16 +582,16 @@ footer { border-top: 1px solid var(--rule); max-width: 900px; margin: 0 auto; pa
     <div class="mock-bar"><i></i><i></i><i></i><span class="ttl">결과 화면 · 상단</span></div>
     <div class="mock-body">
       <div class="m-stats">
-        <div class="m-stat pin"><span class="mk">A</span><div class="l">Files</div><div class="v">3</div></div>
-        <div class="m-stat pin"><span class="mk">B</span><div class="l">Total Records</div><div class="v t">1,472</div></div>
-        <div class="m-stat pin"><span class="mk">C</span><div class="l">Alarm Events</div><div class="v">38</div></div>
-        <div class="m-stat pin"><span class="mk">D</span><div class="l">Detected Versions</div><div class="v s">8.60, 9.05</div></div>
+        <div class="m-stat pin"><span class="mk">A</span><div class="l">Files</div><div class="v">2</div></div>
+        <div class="m-stat pin"><span class="mk">B</span><div class="l">Total Records</div><div class="v t">4,687</div></div>
+        <div class="m-stat pin"><span class="mk">C</span><div class="l">Alarm Events</div><div class="v">61</div></div>
+        <div class="m-stat pin"><span class="mk">D</span><div class="l">Detected Versions</div><div class="v s">9.05</div></div>
       </div>
     </div>
   </div>
   <div class="mk-list">
     <div class="mk-row"><span class="mk">A</span><b>Files</b><span class="d">불러온 .dat 파일 수 (오류 파일 포함)</span></div>
-    <div class="mk-row"><span class="mk">B</span><b>Total Records</b><span class="d">모든 파일의 전체 레코드 수. 알람뿐 아니라 자동 이벤트, 작업자 조작, 설정값 변경까지 포함합니다.</span></div>
+    <div class="mk-row"><span class="mk">B</span><b>Total Records</b><span class="d">모든 파일의 전체 레코드 수. 알람뿐 아니라 자동 이벤트, 작업자 조작, 설정값 변경, 진단 기록까지 포함합니다.</span></div>
     <div class="mk-row"><span class="mk">C</span><b>Alarm Events</b><span class="d">실제 알람 레코드 수 (Type = ALARM)</span></div>
     <div class="mk-row"><span class="mk">D</span><b>Detected Versions</b><span class="d">감지된 파일 버전 목록. 형식이 맞지 않는 파일이 있으면 <code>ERR</code>로 표시됩니다.</span></div>
   </div>
@@ -562,7 +606,7 @@ footer { border-top: 1px solid var(--rule); max-width: 900px; margin: 0 auto; pa
   <div class="mock">
     <div class="mock-bar"><i></i><i></i><i></i><span class="ttl">Alarm Log 탭</span></div>
     <div class="mock-body">
-      <div class="m-tabs"><span class="m-tab on">Alarm Log</span><span class="m-tab">Files</span><span class="m-tab">≫ Macro</span><span class="m-tab">≫ Triage</span></div>
+      <div class="m-tabs"><span class="m-tab on">Alarm Log</span><span class="m-tab">Files</span><span class="m-tab">≫ Analyze</span></div>
       <div class="m-act"><h5>&gt;&gt;&gt; Alarm Records</h5>
         <span class="pin"><span class="mk">E</span><span class="m-btn p">↓ Export All CSV</span></span>
         <span class="pin"><span class="mk">F</span><span class="m-btn g">Reset</span></span>
@@ -576,10 +620,10 @@ footer { border-top: 1px solid var(--rule); max-width: 900px; margin: 0 auto; pa
         <table class="m-tbl">
           <thead><tr><th class="sorted">Date / Time ▲ <span class="mk" style="width:16px;height:16px;font-size:0.58rem;margin-left:4px;vertical-align:-3px">D</span></th><th>File</th><th>Type</th><th>Code</th><th>Description</th><th>CSV</th></tr></thead>
           <tbody>
-            <tr><td>2026-03-20 07:03:12</td><td class="fc">BB12_200326_0703….dat</td><td><span class="badge b-info">AUTOMATIC</span></td><td class="fc"></td><td>Preparation Completed</td><td><span class="csvb">↓ CSV</span></td></tr>
-            <tr class="hi"><td>2026-03-20 07:41:55</td><td class="fc">BB12_200326_0703….dat</td><td><span class="badge b-alarm">ALARM</span></td><td class="fc">#154</td><td>Venous pressure too high</td><td><span class="csvb">↓ CSV</span></td></tr>
-            <tr><td>2026-03-20 07:42:08</td><td class="fc">BB12_200326_0703….dat</td><td><span class="badge b-info">OPERATOR_ACT</span></td><td class="fc"></td><td>—</td><td><span class="csvb">↓ CSV</span></td></tr>
-            <tr class="hi"><td>2026-03-20 09:15:30</td><td class="fc">BB12_200326_0703….dat</td><td><span class="badge b-alarm">ALARM</span></td><td class="fc">#68</td><td>TMP High</td><td><span class="csvb">↓ CSV</span></td></tr>
+            <tr><td>2026-12-29 06:35:29</td><td class="fc">BB03_291226_0635….dat</td><td><span class="badge b-info">SET_CNF_VALUE</span></td><td class="fc"></td><td>CONDA = 1430</td><td><span class="csvb">↓ CSV</span></td></tr>
+            <tr class="hi"><td>2026-12-29 06:39:23</td><td class="fc">BB03_291226_0635….dat</td><td><span class="badge b-alarm">ALARM</span></td><td class="fc">#674</td><td>Preparation cannot proceed until concentrates are installed</td><td><span class="csvb">↓ CSV</span></td></tr>
+            <tr><td>2026-12-29 06:40:02</td><td class="fc">BB03_291226_0635….dat</td><td><span class="badge b-info">OPERATOR_ACT</span></td><td class="fc"></td><td>Button: TConfirmBookedHdPri</td><td><span class="csvb">↓ CSV</span></td></tr>
+            <tr class="hi"><td>2026-12-29 09:13:38</td><td class="fc">BB03_291226_0635….dat</td><td><span class="badge b-alarm">ALARM</span></td><td class="fc">#155</td><td>Venous pressure high</td><td><span class="csvb">↓ CSV</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -589,9 +633,9 @@ footer { border-top: 1px solid var(--rule); max-width: 900px; margin: 0 auto; pa
     <div class="mk-row"><span class="mk">A</span><b>검색창</b><span class="d">알람 설명·파일명·타입명에서 부분 일치로 찾습니다. 대소문자 구분 없이, 입력하는 즉시 반영됩니다.</span></div>
     <div class="mk-row"><span class="mk">B</span><b>파일 필터</b><span class="d">여러 파일을 불러왔을 때 특정 파일의 레코드만 봅니다.</span></div>
     <div class="mk-row"><span class="mk">C</span><b>타입 필터</b><span class="d">ALARM only / AUTOMATIC / OPERATOR / PARAMETER 중 하나로 좁힙니다. 세 필터는 함께 적용됩니다.</span></div>
-    <div class="mk-row"><span class="mk">D</span><b>컬럼 정렬</b><span class="d">Date/Time·File·Type·Code·Description 머리글을 누르면 정렬되고, 다시 누르면 방향이 바뀝니다. 정렬 중인 컬럼은 보라색 배경에 ▲▼가 붙습니다.</span></div>
-    <div class="mk-row"><span class="mk">E</span><b>Export All CSV</b><span class="d">불러온 모든 파일을 파일별 CSV로 한꺼번에 내려받습니다. (08 참고)</span></div>
-    <div class="mk-row"><span class="mk">F</span><b>Reset</b><span class="d">불러온 파일과 필터를 모두 지우고 첫 화면으로 돌아갑니다.</span></div>
+    <div class="mk-row"><span class="mk">D</span><b>컬럼 정렬</b><span class="d">Date/Time·File·Type·Code·Description 머리글을 누르면 정렬되고, 다시 누르면 방향이 바뀝니다.</span></div>
+    <div class="mk-row"><span class="mk">E</span><b>Export All CSV</b><span class="d">불러온 모든 파일을 파일별 CSV로 한꺼번에 내려받습니다. (07 참고)</span></div>
+    <div class="mk-row"><span class="mk">F</span><b>Reset</b><span class="d">불러온 파일과 필터를 모두 지우고 첫 화면으로 돌아갑니다. Files 탭의 Reset도 같습니다.</span></div>
   </div>
 
   <h3>표의 컬럼과 타입</h3>
@@ -599,14 +643,15 @@ footer { border-top: 1px solid var(--rule); max-width: 900px; margin: 0 auto; pa
     <table class="s-tbl">
       <thead><tr><th>컬럼 / 값</th><th>의미</th></tr></thead>
       <tbody>
-        <tr><td class="ac">Date / Time</td><td class="mut">레코드 발생 시각 (장비 기준 시간). 기본 정렬은 오래된 순</td></tr>
+        <tr><td class="ac">Date / Time</td><td class="mut">레코드 발생 시각 — <strong>장비에 기록된 시각 그대로</strong>(매크로와 같음). 기본 정렬은 오래된 순</td></tr>
         <tr><td class="ac">File</td><td class="mut">해당 레코드가 들어 있는 원본 .dat 파일명</td></tr>
         <tr><td class="ac">Code</td><td class="mut">알람 코드 <code>#번호</code> — ALARM 행에만 표시</td></tr>
-        <tr><td class="ac">Description</td><td class="mut">알람 코드에 대응하는 영문 설명. 내장 목록에 없는 코드는 <code>Unknown Error</code></td></tr>
+        <tr><td class="ac">Description</td><td class="mut">알람은 영문 설명, 설정값 변경은 <code>이름 = 값</code>, 작업자 조작은 누른 버튼 이름. 목록에 없는 알람 코드는 <code>Unknown Error</code></td></tr>
         <tr><td class="ac"><span class="badge b-alarm">ALARM</span></td><td class="mut">실제 알람. 행 왼쪽에 보라색 줄이 표시되어 눈에 띕니다</td></tr>
-        <tr><td class="ac"><span class="badge b-info">AUTOMATIC</span></td><td class="mut">장비가 자동으로 기록한 이벤트</td></tr>
-        <tr><td class="ac"><span class="badge b-info">OPERATOR_ACT</span></td><td class="mut">작업자 조작 기록 (필터 메뉴의 OPERATOR)</td></tr>
+        <tr><td class="ac"><span class="badge b-info">AUTOMATIC</span></td><td class="mut">장비가 자동으로 기록한 이벤트 (Hyd Phase 변경, BBOX Sync 등)</td></tr>
+        <tr><td class="ac"><span class="badge b-info">OPERATOR_ACT</span></td><td class="mut">작업자 조작 기록 — 누른 화면 버튼·하드 키 (필터 메뉴의 OPERATOR)</td></tr>
         <tr><td class="ac"><span class="badge b-info">SET_CNF_VALUE</span></td><td class="mut">설정값 변경 기록 (필터 메뉴의 PARAMETER)</td></tr>
+        <tr><td class="ac"><span class="badge b-info">DIAGNOSTIC_…</span></td><td class="mut">진단 큐·태스크 기록. 주로 CSV에서 확인합니다</td></tr>
       </tbody>
     </table>
   </div>
@@ -615,166 +660,180 @@ footer { border-top: 1px solid var(--rule); max-width: 900px; margin: 0 auto; pa
 </section>
 
 <!-- 05 -->
-<section id="s-macro">
-  <div class="section-label"><span class="label-bar"></span>05 · Macro<span class="tag-new">NEW</span></div>
-  <h2>Macro — 파일별 고유 알람 요약</h2>
-  <p class="section-desc">Excel 매크로의 <strong>"알람 확인 + CSV 변환"</strong>과 같은 화면입니다. 파일 한 줄에 그 파일에서 발생한 알람을 <strong>코드 중복 없이</strong> 모아 보여주므로, 여러 날짜의 파일을 넣었을 때 어느 치료에서 무슨 알람이 났는지 가장 빨리 훑을 수 있습니다.</p>
-
-  <div class="mock">
-    <div class="mock-bar"><i></i><i></i><i></i><span class="ttl">≫ Macro 탭</span></div>
-    <div class="mock-body">
-      <div class="m-tabs"><span class="m-tab">Alarm Log</span><span class="m-tab">Files</span><span class="m-tab on">≫ Macro</span><span class="m-tab">≫ Triage</span></div>
-      <div class="m-act" style="margin-bottom:0.6rem"><span style="font-size:0.62rem;font-weight:800;color:var(--accent);letter-spacing:0.05em">SORT:</span>
-        <span class="pin"><span class="mk">A</span><span class="m-btn g on">▼ Latest First</span></span>
-        <span class="m-btn g">▲ Oldest First</span>
-      </div>
-      <div class="m-tw">
-        <table class="m-tbl">
-          <thead><tr><th>Start Time</th><th>File Name</th><th>Unique Alarms</th><th style="text-align:center">CSV</th></tr></thead>
-          <tbody>
-            <tr class="hi"><td style="white-space:nowrap">2026-03-20 07:03:12 <span class="badge b-ver">9.05</span></td><td class="fc">BB12_200326_0703_C400AD3B7AF2_33434.dat</td>
-              <td class="pin"><span class="mk" style="top:-4px;right:-4px">B</span><div class="uq"><span class="code-chip">#154</span>Venous pressure too high</div><div class="uq"><span class="code-chip">#68</span>TMP High</div><div class="uq"><span class="code-chip">#28</span>Blood in dialysate</div></td>
-              <td style="text-align:center" class="pin"><span class="mk" style="top:-4px;right:-4px">C</span><span class="csvb solid">↓ CSV</span></td></tr>
-            <tr><td style="white-space:nowrap">2026-03-18 21:51:40 <span class="badge b-ver">8.60</span></td><td class="fc">TalkFile_BB11_180326_2151.dat</td><td><div class="uq"><span class="code-chip">#559</span>Preparation Completed</div></td><td style="text-align:center"><span class="csvb solid">↓ CSV</span></td></tr>
-            <tr><td style="white-space:nowrap">2026-03-17 08:12:05 <span class="badge b-ver">8.60</span></td><td class="fc">TalkFile_BB11_170326_0812.dat</td><td style="color:var(--text-muted);font-style:italic">No alarms detected</td><td style="text-align:center"><span class="csvb solid">↓ CSV</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-  <div class="mk-list">
-    <div class="mk-row"><span class="mk">A</span><b>정렬 버튼</b><span class="d">파일 시작 시각 기준으로 <strong>최신순(기본)</strong> 또는 오래된 순으로 바꿉니다. 선택된 버튼은 보라색으로 채워집니다.</span></div>
-    <div class="mk-row"><span class="mk">B</span><b>Unique Alarms</b><span class="d">같은 코드가 여러 번 나도 한 번만, 처음 발생한 순서대로 표시합니다. 알람이 있는 파일은 행 배경이 연한 보라색입니다. 알람이 없으면 <em>No alarms detected</em>.</span></div>
-    <div class="mk-row"><span class="mk">C</span><b>CSV 버튼</b><span class="d">그 파일의 전체 레코드(센서 값 포함)를 CSV로 내려받습니다. 형식 오류 파일은 <code>ERR</code>로 표시되고 버튼이 없습니다.</span></div>
-  </div>
-
-  <div class="callout pine"><span class="ct">이렇게 쓰세요</span>장비 한 대의 며칠 치 파일을 한꺼번에 넣고 Macro 탭에서 <strong>반복되는 알람 코드</strong>부터 찾으세요. 의심 파일이 보이면 그 행의 CSV를 받아 알람 전후 센서 값을 확인합니다.</div>
-</section>
-
-<!-- 06 -->
-<section id="s-triage">
-  <div class="section-label"><span class="label-bar"></span>06 · Triage<span class="tag-new">NEW</span></div>
-  <h2>Triage — 카테고리별 우선 정렬</h2>
-  <p class="section-desc">알람 계통 버튼을 누르면 그 계통의 알람이 <strong>번호(1, 2, 3…)와 함께 맨 위</strong>로 올라오고, 나머지 알람은 아래에 흐리게 남습니다. "압력 쪽 문제인가?"처럼 가설을 세우고 확인할 때 씁니다.</p>
-
-  <div class="mock">
-    <div class="mock-bar"><i></i><i></i><i></i><span class="ttl">≫ Triage 탭 · Pressure Alarms 선택</span></div>
-    <div class="mock-body">
-      <div class="m-tabs"><span class="m-tab">Alarm Log</span><span class="m-tab">Files</span><span class="m-tab">≫ Macro</span><span class="m-tab on">≫ Triage</span></div>
-      <div class="m-act"><h5>&gt;&gt;&gt; Diagnostic Triage</h5><span class="pin"><span class="mk">D</span><span class="m-btn g">✕ Show All</span></span></div>
-      <div class="m-cats pin"><span class="mk">A</span>
-        <span class="m-cat" style="background:#72256B">Blood Circuit <span class="c">1</span></span>
-        <span class="m-cat" style="background:#e67e22">Air Detection</span>
-        <span class="m-cat on" style="background:#105742">Pressure Alarms <span class="c">2</span></span>
-        <span class="m-cat" style="background:#6CA07A">UF / Fluid Removal</span>
-        <span class="m-cat" style="background:#c0392b">Temperature</span>
-        <span class="m-cat" style="background:#2471A3">Conductivity / Conc.</span>
-        <span class="m-cat" style="background:#566573">…</span>
-      </div>
-      <div class="m-tstat pin"><span class="mk">B</span><span class="badge" style="background:#105742;color:#fff">Pressure Alarms</span> <strong style="color:inherit">2</strong>건 매칭 &nbsp;|&nbsp; 기타 알람 1건 &nbsp;|&nbsp; 전체 알람 3건</div>
-      <div class="m-tw pin"><span class="mk">C</span>
-        <table class="m-tbl">
-          <thead><tr><th>#</th><th>Date / Time</th><th>File</th><th>Code</th><th>Description</th><th>CSV</th></tr></thead>
-          <tbody>
-            <tr class="sep"><td colspan="6">Pressure Alarms &nbsp;▶ 2건 우선 표시</td></tr>
-            <tr class="hi"><td><span class="idx" style="background:#105742">1</span></td><td>2026-03-20 07:41:55</td><td class="fc">BB12_200326….dat</td><td style="color:#105742;font-weight:700">#154</td><td>Venous pressure too high</td><td><span class="csvb">↓ CSV</span></td></tr>
-            <tr class="hi"><td><span class="idx" style="background:#105742">2</span></td><td>2026-03-20 09:15:30</td><td class="fc">BB12_200326….dat</td><td style="color:#105742;font-weight:700">#68</td><td>TMP High</td><td><span class="csvb">↓ CSV</span></td></tr>
-            <tr class="sep2"><td colspan="6">기타 알람 — 1건 (우선순위 외)</td></tr>
-            <tr class="dim"><td></td><td>2026-03-20 10:02:47</td><td class="fc">BB12_200326….dat</td><td class="fc">#28</td><td>Blood in dialysate</td><td><span class="csvb">↓ CSV</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-  <div class="mk-list">
-    <div class="mk-row"><span class="mk">A</span><b>카테고리 버튼</b><span class="d">버튼 옆 흰 숫자는 불러온 데이터에서 그 계통에 해당하는 알람 건수입니다. 숫자가 없으면 해당 알람이 없다는 뜻입니다. 마우스를 올리면 한글 이름이 보입니다.</span></div>
-    <div class="mk-row"><span class="mk">B</span><b>결과 요약</b><span class="d">선택 계통 매칭 건수 · 기타 알람 건수 · 전체 알람 건수를 한 줄로 보여줍니다.</span></div>
-    <div class="mk-row"><span class="mk">C</span><b>결과 표</b><span class="d">위쪽은 매칭 알람(시간순, 번호 부여), 아래쪽은 나머지 알람(흐리게, 최대 3,000건)입니다. ALARM 타입만 대상입니다.</span></div>
-    <div class="mk-row"><span class="mk">D</span><b>Show All</b><span class="d">선택을 해제합니다. 같은 카테고리 버튼을 한 번 더 눌러도 해제됩니다.</span></div>
-  </div>
-
-  <h3>11개 카테고리와 포함 코드 수</h3>
-  <p class="body">한 알람 코드가 두 계통에 걸칠 수 있습니다. 예를 들어 <code>#4 Air in Venous Line</code>은 Blood Circuit과 Air Detection 모두에, <code>#153–155 Venous pressure</code>는 Blood Circuit과 Pressure Alarms 모두에 포함됩니다.</p>
-  <div class="table-scroll">
-    <table class="s-tbl">
-      <thead><tr><th>카테고리</th><th>한글명</th><th class="n">코드 수</th><th>대표 알람</th></tr></thead>
-      <tbody>
-        <tr><td class="ac"><span class="dot" style="background:#72256B"></span>Blood Circuit</td><td>혈액 회로</td><td class="n">37</td><td class="mut">#4 Air in Venous Line · #154 Venous pressure too high · #509 Blood Lines Clamped</td></tr>
-        <tr><td class="ac"><span class="dot" style="background:#e67e22"></span>Air Detection</td><td>공기 감지</td><td class="n">9</td><td class="mut">#33 Air In Hydraulic Pathway (LD1) · #583 Air detector cleaning required</td></tr>
-        <tr><td class="ac"><span class="dot" style="background:#105742"></span>Pressure Alarms</td><td>압력 알람</td><td class="n">27</td><td class="mut">#68 TMP High · #87 Dialyzer Inlet Pressure High · #589 SN Pressure High</td></tr>
-        <tr><td class="ac"><span class="dot" style="background:#6CA07A"></span>UF / Fluid Removal</td><td>한외여과 / 수분 제거</td><td class="n">21</td><td class="mut">#60 UF target will not be achieved · #505 UF Deviation</td></tr>
-        <tr><td class="ac"><span class="dot" style="background:#c0392b"></span>Temperature</td><td>온도</td><td class="n">9</td><td class="mut">#134 Dialysis fluid temp high · #538 Temperature Mismatch</td></tr>
-        <tr><td class="ac"><span class="dot" style="background:#2471A3"></span>Conductivity / Conc.</td><td>전도도 / 농축액</td><td class="n">27</td><td class="mut">#62 Incorrect conductivity measured · #21 BiCart cartridge empty</td></tr>
-        <tr><td class="ac"><span class="dot" style="background:#1a5276"></span>Pumps &amp; Flow</td><td>펌프 및 유량</td><td class="n">26</td><td class="mut">#104 P1 Pump failure · #300 D1 Flowmeter Failure</td></tr>
-        <tr><td class="ac"><span class="dot" style="background:#7D3C98"></span>Heparin</td><td>헤파린</td><td class="n">5</td><td class="mut">#55 Heparin pump overload · #573 Low Heparinization</td></tr>
-        <tr><td class="ac"><span class="dot" style="background:#922B21"></span>Blood Leak</td><td>혈액 누출</td><td class="n">4</td><td class="mut">#28 Blood in dialysate · #170 BLD Sensitivity Loss</td></tr>
-        <tr><td class="ac"><span class="dot" style="background:#1A5276"></span>BPM</td><td>혈압 모니터링</td><td class="n">5</td><td class="mut">#31 BPM Measurement failure · #132 BPM Systolic pressure alarm</td></tr>
-        <tr><td class="ac"><span class="dot" style="background:#566573"></span>System / Hardware</td><td>시스템 / 하드웨어</td><td class="n">18</td><td class="mut">#64 Safe State Activated · #120 Protection System Failure · #550 Power Failure</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="callout"><span class="ct">판단 보조 도구입니다</span>카테고리는 알람 코드를 계통별로 묶어 둔 것으로, 원인 진단을 대신하지 않습니다. 최종 판단은 서비스 매뉴얼과 CSV의 센서 값을 함께 확인한 뒤 내리세요.</div>
-</section>
-
-<!-- 07 -->
 <section id="s-files">
-  <div class="section-label"><span class="label-bar"></span>07 · Files &amp; Reset</div>
-  <h2>Files 탭과 초기화</h2>
-  <p class="section-desc">불러온 파일 목록과 파일별 요약(버전·레코드 수·시작 시각·알람 수)을 확인합니다.</p>
+  <div class="section-label"><span class="label-bar"></span>05 · Files</div>
+  <h2>Files — 파일별 알람 목록 (매크로 Main 시트)</h2>
+  <p class="section-desc">매크로 <strong>Main 시트</strong>의 Check Alarms 결과와 같은 화면입니다. 파일 한 줄에 그 파일에서 발생한 알람을 <strong>코드 중복 없이</strong> 모아 보여주므로, 여러 날짜의 파일을 넣었을 때 어느 치료에서 무슨 알람이 났는지 가장 빨리 훑을 수 있습니다.</p>
 
   <div class="mock">
     <div class="mock-bar"><i></i><i></i><i></i><span class="ttl">Files 탭</span></div>
     <div class="mock-body">
-      <div class="m-tabs"><span class="m-tab">Alarm Log</span><span class="m-tab on">Files</span><span class="m-tab">≫ Macro</span><span class="m-tab">≫ Triage</span></div>
-      <div class="m-act"><h5>&gt;&gt;&gt; Loaded Files</h5><span class="pin"><span class="mk">C</span><span class="m-btn d">Clear All</span></span></div>
-      <div class="m-file pin"><span class="mk">A</span>
-        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="2" y="2" width="22" height="28" rx="3" fill="#f3e8f2" stroke="#72256B" stroke-width="1.5"/><path d="M24 2v7h6M24 2l6 7" stroke="#72256B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div style="flex:1;min-width:180px"><div class="nm">BB12_200326_0703_C400AD3B7AF2_33434.dat</div><div class="mt">Ver. 9.05 · 490 records · Start: 2026-03-20 07:03:12</div></div>
-        <span class="al">13 alarms</span><span class="badge b-ver">9.05</span><span class="csvb pin"><span class="mk" style="top:-12px;right:-12px">B</span>↓ CSV</span>
+      <div class="m-tabs"><span class="m-tab">Alarm Log</span><span class="m-tab on">Files</span><span class="m-tab">≫ Analyze</span></div>
+      <div class="m-act" style="margin-bottom:0.6rem"><span style="font-size:0.62rem;font-weight:800;color:var(--accent);letter-spacing:0.05em">SORT:</span>
+        <span class="pin"><span class="mk">A</span><span class="m-btn g on">▼ Latest First</span></span>
+        <span class="m-btn g">▲ Oldest First</span>
+        <span class="pin" style="margin-left:auto"><span class="mk">E</span><span class="m-btn g">Reset</span></span>
+      </div>
+      <div class="m-tw">
+        <table class="m-tbl">
+          <thead><tr><th>Start Time</th><th>File Name</th><th>Unique Alarms</th><th style="text-align:center">Convert</th></tr></thead>
+          <tbody>
+            <tr class="hi"><td style="white-space:nowrap">2026-12-29 06:35:29 <span class="badge b-ver">9.05</span></td><td class="fc">BB03_291226_0635_CC827F221F04_42608.dat</td>
+              <td class="pin"><span class="mk" style="top:-4px;right:-4px">B</span><div class="uq"><span class="code-chip">#674</span>Preparation cannot proceed until concentrates are installed</div><div class="uq"><span class="code-chip">#582</span>Residual Check Reminder</div><div class="uq"><span class="code-chip">#155</span>Venous pressure high</div></td>
+              <td style="text-align:center;white-space:nowrap"><span class="pin"><span class="mk" style="top:-10px;right:-10px">C</span><span class="csvb solid">↓ CSV</span></span><br><span class="pin" style="display:inline-block;margin-top:0.4rem"><span class="mk" style="top:-10px;right:-10px">D</span><span class="g-az">Analyze ›</span></span></td></tr>
+            <tr><td style="white-space:nowrap">2026-12-28 06:35:30 <span class="badge b-ver">9.05</span></td><td class="fc">BB01_281226_0635_CC827F221F04_42608.dat</td><td><div class="uq"><span class="code-chip">#132</span>BPM Systolic pressure alarm</div><div class="uq"><span class="code-chip">#2</span>Incorrect Red Concentrate Connector Position</div></td><td style="text-align:center;white-space:nowrap"><span class="csvb solid">↓ CSV</span><br><span class="g-az" style="margin-top:0.4rem">Analyze ›</span></td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
   <div class="mk-list">
-    <div class="mk-row"><span class="mk">A</span><b>파일 카드</b><span class="d">파일명, 버전, 레코드 수, 첫 레코드 시각, 알람 수를 보여줍니다. 형식 오류 파일은 빨간 글씨로 오류 내용이 나옵니다.</span></div>
-    <div class="mk-row"><span class="mk">B</span><b>CSV</b><span class="d">이 파일 하나만 CSV로 내려받습니다.</span></div>
-    <div class="mk-row"><span class="mk">C</span><b>Clear All</b><span class="d">Alarm Log 탭의 Reset과 같습니다. 모든 파일·필터·Triage 선택을 지우고 드롭존으로 돌아갑니다.</span></div>
+    <div class="mk-row"><span class="mk">A</span><b>정렬 버튼</b><span class="d">파일 시작 시각 기준으로 <strong>최신순(기본)</strong> 또는 오래된 순으로 바꿉니다.</span></div>
+    <div class="mk-row"><span class="mk">B</span><b>Unique Alarms</b><span class="d">같은 코드가 여러 번 나도 한 번만, 처음 발생한 순서대로 표시합니다. 알람이 있는 파일은 행 배경이 연한 보라색입니다. 알람이 없으면 <em>No alarms detected</em>.</span></div>
+    <div class="mk-row"><span class="mk">C</span><b>CSV</b><span class="d">매크로 Convert <code>&gt;&gt;</code> 버튼과 같습니다. 그 파일 전체(센서 값 포함)를 매크로와 같은 형식의 CSV로 받습니다.</span></div>
+    <div class="mk-row"><span class="mk">D</span><b>Analyze ›</b><span class="d">그 파일을 Analyze 탭에서 엽니다. 첫 번째 기술 알람에 해당하는 파라미터가 있으면 그 버튼이 자동으로 선택됩니다.</span></div>
+    <div class="mk-row"><span class="mk">E</span><b>Reset</b><span class="d">모든 파일을 지우고 드롭존으로 돌아갑니다. 파일 하나만 빼는 기능은 없으니, 비운 뒤 필요한 파일만 다시 넣으세요.</span></div>
   </div>
-  <div class="callout warn"><span class="ct">파일 하나만 빼기는 안 됩니다</span>현재 버전에는 개별 삭제 기능이 없습니다. Clear All로 비운 뒤 필요한 파일만 다시 넣으세요. 브라우저를 새로고침해도 모든 데이터가 지워집니다.</div>
+
+  <div class="callout pine"><span class="ct">이렇게 쓰세요</span>장비 한 대의 며칠 치 파일을 폴더째 불러와 Files 탭에서 <strong>반복되는 알람 코드</strong>부터 찾으세요. 의심 파일이 보이면 그 행의 <strong>Analyze ›</strong>로 넘어가 알람 전후 값을 확인합니다.</div>
 </section>
 
-<!-- 08 -->
-<section id="s-csv">
-  <div class="section-label"><span class="label-bar"></span>08 · CSV Export</div>
-  <h2>CSV 내보내기</h2>
-  <p class="section-desc">CSV에는 화면 표에 없는 <strong>센서·상태 컬럼까지 전부</strong> 들어갑니다. 알람 전후의 압력·온도·전도도 값을 보려면 CSV를 받으세요.</p>
+<!-- 06 -->
+<section id="s-analyze">
+  <div class="section-label"><span class="label-bar"></span>06 · Analyze<span class="tag-new">NEW</span></div>
+  <h2>Analyze — 파라미터별 분석 (매크로 분석 창)</h2>
+  <p class="section-desc">매크로 분석 창(BBOX_helper)의 기능을 한 화면에 모았습니다. 알람에 해당하는 <strong>파라미터 버튼</strong>을 누르면 매크로와 똑같이 관련 열이 Hyd Phase 바로 뒤로 모이고, 같은 색으로 칠해지고, 알람 행이 노랗게 표시됩니다.</p>
+
+  <div class="mock">
+    <div class="mock-bar"><i></i><i></i><i></i><span class="ttl">≫ Analyze 탭 · PC Pump Failure 선택</span></div>
+    <div class="mock-body">
+      <div class="m-tabs"><span class="m-tab">Alarm Log</span><span class="m-tab">Files</span><span class="m-tab on">≫ Analyze</span></div>
+      <div class="pin g-top"><span class="mk">A</span><span class="g-sel">2026-12-29 06:35:29 · BB03_291226_0635_CC827F221F04_42608.dat ▾</span><span class="g-range">06:35:29 → 11:33:31</span></div>
+
+      <div class="g-sec">Technical Errors <span>#559 · #560 제외 · 누르면 그 행으로</span></div>
+      <div class="g-box pin"><span class="mk">B</span>
+        <div class="g-te"><span class="t">09:12:04</span><span class="c">#111</span>PC Pump failure</div>
+        <div class="g-te"><span class="t">09:13:38</span><span class="c">#155</span>Venous pressure high</div>
+      </div>
+
+      <div class="g-sec">Parameter</div>
+      <div class="g-chips pin"><span class="mk">C</span>
+        <span class="g-chip">Conductivity</span><span class="g-chip">Flowmeter</span><span class="g-chip hit">Pump <b>1</b></span><span class="g-chip on">PC Pump Failure <b>1</b></span><span class="g-chip">Pressure</span><span class="g-chip">Temperature</span><span class="g-chip">UF</span>
+      </div>
+      <div class="g-box g-idx pin"><span class="mk">D</span>
+        <div class="g-ir g-fr"><span class="l">이 파일 알람<small>파라미터 1종</small></span><span class="p"><span class="g-p in">#111<em>Pump</em></span><span class="g-p in">#111<em>PC Pump Failure</em></span><span class="g-p out">#155</span></span></div>
+        <div class="g-ir"><span class="l">Conductivity</span><span class="p"><span class="g-p">#21</span><span class="g-p">#23</span><span class="g-p">#62</span><span class="g-p">#375</span><span class="g-p">…</span></span></div>
+        <div class="g-ir"><span class="l">Pump <b>1</b></span><span class="p"><span class="g-p">#44</span><span class="g-p">#84</span><span class="g-p">…</span><span class="g-p in">#111</span><span class="g-p">#114</span><span class="g-p">…</span></span></div>
+        <div class="g-ir on"><span class="l">PC Pump Failure <b>1</b></span><span class="p"><span class="g-p in">#111</span></span></div>
+        <div class="g-ir"><span class="l">…</span><span class="p"></span></div>
+      </div>
+      <div class="g-tip pin"><span class="mk">E</span><b>PC Pump Failure</b> · PC 주파수가 11500 미만이거나 20000인지 확인하세요.<small>Check 11500 &gt; PC freq or PC freq = 20000</small></div>
+
+      <div class="m-act" style="margin:0.6rem 0 0.4rem"><span style="font-size:0.66rem;color:var(--text-secondary)">☐ ALARM 행만 · 2,302 rows</span>
+        <span class="pin" style="margin-left:auto"><span class="mk">G</span><span class="m-btn g">CSV</span> <span class="m-btn p">Excel</span></span></div>
+      <div class="m-tw">
+        <table class="m-tbl g-tbl">
+          <thead><tr><th>Time</th><th>Type</th><th>Detail</th><th>Value</th><th class="ph">Hyd Phase <span class="mk" style="width:16px;height:16px;font-size:0.58rem;margin-left:4px;vertical-align:-3px;position:static;display:inline-flex">F</span></th><th style="background:#E6F0E6">D1c flow HYD</th><th style="background:#E6F0E6">D1P flow PRO</th><th style="background:#EEFCEE">D2c flow HYD</th><th style="background:#FFFCDC">PC Freq HYD</th><th style="background:#FFFCDC">Press PDG HYD</th></tr></thead>
+          <tbody>
+            <tr><td>09:11:50</td><td class="ty">AUTOMATIC</td><td>EVENT_BBOX_SYNC</td><td></td><td class="ph">23</td><td style="background:#E6F0E6">+498.00</td><td style="background:#E6F0E6">+497.00</td><td style="background:#EEFCEE">+501.00</td><td style="background:#FFFCDC">+15200.00</td><td style="background:#FFFCDC">+84.00</td></tr>
+            <tr><td>09:12:00</td><td class="ty">AUTOMATIC</td><td>EVENT_BBOX_SYNC</td><td></td><td class="ph">23</td><td style="background:#FFC7CE;color:#0070C0;font-weight:700">+310.00</td><td style="background:#FFC7CE;color:#0070C0;font-weight:700">+305.00</td><td style="background:#FFC7CE;color:#0070C0;font-weight:700">+298.00</td><td style="background:#FFDCB2;color:#006100;font-weight:700">+20000.00</td><td style="background:#F3F394">+112.00</td></tr>
+            <tr style="background:#FFFF00"><td>09:12:04</td><td class="ty">ALARM</td><td><b>PC Pump failure</b></td><td><b>111</b></td><td class="ph"><b>23</b></td><td style="background:#FFC7CE;color:#0070C0;font-weight:700">+0.00</td><td style="background:#FFC7CE;color:#0070C0;font-weight:700">+0.00</td><td style="background:#FFC7CE;color:#0070C0;font-weight:700">+0.00</td><td style="background:#FFDCB2;color:#006100;font-weight:700">+20000.00</td><td><b>+118.00</b></td></tr>
+            <tr style="background:#FFFFBF"><td>09:13:38</td><td class="ty">ALARM</td><td><b>Venous pressure high</b></td><td><b>155</b></td><td class="ph"><b>0</b></td><td><b>+0.00</b></td><td><b>+0.00</b></td><td><b>+0.00</b></td><td><b>+0.00</b></td><td><b>+0.00</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="g-note">화면 예시는 설명용으로 값을 꾸민 것입니다.</div>
+    </div>
+  </div>
+  <div class="mk-list">
+    <div class="mk-row"><span class="mk">A</span><b>파일 · 시간 범위</b><span class="d">분석할 파일을 고릅니다. 오른쪽은 첫 레코드 → 마지막 레코드 시각입니다(매크로 Start Time · End Time).</span></div>
+    <div class="mk-row"><span class="mk">B</span><b>Technical Errors</b><span class="d">매크로 <em>Search Technical Errors</em>와 같습니다. 그 파일의 모든 알람을 시간순으로 보여주되 <code>#559</code>·<code>#560</code>은 뺍니다. 누르면 아래 표의 그 행으로 이동합니다. 없으면 <em>No Technical Errors history ^^</em>.</span></div>
+    <div class="mk-row"><span class="mk">C</span><b>파라미터 버튼 7개</b><span class="d">매크로 분석 버튼과 같습니다. 숫자 배지는 이 파일에서 그 항목의 주요 알람이 몇 번 났는지입니다. 같은 버튼을 한 번 더 누르면 선택이 풀립니다.</span></div>
+    <div class="mk-row"><span class="mk">D</span><b>항목별 알람 번호 · 이 파일 알람 색인</b><span class="d">맨 위 연노랑 줄은 <strong>이 파일에서 난 알람</strong>을 파라미터 목록과 대조한 결과입니다. 목록에 있으면 <strong>노란 번호 + 파라미터 이름</strong>, 없으면 <strong>점선 번호</strong>로 나오고 <code>×4</code>는 발생 횟수입니다. 아래 7줄은 각 버튼의 주요 알람 번호이며, 이 파일에 있는 번호가 노랗게 표시됩니다. 번호를 누르면 그 파라미터가 선택되고 해당 알람 행으로 이동합니다.</span></div>
+    <div class="mk-row"><span class="mk">E</span><b>Tip</b><span class="d">매크로가 버튼마다 띄우던 확인 포인트(영문)와 한글 설명입니다.</span></div>
+    <div class="mk-row"><span class="mk">F</span><b>결과 표</b><span class="d">Time · Type · Detail · Value · Hyd Phase 뒤에 선택한 파라미터 열이 매크로와 같은 순서·색으로 붙습니다. 머리글은 고정, 시간 열은 왼쪽에 고정됩니다. <strong>ALARM 행만</strong>을 켜면 알람 행만 남습니다. 화면에는 최대 6,000행까지 그립니다.</span></div>
+    <div class="mk-row"><span class="mk">G</span><b>CSV · Excel</b><span class="d">파라미터를 고르면 나타납니다. 표와 같은 순서로 정리된 전체 데이터를 저장합니다. (07 참고)</span></div>
+  </div>
+
+  <h3>7개 파라미터 — 모으는 열 · 주요 알람 · 확인 포인트</h3>
+  <p class="body">열 이름은 버전에 따라 조금씩 다를 수 있어 매크로처럼 <strong>이름 일부로 찾습니다</strong>. 파일에 없는 열(예: 8.09의 TcD·UF Dev Err)은 건너뜁니다. 한 알람이 두 항목에 들어 있을 수 있습니다(예: <code>#111</code>은 Pump와 PC Pump Failure, <code>#498</code>은 Conductivity와 Pressure).</p>
+  <div class="table-scroll">
+    <table class="s-tbl g-ptbl">
+      <thead><tr><th>버튼</th><th>앞으로 모으는 열 (색 띠)</th><th>주요 알람 (진노랑)</th><th>확인 포인트</th></tr></thead>
+      <tbody>
+        <tr><td class="ac">Conductivity</td><td class="mut"><span class="sw" style="background:#D6ECF2"></span>Cond B · Cond Sel. <span class="sw" style="background:#FFD0BC"></span>Cond A · Cond P · Cond D <span class="sw" style="background:#FFF4EA"></span>PA Freq · PA Activ · PA Error <span class="sw" style="background:#E7F6F8"></span>PB Freq · PB Activ · PB Error <span class="sw" style="background:#EDEDED"></span>PSel Freq · PS Freq</td><td class="mono">21 · 23 · 62 · 375 · 445 · 462 · 463 · 498</td><td class="mut">전도도 셀 값과 농축액 펌프(PA·PB·PSel·PS) 주파수</td></tr>
+        <tr><td class="ac">Flowmeter</td><td class="mut"><span class="sw" style="background:#E6F0E6"></span>D1C flow · D1P flow <span class="sw" style="background:#EEFCEE"></span>D2C flow · D2P flow <span class="sw" style="background:#E7E7E7"></span>K x 10000 · KP x 10000</td><td class="mono">64 · 84 · 104 · 300 · 301 · 422 · 505 · 506</td><td class="mut">유량 이상값 — <strong>490 이하 연보라</strong></td></tr>
+        <tr><td class="ac">Pump</td><td class="mut"><span class="sw" style="background:#E6F0E6"></span>D1C · D1P <span class="sw" style="background:#EEFCEE"></span>D2C · D2P <span class="sw" style="background:#DBDFE3"></span>PC · P1 · P2 · PWho Freq <span class="sw" style="background:#F2F2FC"></span>deltaPFSexp</td><td class="mono">44 · 84 · 87 · 88 · 94 · 95 · 104 · 106 · 111 · 114 · 115 · 145 · 206 · 373 · 379 · 426 · 453 · 474 · 510 · 511 · 518 · 665</td><td class="mut">유량과 펌프 주파수 이상값</td></tr>
+        <tr><td class="ac">PC Pump Failure</td><td class="mut"><span class="sw" style="background:#E6F0E6"></span>D1C · D1P <span class="sw" style="background:#EEFCEE"></span>D2C · D2P <span class="sw" style="background:#FFFCDC"></span>PC Freq · Press PDG</td><td class="mono">111</td><td class="mut">PC Freq <strong>11500–17500 밖은 주황</strong>(20000 포함), 유량 <strong>490 미만 분홍·파란 글자</strong>, Hyd Phase 23·31에서 <strong>PDG 105 이상 노랑</strong></td></tr>
+        <tr><td class="ac">Pressure</td><td class="mut"><span class="sw" style="background:#DFE7F2"></span>Press IN(HYD·PRO) · Press Out · Press PFS · Press PDrain · Press PDG <span class="sw" style="background:#FFFCDC"></span>Valves 1 · Valves 2</td><td class="mono">467 · 468 · 469 · 470 · 498 · 499 · 500 · 548 · 549</td><td class="mut">압력 센서 값과 밸브 상태</td></tr>
+        <tr><td class="ac">Temperature</td><td class="mut"><span class="sw" style="background:#F2E8DC"></span>TP · TcB · TcA · Tp Pro · TcD <span class="sw" style="background:#EFF3F8"></span>Cond B · Cond Sel. <span class="sw" style="background:#FFE5DC"></span>Cond A · Cond P · Cond D</td><td class="mono">59 · 67 · 81 · 90 · 134 · 377 · 444 · 460 · 461 · 475 · 538</td><td class="mut">온도 값을 전도도와 함께</td></tr>
+        <tr><td class="ac">UF</td><td class="mut"><span class="sw" style="background:#E6F0E6"></span>D1C · D1P <span class="sw" style="background:#EEFCEE"></span>D2C · D2P <span class="sw" style="background:#FFFCE4"></span>Total WL(HYD·PRO) <span class="sw" style="background:#E7E7E7"></span>UF Dev Err PRO · WLErrorKBased PR4</td><td class="mono">60 · 64 · 145 · 379 · 506</td><td class="mut">유량·제수량. <strong>UF Dev Err &gt; 540 또는 WLErr &gt; 200이면 #505</strong>(빨강 표시) · 유량 490 이하 연보라</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>표 색 읽는 법</h3>
+  <div class="table-scroll">
+    <table class="s-tbl">
+      <thead><tr><th>표시</th><th>의미</th></tr></thead>
+      <tbody>
+        <tr><td class="ac"><span class="sw big" style="background:#FFFF00"></span>진한 노랑 행</td><td class="mut">선택한 파라미터의 <strong>주요 알람</strong>이 난 행</td></tr>
+        <tr><td class="ac"><span class="sw big" style="background:#FFFFBF"></span>연한 노랑 행</td><td class="mut">그 밖의 알람 행</td></tr>
+        <tr><td class="ac"><span class="sw big" style="background:#E6F0E6"></span>열 색 띠</td><td class="mut">매크로와 같은 색으로 파라미터 묶음을 구분</td></tr>
+        <tr><td class="ac"><span class="sw big" style="background:#FFDCB2"></span>주황 · <span class="sw big" style="background:#FFC7CE"></span>분홍 · <span class="sw big" style="background:#F7E7FD"></span>연보라 · <span class="sw big" style="background:#F3F394"></span>노랑 · <span class="sw big" style="background:#F8D7DA"></span>빨강</td><td class="mut">기준을 벗어난 값 (위 표의 확인 포인트). 주황·분홍·빨강은 알람 행 위에도 표시되고, 연보라·노랑은 알람 행에서는 행 색이 우선입니다(매크로와 같음)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>이렇게 쓰세요 — 예: #111 PC Pump failure</h3>
+  <div class="steps">
+    <div class="step"><span class="step-n">01</span><div><div class="step-t">Files에서 알람 확인 → Analyze ›</div><div class="step-s">알람 목록에 <code>#111</code>이 보이는 파일의 <strong>Analyze ›</strong>를 누릅니다. PC Pump Failure 대신 Pump가 먼저 선택될 수 있습니다.</div></div></div>
+    <div class="step"><span class="step-n">02</span><div><div class="step-t">이 파일 알람 줄에서 #111 · PC Pump Failure 누르기</div><div class="step-s">PC Pump Failure가 선택되고 표가 #111 행으로 이동합니다.</div></div></div>
+    <div class="step"><span class="step-n">03</span><div><div class="step-t">알람 직전 값을 위로 훑기</div><div class="step-s">PC Freq가 주황(11500 미만·20000)인지, 유량이 분홍(490 미만)으로 떨어졌는지, PDG가 노랑(105 이상)인지 봅니다.</div></div></div>
+    <div class="step"><span class="step-n">04</span><div><div class="step-t">Excel로 저장해 공유</div><div class="step-s">같은 색으로 정리된 파일을 보고서나 단톡방에 바로 공유합니다. 휴대폰에서는 CSV가 가볍습니다.</div></div></div>
+  </div>
+
+  <h3>Key commands — BBOX 버튼 이름 읽기</h3>
+  <p class="body">작업자 조작(OPERATOR_ACT) 행의 Value에는 <code>TConfirmBookedHdPri</code>처럼 화면 버튼의 내부 이름이 찍힙니다. Analyze 탭 맨 아래 <strong>Key commands</strong>를 펼치면 매크로의 Key commands 시트(62개)와 같은 <strong>화면 · BBOX 이름 · 장비 버튼</strong> 표가 나옵니다. 어느 화면에서나 뜻이 같은 버튼은 결과 표의 Value에도 장비 버튼 이름이 함께 표시됩니다(예: <code>TConfirmBookedHdPri · Priming complete confirm</code>).</p>
+
+  <div class="callout"><span class="ct">판단 보조 도구입니다</span>파라미터 버튼과 색은 매크로 Ver.8의 규칙을 그대로 따른 것으로, 원인 진단을 대신하지 않습니다. 최종 판단은 서비스 매뉴얼과 함께 확인한 뒤 내리세요. 파라미터 목록에 없는 알람(점선 번호)은 Alarm Log와 CSV에서 전후 기록을 확인하세요.</div>
+  <div class="callout pine"><span class="ct">만든 사람</span>분석 규칙은 <strong>Artis BBOX Analysis Helper Ver.8</strong>(2026.03, Korea Busan TS · Park Seongmin, Kim Jinhyung, Kim Seyeong)을 바탕으로 했습니다.</div>
+</section>
+
+<!-- 07 -->
+<section id="s-export">
+  <div class="section-label"><span class="label-bar"></span>07 · CSV · Excel<span class="tag-new">NEW</span></div>
+  <h2>CSV · Excel 내보내기</h2>
+  <p class="section-desc">CSV·Excel에는 화면 표에 없는 <strong>센서·상태 컬럼까지 전부</strong> 들어갑니다. Analyze에서 파라미터를 고른 뒤 저장하면 <strong>매크로를 돌린 것과 같은 열 순서</strong>로 정리됩니다.</p>
 
   <div class="table-scroll">
     <table class="s-tbl">
-      <thead><tr><th>위치</th><th>버튼</th><th>받는 범위</th></tr></thead>
+      <thead><tr><th>위치</th><th>버튼</th><th>받는 내용</th></tr></thead>
       <tbody>
-        <tr><td class="ac">Alarm Log 상단</td><td><span class="m-btn p" style="padding:0.2rem 0.6rem">↓ Export All CSV</span></td><td class="mut">불러온 모든 파일 — 파일마다 CSV 1개씩</td></tr>
-        <tr><td class="ac">Alarm Log · Triage 각 행</td><td><span class="csvb">↓ CSV</span></td><td class="mut">그 행이 속한 파일 전체 (행 하나만이 아님)</td></tr>
-        <tr><td class="ac">Macro 각 행</td><td><span class="csvb solid">↓ CSV</span></td><td class="mut">그 파일 전체</td></tr>
-        <tr><td class="ac">Files 카드</td><td><span class="csvb">↓ CSV</span></td><td class="mut">그 파일 전체</td></tr>
+        <tr><td class="ac">Alarm Log 상단</td><td><span class="m-btn p" style="padding:0.2rem 0.6rem">↓ Export All CSV</span></td><td class="mut">불러온 모든 파일 — 파일마다 CSV 1개씩 (원본 순서)</td></tr>
+        <tr><td class="ac">Alarm Log 각 행 · Files</td><td><span class="csvb">↓ CSV</span></td><td class="mut">그 행이 속한 파일 전체 (원본 순서 — 매크로 Convert 결과와 같음)</td></tr>
+        <tr><td class="ac">Analyze (파라미터 선택 후)</td><td><span class="m-btn g" style="padding:0.2rem 0.6rem">CSV</span></td><td class="mut">그 파일 전체 — A~P열은 그대로, <strong>선택한 파라미터 열이 Q열부터</strong>, 나머지 열은 그 뒤</td></tr>
+        <tr><td class="ac">Analyze (파라미터 선택 후)</td><td><span class="m-btn p" style="padding:0.2rem 0.6rem">Excel</span></td><td class="mut">CSV와 같은 순서 + 매크로와 같은 <strong>열 색·알람 행 노랑·기준값 색</strong>, H~N열과 P열 숨김, 머리글 필터</td></tr>
       </tbody>
     </table>
   </div>
 
   <h3>파일명 규칙</h3>
-  <p class="body">원본 파일명에서 <code>.dat</code>를 떼고 <code>_1.csv</code>를 붙입니다. Excel 매크로 결과물과 같은 이름이라 기존 분석 파일과 바로 비교할 수 있습니다.</p>
   <div class="steps">
-    <div class="step"><span class="step-n mono">IN</span><div class="step-s"><code>BB12_200326_0703_C400AD3B7AF2_33434.dat</code></div></div>
-    <div class="step"><span class="step-n mono">OUT</span><div class="step-s"><code>BB12_200326_0703_C400AD3B7AF2_33434_1.csv</code></div></div>
+    <div class="step"><span class="step-n mono">IN</span><div class="step-s"><code>BB03_291226_0635_CC827F221F04_42608.dat</code></div></div>
+    <div class="step"><span class="step-n mono">CSV</span><div class="step-s"><code>BB03_291226_0635_CC827F221F04_42608_1.csv</code> — 원본 순서 (Alarm Log · Files)</div></div>
+    <div class="step"><span class="step-n mono">PARAM</span><div class="step-s"><code>BB03_291226_0635_CC827F221F04_42608_PCPumpFailure.csv</code> / <code>…_PCPumpFailure.xlsx</code> — Analyze에서 저장</div></div>
   </div>
 
+  <div class="callout warn"><span class="ct">Excel 저장은 처음 한 번 인터넷 필요</span>Excel 파일을 만드는 도구를 처음 누를 때 인터넷에서 불러옵니다. 오프라인이라 불러오지 못하면 안내 후 <strong>CSV로 대신 저장</strong>합니다. CSV는 항상 인터넷 없이 됩니다.</div>
   <div class="callout warn"><span class="ct">여러 파일 다운로드 허용</span>Export All CSV로 여러 파일을 받을 때 브라우저가 "여러 파일 다운로드" 허용 여부를 물을 수 있습니다. <strong>허용</strong>을 눌러야 모든 파일이 저장됩니다.</div>
 </section>
 
-<!-- 09 -->
+<!-- 08 -->
 <section id="s-format">
-  <div class="section-label"><span class="label-bar"></span>09 · Formats</div>
+  <div class="section-label"><span class="label-bar"></span>08 · Formats</div>
   <h2>지원 포맷과 레코드 구조</h2>
-  <p class="section-desc">파일 크기가 아래 계산식 중 하나와 정확히 맞으면 그 버전으로 판별합니다. N은 레코드 수입니다.</p>
+  <p class="section-desc">파일 크기가 아래 계산식 중 하나와 정확히 맞으면 그 버전으로 판별합니다. N은 레코드 수입니다. 버전마다 상태 열 구성이 달라 매크로 Ver.8의 버전별 열 정의를 그대로 씁니다.</p>
 
   <div class="table-scroll">
     <table class="s-tbl">
@@ -793,39 +852,43 @@ footer { border-top: 1px solid var(--rule); max-width: 900px; margin: 0 auto; pa
     <table class="s-tbl">
       <thead><tr><th>바이트 위치</th><th>형식</th><th>내용</th></tr></thead>
       <tbody>
-        <tr><td class="ac mono">0 – 3</td><td class="mut">uint32 LE</td><td class="mut">Unix 타임스탬프 → Date / Time</td></tr>
-        <tr><td class="ac mono">6 – 7</td><td class="mut">uint16 LE</td><td class="mut">타입 코드 (0 = ALARM, 1 = OPERATOR_ACT, 2 = SET_CNF_VALUE, 4 = AUTOMATIC …)</td></tr>
+        <tr><td class="ac mono">0 – 3</td><td class="mut">uint32 LE</td><td class="mut">시각 (1970년부터 초) — 장비 시각 그대로 표시</td></tr>
+        <tr><td class="ac mono">6 – 7</td><td class="mut">uint16 LE</td><td class="mut">타입 코드 (0 ALARM · 1 OPERATOR_ACT · 2 SET_CNF_VALUE · 4 AUTOMATIC · 6 DIAGNOSTIC_QUEUE · 7 DIAGNOSTIC_TASK)</td></tr>
         <tr><td class="ac mono">8 – 11</td><td class="mut">uint32 LE</td><td class="mut">레코드 번호 (CSV의 Rec. N.)</td></tr>
-        <tr><td class="ac mono">16 – 19</td><td class="mut">uint32 LE</td><td class="mut">알람 기술 코드 → 내장 목록에서 설명 조회 (ALARM 행)</td></tr>
+        <tr><td class="ac mono">12 – 19</td><td class="mut">uint32 LE × 2</td><td class="mut">알람 Tech Code · User Code, 이벤트 번호, 설정값 이름·새 값 등 (타입별)</td></tr>
+        <tr><td class="ac mono">40 ~</td><td class="mut">uint16 LE …</td><td class="mut">상태 열 (압력·유량·전도도·온도·펌프 등, 버전별 226~242개)</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="callout"><span class="ct">알람 설명 범위</span>코드 #1 – #678 가운데 356개의 설명이 내장되어 있습니다. 목록에 없는 코드는 <code>Unknown Error</code>로 표시되므로, 코드 번호로 서비스 매뉴얼을 찾아보세요.</div>
+  <div class="callout"><span class="ct">알람 설명 범위</span>매크로 Ver.8과 같은 <strong>700개</strong>(#1 – #700) 설명이 내장되어 있습니다. 목록에 없는 코드는 <code>Unknown Error</code>로 표시되므로, 코드 번호로 서비스 매뉴얼을 찾아보세요.</div>
 </section>
 
-<!-- 10 -->
+<!-- 09 -->
 <section id="s-faq">
-  <div class="section-label"><span class="label-bar"></span>10 · Troubleshooting</div>
+  <div class="section-label"><span class="label-bar"></span>09 · Troubleshooting</div>
   <h2>자주 묻는 질문</h2>
   <p class="section-desc">현장에서 자주 받는 질문을 모았습니다.</p>
   <div class="faq">
-    <details><summary><span class="q">Q</span>센서 값까지 자세히 분석하려면 어떻게 하나요?</summary><div class="a">웹 도구는 알람 중심의 1차 점검용입니다. 자세한 분석은 <strong>Excel Analysis Helper(Macro)</strong>(.xlsm)를 사용하세요. 웹에서 내보낸 CSV를 이어서 분석하거나, 원본 .dat 파일을 Excel 매크로로 처리할 수 있습니다.</div></details>
-    <details><summary><span class="q">Q</span>휴대폰에서 파일을 어떻게 넣나요?</summary><div class="a">점선 드롭존을 탭하고 <strong>파일 선택</strong>(안드로이드는 <strong>파일</strong>)을 고른 뒤, USB 메모리에서 .dat 파일을 선택하고 <strong>열기</strong>(안드로이드는 <strong>선택</strong>)를 누르세요. 자세한 화면은 <a href="#s-mobile">02 파일 불러오기의 '휴대폰에서 USB로 바로 열기'</a>를 참고하세요.</div></details>
+    <details><summary><span class="q">Q</span>Excel 매크로를 계속 써야 하나요?</summary><div class="a">아니요. 매크로 Ver.8의 변환·알람 목록·분석 버튼·Key commands를 모두 옮겼습니다. Analyze에서 파라미터를 고르고 <strong>Excel</strong>을 누르면 매크로를 돌린 것과 같은 정리·색이 된 파일을 받을 수 있습니다. 매크로에 익숙한 분은 Files의 CSV를 받아 기존처럼 매크로로 열어도 됩니다.</div></details>
+    <details><summary><span class="q">Q</span>예전 웹 화면과 시간이 9시간 다릅니다.</summary><div class="a">예전 버전은 장비 시각에 한국 시간을 한 번 더 더해 9시간 늦게 보였습니다. 지금은 <strong>장비에 기록된 시각 그대로</strong>(매크로와 같음) 표시합니다.</div></details>
+    <details><summary><span class="q">Q</span>Triage 탭이 없어졌어요.</summary><div class="a">알람 분류 기준이라 매크로와 달라 헷갈린다는 의견이 있어, 매크로와 같은 <strong>파라미터 기준의 Analyze 탭</strong>으로 바꿨습니다. 알람 번호로 찾으려면 Analyze의 <strong>항목별 알람 번호</strong> 표를 보세요.</div></details>
+    <details><summary><span class="q">Q</span>이 파일 알람이 모두 점선으로 나옵니다.</summary><div class="a">그 파일의 알람이 매크로 7개 파라미터의 주요 알람 목록에 없다는 뜻입니다(예: 혈압계 #132, 농축액 연결 #2). 점선 번호를 누르면 그 행으로 이동하니 전후 기록을 확인하세요.</div></details>
+    <details><summary><span class="q">Q</span>휴대폰에서 파일을 어떻게 넣나요?</summary><div class="a">점선 드롭존을 탭하고 <strong>파일 선택</strong>(안드로이드는 <strong>파일</strong>)을 고른 뒤, USB 메모리에서 .dat 파일을 선택하고 <strong>열기</strong>(안드로이드는 <strong>선택</strong>)를 누르세요. 자세한 화면은 <a href="#s-mobile">02 · 휴대폰에서 열기</a>를 참고하세요.</div></details>
+    <details><summary><span class="q">Q</span>"폴더째 불러오기"가 보이지 않아요.</summary><div class="a">휴대폰·태블릿에서는 숨겨집니다. 휴대폰에서는 파일 선택 화면에서 .dat 파일을 여러 개 선택하세요.</div></details>
     <details><summary><span class="q">Q</span>"Unsupported format / file size"가 나옵니다.</summary><div class="a">파일 크기가 4가지 포맷 계산식과 맞지 않는 경우입니다. USB 복사 중 잘렸거나 다른 종류의 파일일 수 있습니다. 장비에서 다시 받아 보고, 그래도 같으면 파일을 기술지원 담당자에게 전달하세요.</div></details>
-    <details><summary><span class="q">Q</span>파일을 더 추가하고 싶은데 드롭존이 없어요.</summary><div class="a">분석 후에는 드롭존이 숨겨집니다. Reset(또는 Clear All)을 누르면 다시 나타납니다. 함께 볼 파일은 처음부터 한 번에 모두 넣는 것이 좋습니다.</div></details>
-    <details><summary><span class="q">Q</span>알람 설명이 "Unknown Error"로 나옵니다.</summary><div class="a">내장 목록(356개)에 없는 코드입니다. Code 컬럼의 번호로 서비스 매뉴얼의 알람 표를 확인하세요.</div></details>
-    <details><summary><span class="q">Q</span>Export All CSV를 눌렀는데 파일이 하나만 받아졌어요.</summary><div class="a">브라우저가 여러 파일 동시 다운로드를 막은 경우입니다. 주소창 오른쪽의 다운로드 차단 아이콘에서 이 페이지를 허용한 뒤 다시 누르세요. 또는 Macro 탭에서 파일별 CSV 버튼을 하나씩 눌러도 됩니다.</div></details>
-    <details><summary><span class="q">Q</span>Triage 카테고리 버튼에 숫자가 없어요.</summary><div class="a">불러온 파일에 그 계통 알람이 없다는 뜻입니다. 눌러도 "해당 알람 없음"으로 표시되고 나머지 알람만 아래에 나옵니다.</div></details>
-    <details><summary><span class="q">Q</span>환자 데이터가 외부로 나가지 않나요?</summary><div class="a">파일은 브라우저 메모리에서만 처리되며 어떤 서버로도 전송되지 않습니다. 탭을 닫거나 새로고침하면 모두 사라집니다. 받은 CSV 파일은 사내 보안 규정에 따라 보관하세요.</div></details>
-    <details><summary><span class="q">Q</span>Alarm Log에 5,000건까지만 보여요.</summary><div class="a">화면 속도를 위해 5,000행까지만 그립니다. 파일·타입 필터나 검색으로 좁히면 나머지도 볼 수 있고, CSV에는 항상 전체가 들어갑니다.</div></details>
+    <details><summary><span class="q">Q</span>파일을 더 추가하고 싶은데 드롭존이 없어요.</summary><div class="a">분석 후에는 드롭존이 숨겨집니다. Reset을 누르면 다시 나타납니다. 함께 볼 파일은 처음부터 한 번에 모두 넣는 것이 좋습니다.</div></details>
+    <details><summary><span class="q">Q</span>Excel 버튼을 눌렀는데 CSV가 받아졌어요.</summary><div class="a">인터넷이 끊겨 Excel 도구를 불러오지 못한 경우입니다. 인터넷에 연결된 상태에서 한 번 다시 눌러 주세요.</div></details>
+    <details><summary><span class="q">Q</span>Export All CSV를 눌렀는데 파일이 하나만 받아졌어요.</summary><div class="a">브라우저가 여러 파일 동시 다운로드를 막은 경우입니다. 주소창 오른쪽의 다운로드 차단 아이콘에서 이 페이지를 허용한 뒤 다시 누르세요. 또는 Files 탭에서 파일별 CSV 버튼을 하나씩 눌러도 됩니다.</div></details>
+    <details><summary><span class="q">Q</span>환자 데이터가 외부로 나가지 않나요?</summary><div class="a">파일은 브라우저 메모리에서만 처리되며 어떤 서버로도 전송되지 않습니다. 탭을 닫거나 새로고침하면 모두 사라집니다. 받은 CSV·Excel 파일은 사내 보안 규정에 따라 보관하세요.</div></details>
+    <details><summary><span class="q">Q</span>표에 일부 행만 보여요.</summary><div class="a">화면 속도를 위해 Alarm Log는 5,000행, Analyze는 6,000행까지만 그립니다. 필터나 'ALARM 행만'으로 좁히면 나머지도 볼 수 있고, CSV·Excel에는 항상 전체가 들어갑니다.</div></details>
   </div>
 </section>
 
 </main>
 
 <footer>
-  <span>&gt;&gt;&gt; Mediartis Tech &amp; Analysis Helper · Web Edition 사용 가이드 v2.0</span>
-  <span>Vantive Korea Technical Support · 2026</span>
+  <span>&gt;&gt;&gt; Mediartis Tech &amp; Analysis Helper · Web Edition 사용 가이드 v3.0 (매크로 Ver.8 기준)</span>
+  <span>Vantive Korea Technical Support · 2027</span>
 </footer>
 
 <script>
