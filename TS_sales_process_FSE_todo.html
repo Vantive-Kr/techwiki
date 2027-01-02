@@ -2940,6 +2940,9 @@ window.addEventListener('beforeprint', function(){ document.querySelectorAll('#t
     var data = g(/^const DATA = (\[.*\]);/m), reg = g(/^const REGION = (\{.*?\});/m) || {}, fse = g(/^const FSE = (\{.*?\});/m) || {};
     if (!data || !data.length) throw new Error('no data');
     var m = /class="upd">Updated <b>([^<]+)</.exec(t); IB.upd = m ? m[1] : '';
+    /* '기준'은 페이지 갱신일(Updated)이 아니라 엑셀 자료 기준일 */
+    m = /(\d{4})년 (\d{1,2})월 (\d{1,2})일 기준/.exec(t);
+    if (m) IB.upd = m[1] + ' ' + 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m[2] - 1] + ' ' + (m[3] < 10 ? '0' : '') + +m[3];
     var fam = {};
     data.forEach(function (d) {
       var a = IB.byName[d.account];

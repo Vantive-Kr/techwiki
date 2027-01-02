@@ -18,6 +18,15 @@
  */
 var TW_UPDATES = [
   {
+    id: 'u-2027-01-02-ibv-nov',
+    date: '2027-01-02',
+    kind: 'improve',
+    title: 'Install Base Viewer: 11월 자료 반영',
+    body: '11월 30일 기준 + 12월 대전·광주 철수 완료 4곳(청주성모·김재하·남악온누리·박영선) 반영 — 거래처 400곳·장비 9,165대.',
+    menu: 'Install Base Viewer',
+    audience: 'staff',
+  },
+  {
     id: 'u-2027-01-01-bbox-macro8',
     date: '2027-01-01',
     kind: 'new',
